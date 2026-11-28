@@ -18,3 +18,9 @@ Thumbs.db
 
 # Release build output (bin/build.sh).
 /build/
+
+# AI assistant files (kept locally, not on GitHub).
+/CLAUDE.md
+/CLAUDE.local.md
+/AGENTS.md
+/.claude/
