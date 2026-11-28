@@ -89,7 +89,15 @@ class AccessRepository {
 		}
 		global $wpdb;
 		$table = Db::table_name( 'content_access' );
-		$any   = (bool) $wpdb->get_var( "SELECT 1 FROM {$table} LIMIT 1" ) || (bool) apply_filters( 'memberkin_access_has_restrictions', false ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$any   = (bool) $wpdb->get_var( "SELECT 1 FROM {$table} LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		if ( ! $any ) {
+			/**
+			 * Whether an add-on restricts content in its own way (so access checks must run even without assignments).
+			 *
+			 * @param bool $has Has restrictions.
+			 */
+			$any = (bool) apply_filters( 'memberkin_access_has_restrictions', false );
+		}
 		wp_cache_set( 'has_any', $any ? 1 : 0, self::GROUP, DAY_IN_SECONDS );
 		return $any;
 	}

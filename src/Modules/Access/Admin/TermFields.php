@@ -52,12 +52,15 @@ final class TermFields {
 	/**
 	 * Checkbox list.
 	 *
-	 * @param int[] $selected Selected level ids.
+	 * @param array<int, int|null> $selected Assigned levels: level id => delay in days (null = none).
 	 */
 	private function checkboxes( array $selected ): string {
 		$html = '';
 		foreach ( $this->plugin->get( LevelRepository::class )->query( array( 'status' => array( 'active', 'hidden' ) ) ) as $level ) {
-			$html .= '<label style="display:block;"><input type="checkbox" name="memberkin_access_levels[]" value="' . (int) $level->id . '" ' . checked( in_array( $level->id, $selected, true ), true, false ) . ' /> ' . esc_html( $level->name ) . '</label>';
+			$checked = array_key_exists( $level->id, $selected );
+			$delay   = $checked ? (int) $selected[ $level->id ] : 0;
+			$html   .= '<label style="display:block;"><input type="checkbox" name="memberkin_access_levels[]" value="' . (int) $level->id . '" ' . checked( $checked, true, false ) . ' /> ' . esc_html( $level->name ) . '</label>';
+			$html   .= '<label class="memberkin-muted" style="display:block;margin:0 0 6px 24px;">' . esc_html__( 'Available after', 'memberkin' ) . ' <input type="number" min="0" class="small-text" style="width:5em;" name="memberkin_access_delay[' . (int) $level->id . ']" value="' . esc_attr( $delay ? (string) $delay : '' ) . '" placeholder="0" /> ' . esc_html__( 'days of membership', 'memberkin' ) . '</label>';
 		}
 		return $html . wp_nonce_field( 'memberkin_access_term', '_memberkin_access_nonce', true, false ) . '<input type="hidden" name="memberkin_access_present" value="1" />';
 	}
@@ -66,7 +69,7 @@ final class TermFields {
 	 * Add-term form.
 	 */
 	public function add_fields(): void {
-		echo '<div class="form-field"><span>' . esc_html__( 'Membership access', 'memberkin' ) . '</span>' . $this->checkboxes( array() ) . '<p>' . esc_html__( 'Content in this term is only visible to members of the checked levels.', 'memberkin' ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in checkboxes().
+		echo wp_kses( '<div class="form-field"><span>' . esc_html__( 'Membership access', 'memberkin' ) . '</span>' . $this->checkboxes( array() ) . '<p>' . esc_html__( 'Content in this term is only visible to members of the checked levels.', 'memberkin' ) . '</p></div>', memberkin_allowed_html() );
 	}
 
 	/**
@@ -75,8 +78,8 @@ final class TermFields {
 	 * @param \WP_Term $term Term.
 	 */
 	public function edit_fields( $term ): void {
-		$selected = array_keys( $this->plugin->get( AccessRepository::class )->levels_for( 'term', (int) $term->term_id ) );
-		echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Membership access', 'memberkin' ) . '</th><td>' . $this->checkboxes( $selected ) . '<p class="description">' . esc_html__( 'Content in this term is only visible to members of the checked levels.', 'memberkin' ) . '</p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$selected = $this->plugin->get( AccessRepository::class )->levels_for( 'term', (int) $term->term_id );
+		echo wp_kses( '<tr class="form-field"><th scope="row">' . esc_html__( 'Membership access', 'memberkin' ) . '</th><td>' . $this->checkboxes( $selected ) . '<p class="description">' . esc_html__( 'Content in this term is only visible to members of the checked levels.', 'memberkin' ) . '</p></td></tr>', memberkin_allowed_html() );
 	}
 
 	/**
@@ -92,10 +95,11 @@ final class TermFields {
 			return;
 		}
 		$ids    = isset( $_POST['memberkin_access_levels'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['memberkin_access_levels'] ) ) : array();
+		$delays = isset( $_POST['memberkin_access_delay'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['memberkin_access_delay'] ) ) : array();
 		$levels = array();
 		foreach ( $ids as $id ) {
 			if ( $this->plugin->get( LevelRepository::class )->find( $id ) ) {
-				$levels[ $id ] = null;
+				$levels[ $id ] = ! empty( $delays[ $id ] ) ? (int) $delays[ $id ] : null;
 			}
 		}
 		$this->plugin->get( AccessRepository::class )->set_levels( 'term', (int) $term_id, $levels );

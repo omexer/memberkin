@@ -8,7 +8,7 @@
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
 	<arg name="colors"/>
-	<config name="minimum_wp_version" value="6.5"/>
+	<config name="minimum_wp_version" value="6.9"/>
 	<config name="testVersion" value="8.1-"/>
 	<rule ref="WordPress-Extra">
 		<!-- PSR-4 class files: file names follow class names. -->

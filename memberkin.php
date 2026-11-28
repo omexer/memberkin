@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/omexer/memberkin
  * Description:       Membership levels, recurring payments with Stripe and PayPal, content restriction, member accounts and emails.
  * Version:           1.0.0
- * Requires at least: 6.5
+ * Requires at least: 6.9
  * Requires PHP:      8.1
  * Author:            Omexer
  * Author URI:        https://omexer.com
@@ -23,7 +23,7 @@ define( 'MEMBERKIN_FILE', __FILE__ );
 define( 'MEMBERKIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MEMBERKIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'MEMBERKIN_MIN_PHP', '8.1' );
-define( 'MEMBERKIN_MIN_WP', '6.5' );
+define( 'MEMBERKIN_MIN_WP', '6.9' );
 
 /**
  * Returns a list of unmet requirement messages (empty when all are met).

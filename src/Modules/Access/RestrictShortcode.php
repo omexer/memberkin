@@ -7,6 +7,7 @@
 
 namespace Memberkin\Modules\Access;
 
+use Memberkin\Core\Clock;
 use Memberkin\Core\Capabilities;
 use Memberkin\Domain\Access\AccessDecision;
 use Memberkin\Repository\LevelRepository;
@@ -63,17 +64,22 @@ final class RestrictShortcode {
 				$wanted[] = $level->id;
 			}
 		}
+		$delay   = max( 0, (int) ( $atts['delay'] ?? 0 ) );
 		$is_in   = false;
 		$members = $user_id ? memberkin()->get( MembershipService::class )->active_for_user( $user_id ) : array();
 		foreach ( $members as $m ) {
+			$matches = ! $wanted || in_array( $m->level_id, $wanted, true );
+			if ( $matches && $delay > 0 ) {
+				$matches = $m->starts_at->modify( '+' . $delay . ' days' ) <= Clock::now();
+			}
 			/**
-			 * Whether a membership satisfies [memberkin_restrict] (add-ons add conditions such as a delay).
+			 * Whether a membership satisfies [memberkin_restrict] (add-ons may add their own conditions).
 			 *
 			 * @param bool                         $matches Whether it matches.
 			 * @param \Memberkin\Domain\Membership $m       Active membership of a wanted level.
 			 * @param array                        $atts    Shortcode attributes.
 			 */
-			if ( ( ! $wanted || in_array( $m->level_id, $wanted, true ) ) && apply_filters( 'memberkin_restrict_membership_matches', true, $m, $atts ) ) {
+			if ( $matches && apply_filters( 'memberkin_restrict_membership_matches', true, $m, $atts ) ) {
 				$is_in = true;
 				break;
 			}
@@ -93,12 +99,13 @@ final class RestrictShortcode {
 				'levels'  => '',
 				'show_to' => 'members',
 				'message' => '',
+				'delay'   => 0,
 			),
 			(array) $atts,
 			'memberkin_restrict'
 		);
 		if ( $this->visible( $atts ) ) {
-			return do_shortcode( (string) $content );
+			return wp_kses( do_shortcode( (string) $content ), memberkin_content_allowed_html() );
 		}
 		if ( 'default' === $atts['message'] && in_array( $atts['show_to'], array( 'members', 'logged-in' ), true ) ) {
 			$repo     = memberkin()->get( LevelRepository::class );
@@ -110,7 +117,7 @@ final class RestrictShortcode {
 				}
 			}
 			$decision = new AccessDecision( false, is_user_logged_in() ? AccessDecision::NO_ACCESS : AccessDecision::NOT_LOGGED_IN, $required );
-			return $this->guard->restricted_html( (int) get_the_ID(), $decision );
+			return wp_kses( $this->guard->restricted_html( (int) get_the_ID(), $decision ), memberkin_allowed_html() );
 		}
 		return '' !== $atts['message'] && 'default' !== $atts['message'] ? '<div class="memberkin-restricted memberkin-restricted--inline">' . wp_kses_post( $atts['message'] ) . '</div>' : '';
 	}

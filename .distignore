@@ -12,5 +12,7 @@
 /phpcs.xml.dist
 /phpunit.xml.dist
 /README.md
+/CLAUDE.md
+/AGENTS.md
 .DS_Store
 Thumbs.db

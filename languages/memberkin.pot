@@ -1,64 +1,38 @@
-# Copyright (C) 2026 Memberkin
-# This file is distributed under the GPLv2 or later.
+# Copyright (C) Memberkin contributors
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Memberkin 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/memberkin\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T18:55:46+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: memberkin\n"
-
-#. Plugin Name of the plugin
-#. Author of the plugin
-#: memberkin.php
-msgid "Memberkin"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: memberkin.php
-msgid "https://wordpress.org/plugins/memberkin/"
-msgstr ""
-
-#. Description of the plugin
-#: memberkin.php
-msgid "Membership levels, recurring payments with Stripe and PayPal, content restriction, member accounts and emails."
-msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #. translators: 1: required PHP version, 2: current PHP version.
-#: memberkin.php:36
+#: memberkin.php:37
 #, php-format
 msgid "Memberkin requires PHP %1$s or newer. You are running %2$s."
 msgstr ""
 
 #. translators: 1: required WordPress version, 2: current WordPress version.
-#: memberkin.php:40
+#: memberkin.php:41
 #, php-format
 msgid "Memberkin requires WordPress %1$s or newer. You are running %2$s."
 msgstr ""
 
-#: memberkin.php:43
+#: memberkin.php:44
 msgid "Memberkin requires the PHP sodium extension."
 msgstr ""
 
 #. translators: %d: user id.
-#: src/Admin/Html.php:62
-#: src/Modules/Memberships/MembersListTable.php:197
+#: src/Admin/Html.php:62 src/Modules/Memberships/MembersListTable.php:197
 #, php-format
 msgid "Deleted user #%d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:75
-#: src/Modules/Memberships/MembershipsModule.php:143
-#: src/Rest/MeController.php:216
-#: src/Rest/MembershipsController.php:269
-#: src/Rest/MembershipsController.php:308
-#: src/Rest/MembershipsController.php:328
+#: src/Blocks/Blocks.php:75 src/Modules/Memberships/MembershipsModule.php:143 src/Rest/MeController.php:215 src/Rest/MembershipsController.php:270
+#: src/Rest/MembershipsController.php:309 src/Rest/MembershipsController.php:329
 msgid "Membership"
 msgstr ""
 
@@ -1286,8 +1260,7 @@ msgstr ""
 msgid "Peruvian Sol"
 msgstr ""
 
-#: src/Core/Settings.php:66
-#: src/Modules/Access/ContentGuard.php:297
+#: src/Core/Settings.php:66 src/Modules/Access/ContentGuard.php:297
 msgid "This content is for members only."
 msgstr ""
 
@@ -1355,17 +1328,12 @@ msgstr[1] ""
 
 #. translators: 1: discount, 2: which payments.
 #. translators: 1: mode, 2: credential label.
-#: src/Domain/Coupon.php:160
-#: src/Gateway/AbstractGateway.php:152
-#: src/Gateway/AbstractGateway.php:233
+#: src/Domain/Coupon.php:160 src/Gateway/AbstractGateway.php:152 src/Gateway/AbstractGateway.php:233
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
-#: src/Domain/Level.php:59
-#: src/Domain/Membership.php:103
-#: src/Domain/Subscription.php:124
-#: src/Modules/Coupons/CouponsScreen.php:167
+#: src/Domain/Level.php:59 src/Domain/Membership.php:103 src/Domain/Subscription.php:124 src/Modules/Coupons/CouponsScreen.php:168
 msgid "Active"
 msgstr ""
 
@@ -1405,8 +1373,7 @@ msgstr ""
 msgid "Payment overdue"
 msgstr ""
 
-#: src/Domain/Membership.php:106
-#: src/Domain/Subscription.php:127
+#: src/Domain/Membership.php:106 src/Domain/Subscription.php:127
 msgid "Paused"
 msgstr ""
 
@@ -1418,14 +1385,11 @@ msgstr ""
 msgid "Ended"
 msgstr ""
 
-#: src/Domain/Membership.php:119
-#: src/Domain/Subscription.php:130
+#: src/Domain/Membership.php:119 src/Domain/Subscription.php:130
 msgid "Expired"
 msgstr ""
 
-#: src/Domain/Membership.php:120
-#: src/Domain/Order.php:119
-#: src/Domain/Subscription.php:128
+#: src/Domain/Membership.php:120 src/Domain/Order.php:119 src/Domain/Subscription.php:128
 msgid "Cancelled"
 msgstr ""
 
@@ -1433,9 +1397,7 @@ msgstr ""
 msgid "Changed to another level"
 msgstr ""
 
-#: src/Domain/Membership.php:122
-#: src/Domain/Order.php:120
-#: src/Modules/Billing/Admin/OrdersScreen.php:138
+#: src/Domain/Membership.php:122 src/Domain/Order.php:120 src/Modules/Billing/Admin/OrdersScreen.php:138
 msgid "Refunded"
 msgstr ""
 
@@ -1443,8 +1405,7 @@ msgstr ""
 msgid "Removed by an administrator"
 msgstr ""
 
-#: src/Domain/Membership.php:124
-#: src/Modules/Emails/EmailTemplates.php:75
+#: src/Domain/Membership.php:124 src/Modules/Emails/EmailTemplates.php:75
 msgid "Payment failed"
 msgstr ""
 
@@ -1460,8 +1421,7 @@ msgstr ""
 msgid "Checkout not completed"
 msgstr ""
 
-#: src/Domain/Order.php:116
-#: src/Domain/Subscription.php:122
+#: src/Domain/Order.php:116 src/Domain/Subscription.php:122
 msgid "Pending"
 msgstr ""
 
@@ -1469,8 +1429,7 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: src/Domain/Order.php:118
-#: src/Modules/Billing/Admin/ToolsScreen.php:138
+#: src/Domain/Order.php:118 src/Modules/Billing/Admin/ToolsScreen.php:138
 msgid "Failed"
 msgstr ""
 
@@ -1561,9 +1520,7 @@ msgstr ""
 #. translators: 1: number, 2: unit of time such as "months".
 #. translators: 1: number, 2: period unit plural.
 #. translators: 1: interval, 2: unit.
-#: src/Domain/Period.php:116
-#: src/Domain/PriceSchedule.php:278
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:119
+#: src/Domain/Period.php:116 src/Domain/PriceSchedule.php:278 src/Modules/Billing/Admin/SubscriptionsScreen.php:119
 #, php-format
 msgid "every %1$d %2$s"
 msgstr ""
@@ -1620,12 +1577,8 @@ msgstr ""
 msgid "\"Ends after the last payment\" needs a recurring price and a number of payments."
 msgstr ""
 
-#: src/Domain/PriceSchedule.php:270
-#: src/Modules/Billing/Admin/OrdersListTable.php:93
-#: src/Modules/Billing/Admin/OrdersListTable.php:165
-#: src/Modules/Levels/LevelsScreen.php:287
-#: src/Modules/Memberships/MembersListTable.php:234
-#: src/Modules/Memberships/MembersScreen.php:213
+#: src/Domain/PriceSchedule.php:270 src/Modules/Billing/Admin/OrdersListTable.php:93 src/Modules/Billing/Admin/OrdersListTable.php:165 src/Modules/Levels/LevelsScreen.php:311
+#: src/Modules/Memberships/MembersListTable.php:234 src/Modules/Memberships/MembersScreen.php:214
 msgid "Free"
 msgstr ""
 
@@ -1685,9 +1638,7 @@ msgstr ""
 msgid "Membership ends on %s."
 msgstr ""
 
-#: src/Domain/Subscription.php:123
-#: src/Modules/Coupons/CouponsScreen.php:216
-#: src/Modules/Levels/LevelsScreen.php:319
+#: src/Domain/Subscription.php:123 src/Modules/Coupons/CouponsScreen.php:217 src/Modules/Levels/LevelsScreen.php:343
 msgid "Trial"
 msgstr ""
 
@@ -1703,117 +1654,106 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-#: src/Frontend/AccountController.php:57
+#: src/Frontend/AccountController.php:58
 msgid "Your subscription was cancelled. You keep access until the end of the paid period."
 msgstr ""
 
-#: src/Frontend/AccountController.php:58
+#: src/Frontend/AccountController.php:59
 msgid "Your membership was cancelled."
 msgstr ""
 
-#: src/Frontend/AccountController.php:59
+#: src/Frontend/AccountController.php:60
 msgid "Your subscription will continue."
 msgstr ""
 
-#: src/Frontend/AccountController.php:60
+#: src/Frontend/AccountController.php:61
 msgid "Your subscription is paused."
 msgstr ""
 
-#: src/Frontend/AccountController.php:61
+#: src/Frontend/AccountController.php:62
 msgid "Your subscription was resumed."
 msgstr ""
 
-#: src/Frontend/AccountController.php:62
+#: src/Frontend/AccountController.php:63
 msgid "Your profile was updated."
 msgstr ""
 
-#: src/Frontend/AccountController.php:63
+#: src/Frontend/AccountController.php:64
 msgid "Your payment method was updated."
 msgstr ""
 
-#: src/Frontend/AccountController.php:68
+#: src/Frontend/AccountController.php:69
 msgid "Your payment method could not be updated. Please try again."
 msgstr ""
 
-#: src/Frontend/AccountController.php:91
-#: src/Frontend/LoginController.php:239
+#: src/Frontend/AccountController.php:92 src/Frontend/LoginController.php:240
 msgid "Your session expired. Please try again."
 msgstr ""
 
-#: src/Frontend/AccountController.php:104
-#: src/Rest/MeController.php:221
+#: src/Frontend/AccountController.php:105 src/Rest/MeController.php:220
 msgid "This membership cannot be cancelled here."
 msgstr ""
 
-#: src/Frontend/AccountController.php:111
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:92
-#: src/Service/SubscriptionService.php:62
+#: src/Frontend/AccountController.php:112 src/Modules/Billing/Admin/SubscriptionsScreen.php:92 src/Service/SubscriptionService.php:62
 msgid "Subscription not found."
 msgstr ""
 
-#: src/Frontend/AccountController.php:144
-#: src/Rest/MeController.php:182
+#: src/Frontend/AccountController.php:145 src/Rest/MeController.php:181
 msgid "Please contact us to cancel."
 msgstr ""
 
-#: src/Frontend/AccountController.php:153
-#: src/Rest/MeController.php:191
+#: src/Frontend/AccountController.php:154 src/Rest/MeController.php:190
 msgid "This subscription cannot be paused."
 msgstr ""
 
-#: src/Frontend/AccountController.php:163
+#: src/Frontend/AccountController.php:164
 msgid "The payment method cannot be changed online. Please contact us."
 msgstr ""
 
-#: src/Frontend/AccountController.php:174
-#: src/Modules/Memberships/MembersScreen.php:421
+#: src/Frontend/AccountController.php:175 src/Modules/Memberships/MembersScreen.php:422
 msgid "Unknown action."
 msgstr ""
 
-#: src/Frontend/AccountController.php:214
+#: src/Frontend/AccountController.php:215
 msgid "Enter your current password to change your email address or password."
 msgstr ""
 
-#: src/Frontend/AccountController.php:218
-#: src/Service/Checkout/CheckoutService.php:229
+#: src/Frontend/AccountController.php:219 src/Service/Checkout/CheckoutService.php:229
 msgid "Enter a valid email address."
 msgstr ""
 
-#: src/Frontend/AccountController.php:220
+#: src/Frontend/AccountController.php:221
 msgid "This email address is already used by another account."
 msgstr ""
 
-#: src/Frontend/AccountController.php:227
-#: src/Frontend/LoginController.php:284
-#: src/Service/Checkout/CheckoutService.php:243
+#: src/Frontend/AccountController.php:228 src/Frontend/LoginController.php:285 src/Service/Checkout/CheckoutService.php:243
 msgid "Your password must be at least 8 characters long."
 msgstr ""
 
-#: src/Frontend/AccountController.php:229
-#: src/Frontend/LoginController.php:284
+#: src/Frontend/AccountController.php:230 src/Frontend/LoginController.php:285
 msgid "The passwords do not match."
 msgstr ""
 
-#: src/Frontend/CheckoutController.php:154
+#: src/Frontend/CheckoutController.php:155
 msgid "Your session expired. Please submit the form again."
 msgstr ""
 
-#: src/Frontend/CheckoutController.php:159
+#: src/Frontend/CheckoutController.php:160
 msgid "The form could not be submitted."
 msgstr ""
 
-#: src/Frontend/CheckoutController.php:435
+#: src/Frontend/CheckoutController.php:454
 msgid "Too many requests. Please wait a minute."
 msgstr ""
 
 #. translators: 1: level, 2: amount, 3: frequency, 4: date.
-#: src/Frontend/CheckoutController.php:489
+#: src/Frontend/CheckoutController.php:509
 #, php-format
 msgid "%1$s: %2$s every %3$s, starting %4$s"
 msgstr ""
 
 #. translators: 1: number of payments, 2: regular amount.
-#: src/Frontend/CheckoutController.php:498
+#: src/Frontend/CheckoutController.php:518
 #, php-format
 msgid "(discounted for %1$d payment, then %2$s)"
 msgid_plural "(discounted for %1$d payments, then %2$s)"
@@ -1821,7 +1761,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of renewals.
-#: src/Frontend/CheckoutController.php:505
+#: src/Frontend/CheckoutController.php:525
 #, php-format
 msgid "(%d renewal)"
 msgid_plural "(%d renewals)"
@@ -1865,47 +1805,36 @@ msgid "Includes a credit of %s for the unused part of your current plan."
 msgstr ""
 
 #. translators: 1: site name, 2: username, 3: reset link.
-#: src/Frontend/LoginController.php:113
+#: src/Frontend/LoginController.php:114
 #, php-format
-msgid ""
-"Someone requested a password reset for this account on %1$s.\n"
-"\n"
-"Username: %2$s\n"
-"\n"
-"If this was a mistake, ignore this email and nothing will happen.\n"
-"\n"
-"To set a new password, visit:\n"
-"%3$s\n"
-""
+msgid "Someone requested a password reset for this account on %1$s.\n\nUsername: %2$s\n\nIf this was a mistake, ignore this email and nothing will happen.\n\nTo set a new password, visit:\n%3$s\n"
 msgstr ""
 
-#: src/Frontend/LoginController.php:265
+#: src/Frontend/LoginController.php:266
 msgid "If an account matches, we have sent an email with a link to reset your password."
 msgstr ""
 
-#: src/Frontend/LoginController.php:280
+#: src/Frontend/LoginController.php:281
 msgid "This password reset link is invalid or has expired. Please request a new one."
 msgstr ""
 
-#: src/Frontend/LoginController.php:320
+#: src/Frontend/LoginController.php:321
 msgid "The username or password is incorrect."
 msgstr ""
 
-#: src/Frontend/LoginController.php:326
+#: src/Frontend/LoginController.php:327
 msgid "Too many failed login attempts. Please wait 15 minutes and try again."
 msgstr ""
 
-#: src/Frontend/LoginController.php:332
+#: src/Frontend/LoginController.php:333
 msgid "Your password was changed. You can log in now."
 msgstr ""
 
-#: src/Frontend/PageSetup.php:35
-#: src/Modules/Levels/LevelsScreen.php:95
+#: src/Frontend/PageSetup.php:35 src/Modules/Levels/LevelsScreen.php:119
 msgid "Membership Levels"
 msgstr ""
 
-#: src/Frontend/PageSetup.php:36
-#: src/Modules/Foundation/SettingsFields.php:34
+#: src/Frontend/PageSetup.php:36 src/Modules/Foundation/SettingsFields.php:34
 msgid "Checkout"
 msgstr ""
 
@@ -1933,10 +1862,7 @@ msgstr ""
 msgid "Create missing pages"
 msgstr ""
 
-#: src/Frontend/PageSetup.php:105
-#: src/Modules/Billing/Admin/OrdersScreen.php:301
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:251
-#: src/Modules/Billing/Admin/ToolsScreen.php:209
+#: src/Frontend/PageSetup.php:105 src/Modules/Billing/Admin/OrdersScreen.php:303 src/Modules/Billing/Admin/SubscriptionsScreen.php:251 src/Modules/Billing/Admin/ToolsScreen.php:209
 #: src/Modules/Foundation/FoundationModule.php:237
 msgid "You are not allowed to do this."
 msgstr ""
@@ -1949,7 +1875,6 @@ msgid_plural "%d pages created."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of pages.
 #: src/Frontend/PageSetup.php:110
 msgid "All pages already exist."
 msgstr ""
@@ -1960,20 +1885,15 @@ msgstr ""
 msgid "Membership: %s"
 msgstr ""
 
-#: src/Gateway/AbstractGateway.php:144
-#: src/Gateway/AbstractGateway.php:225
+#: src/Gateway/AbstractGateway.php:144 src/Gateway/AbstractGateway.php:225
 msgid "Test"
 msgstr ""
 
-#: src/Gateway/AbstractGateway.php:145
-#: src/Gateway/AbstractGateway.php:193
-#: src/Gateway/AbstractGateway.php:226
+#: src/Gateway/AbstractGateway.php:145 src/Gateway/AbstractGateway.php:193 src/Gateway/AbstractGateway.php:226
 msgid "Live"
 msgstr ""
 
-#: src/Gateway/AbstractGateway.php:182
-#: src/Modules/Foundation/SettingsScreen.php:155
-#: src/Modules/Foundation/SettingsScreen.php:216
+#: src/Gateway/AbstractGateway.php:182 src/Modules/Foundation/SettingsScreen.php:156 src/Modules/Foundation/SettingsScreen.php:217
 msgid "Enabled"
 msgstr ""
 
@@ -1999,9 +1919,7 @@ msgstr ""
 msgid "%1$s does not support %2$s."
 msgstr ""
 
-#: src/Gateway/PayPal/PayPalGateway.php:93
-#: src/Gateway/PayPal/PayPalGateway.php:513
-#: src/Gateway/PayPal/PayPalGateway.php:542
+#: src/Gateway/PayPal/PayPalGateway.php:93 src/Gateway/PayPal/PayPalGateway.php:513 src/Gateway/PayPal/PayPalGateway.php:542
 msgid "PayPal"
 msgstr ""
 
@@ -2017,8 +1935,7 @@ msgstr ""
 msgid "webhook ID"
 msgstr ""
 
-#: src/Gateway/PayPal/PayPalGateway.php:117
-#: src/Gateway/Stripe/StripeGateway.php:106
+#: src/Gateway/PayPal/PayPalGateway.php:117 src/Gateway/Stripe/StripeGateway.php:106
 msgid "Webhook endpoint"
 msgstr ""
 
@@ -2032,8 +1949,7 @@ msgstr ""
 msgid "PayPal is not available right now. Please try again or use another payment method."
 msgstr ""
 
-#: src/Gateway/PayPal/PayPalGateway.php:279
-#: src/Gateway/PayPal/PayPalGateway.php:325
+#: src/Gateway/PayPal/PayPalGateway.php:279 src/Gateway/PayPal/PayPalGateway.php:325
 msgid "PayPal did not return an approval link."
 msgstr ""
 
@@ -2045,8 +1961,7 @@ msgstr ""
 msgid "The PayPal payment could not be completed."
 msgstr ""
 
-#: src/Gateway/PayPal/PayPalGateway.php:497
-#: src/Gateway/PayPal/PayPalGateway.php:510
+#: src/Gateway/PayPal/PayPalGateway.php:497 src/Gateway/PayPal/PayPalGateway.php:510
 msgid "The PayPal payment could not be matched to this order."
 msgstr ""
 
@@ -2054,8 +1969,7 @@ msgstr ""
 msgid "PayPal did not complete the payment."
 msgstr ""
 
-#: src/Gateway/PayPal/PayPalGateway.php:534
-#: src/Gateway/PayPal/PayPalGateway.php:538
+#: src/Gateway/PayPal/PayPalGateway.php:534 src/Gateway/PayPal/PayPalGateway.php:538
 msgid "The PayPal subscription could not be matched to this order."
 msgstr ""
 
@@ -2109,8 +2023,7 @@ msgstr ""
 msgid "Your payment details could not be processed. Please check them and try again."
 msgstr ""
 
-#: src/Gateway/Stripe/StripeGateway.php:178
-#: src/Gateway/Stripe/StripeGateway.php:411
+#: src/Gateway/Stripe/StripeGateway.php:178 src/Gateway/Stripe/StripeGateway.php:411
 msgid "Authentication was not completed. Please try again or use another payment method."
 msgstr ""
 
@@ -2136,15 +2049,11 @@ msgstr ""
 msgid "Authentication required."
 msgstr ""
 
-#: src/Gateway/Stripe/StripeGateway.php:347
-#: src/Gateway/Stripe/StripeGateway.php:391
-#: src/Gateway/Stripe/StripeGateway.php:407
-#: src/Modules/Billing/BillingModule.php:389
+#: src/Gateway/Stripe/StripeGateway.php:347 src/Gateway/Stripe/StripeGateway.php:391 src/Gateway/Stripe/StripeGateway.php:407 src/Modules/Billing/BillingModule.php:390
 msgid "The payment was not completed."
 msgstr ""
 
-#: src/Gateway/Stripe/StripeGateway.php:450
-#: src/Gateway/Stripe/StripeGateway.php:456
+#: src/Gateway/Stripe/StripeGateway.php:450 src/Gateway/Stripe/StripeGateway.php:456
 msgid "Your bank asked you to confirm this payment."
 msgstr ""
 
@@ -2161,8 +2070,7 @@ msgid "The renewal payment failed."
 msgstr ""
 
 #. translators: %s: level name.
-#: src/Gateway/Webhooks/WebhookDispatcher.php:170
-#: src/Service/RenewalService.php:108
+#: src/Gateway/Webhooks/WebhookDispatcher.php:170 src/Service/RenewalService.php:108
 #, php-format
 msgid "%s — renewal"
 msgstr ""
@@ -2179,15 +2087,11 @@ msgstr ""
 msgid "Payment overdue."
 msgstr ""
 
-#: src/Modules/Access/AccessModule.php:35
-#: src/Modules/Foundation/SettingsFields.php:36
+#: src/Modules/Access/AccessModule.php:35 src/Modules/Foundation/SettingsFields.php:36
 msgid "Content access"
 msgstr ""
 
-#: src/Modules/Access/Admin/ContentMetaBox.php:48
-#: src/Modules/Access/Admin/ContentMetaBox.php:184
-#: src/Modules/Access/Admin/TermFields.php:69
-#: src/Modules/Access/Admin/TermFields.php:79
+#: src/Modules/Access/Admin/ContentMetaBox.php:48 src/Modules/Access/Admin/ContentMetaBox.php:190 src/Modules/Access/Admin/TermFields.php:72 src/Modules/Access/Admin/TermFields.php:82
 msgid "Membership access"
 msgstr ""
 
@@ -2199,28 +2103,35 @@ msgstr ""
 msgid "Only members of the checked levels can see this content. Leave all unchecked for public content (category rules and access rules may still apply)."
 msgstr ""
 
-#: src/Modules/Access/Admin/ContentMetaBox.php:147
+#: src/Modules/Access/Admin/ContentMetaBox.php:71 src/Modules/Access/Admin/TermFields.php:63
+msgid "Available after"
+msgstr ""
+
+#: src/Modules/Access/Admin/ContentMetaBox.php:71 src/Modules/Access/Admin/TermFields.php:63
+msgid "days of membership"
+msgstr ""
+
+#: src/Modules/Access/Admin/ContentMetaBox.php:153
 msgid "Access"
 msgstr ""
 
-#: src/Modules/Access/Admin/ContentMetaBox.php:185
+#: src/Modules/Access/Admin/ContentMetaBox.php:191
 msgid "— No change —"
 msgstr ""
 
-#: src/Modules/Access/Admin/ContentMetaBox.php:185
+#: src/Modules/Access/Admin/ContentMetaBox.php:191
 msgid "Add level"
 msgstr ""
 
-#: src/Modules/Access/Admin/ContentMetaBox.php:185
+#: src/Modules/Access/Admin/ContentMetaBox.php:191
 msgid "Remove level"
 msgstr ""
 
-#: src/Modules/Access/Admin/ContentMetaBox.php:185
+#: src/Modules/Access/Admin/ContentMetaBox.php:191
 msgid "Make public"
 msgstr ""
 
-#: src/Modules/Access/Admin/TermFields.php:69
-#: src/Modules/Access/Admin/TermFields.php:79
+#: src/Modules/Access/Admin/TermFields.php:72 src/Modules/Access/Admin/TermFields.php:82
 msgid "Content in this term is only visible to members of the checked levels."
 msgstr ""
 
@@ -2234,22 +2145,13 @@ msgstr ""
 msgid "Your access to this content has ended."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:47
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:203
-#: src/Rest/BillingController.php:325
-#: src/Rest/BillingController.php:336
-#: src/Rest/BillingController.php:373
-#: src/Rest/BillingController.php:384
-#: templates/account/dashboard.php:209
+#: src/Modules/Billing/Admin/OrdersListTable.php:47 src/Modules/Billing/Admin/SubscriptionsScreen.php:203 src/Rest/BillingController.php:323 src/Rest/BillingController.php:334
+#: src/Rest/BillingController.php:371 src/Rest/BillingController.php:382 templates/account/dashboard.php:209
 msgid "Order"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:48
-#: src/Modules/Billing/Admin/OrdersScreen.php:178
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:49
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:111
-#: src/Modules/Emails/Admin/EmailsScreen.php:97
-#: src/Modules/Memberships/MembersListTable.php:63
+#: src/Modules/Billing/Admin/OrdersListTable.php:48 src/Modules/Billing/Admin/OrdersScreen.php:178 src/Modules/Billing/Admin/SubscriptionsListTable.php:49 src/Modules/Billing/Admin/SubscriptionsScreen.php:111
+#: src/Modules/Emails/Admin/EmailsScreen.php:97 src/Modules/Memberships/MembersListTable.php:63 src/Rest/MembershipsController.php:245
 msgid "Member"
 msgstr ""
 
@@ -2257,52 +2159,28 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:50
-#: src/Modules/Billing/Admin/OrdersScreen.php:118
-#: src/Modules/Billing/Admin/OrdersScreen.php:136
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:203
-#: templates/account/dashboard.php:210
-#: templates/checkout/confirmation.php:53
+#: src/Modules/Billing/Admin/OrdersListTable.php:50 src/Modules/Billing/Admin/OrdersScreen.php:118 src/Modules/Billing/Admin/OrdersScreen.php:136 src/Modules/Billing/Admin/SubscriptionsScreen.php:203
+#: templates/account/dashboard.php:210 templates/checkout/confirmation.php:53
 msgid "Total"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:51
-#: templates/checkout/form.php:177
+#: src/Modules/Billing/Admin/OrdersListTable.php:51 templates/checkout/form.php:178
 msgid "Payment"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:52
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:52
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:203
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:229
-#: src/Modules/Billing/Admin/ToolsScreen.php:155
-#: src/Modules/Coupons/CouponsListTable.php:51
-#: src/Modules/Coupons/CouponsScreen.php:165
-#: src/Modules/Emails/Admin/EmailsScreen.php:86
-#: src/Modules/Emails/Admin/EmailsScreen.php:145
-#: src/Modules/Levels/LevelsScreen.php:127
-#: src/Modules/Levels/LevelsScreen.php:270
-#: src/Modules/Memberships/MembersListTable.php:65
-#: src/Modules/Memberships/MembersScreen.php:195
-#: templates/account/dashboard.php:67
-#: templates/account/dashboard.php:211
+#: src/Modules/Billing/Admin/OrdersListTable.php:52 src/Modules/Billing/Admin/SubscriptionsListTable.php:52 src/Modules/Billing/Admin/SubscriptionsScreen.php:203 src/Modules/Billing/Admin/SubscriptionsScreen.php:229
+#: src/Modules/Billing/Admin/ToolsScreen.php:155 src/Modules/Coupons/CouponsListTable.php:51 src/Modules/Coupons/CouponsScreen.php:166 src/Modules/Emails/Admin/EmailsScreen.php:86
+#: src/Modules/Emails/Admin/EmailsScreen.php:145 src/Modules/Levels/LevelsScreen.php:151 src/Modules/Levels/LevelsScreen.php:294 src/Modules/Memberships/MembersListTable.php:65
+#: src/Modules/Memberships/MembersScreen.php:196 templates/account/dashboard.php:67 templates/account/dashboard.php:211
 msgid "Status"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:53
-#: src/Modules/Billing/Admin/OrdersScreen.php:146
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:203
-#: src/Modules/Billing/Admin/ToolsScreen.php:187
-#: src/Modules/Emails/Admin/EmailsScreen.php:145
-#: src/Modules/Memberships/MembersScreen.php:239
-#: templates/account/dashboard.php:208
+#: src/Modules/Billing/Admin/OrdersListTable.php:53 src/Modules/Billing/Admin/OrdersScreen.php:146 src/Modules/Billing/Admin/SubscriptionsScreen.php:203 src/Modules/Billing/Admin/ToolsScreen.php:187
+#: src/Modules/Emails/Admin/EmailsScreen.php:145 src/Modules/Memberships/MembersScreen.php:240 templates/account/dashboard.php:208
 msgid "Date"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:72
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:73
-#: src/Modules/Billing/Admin/ToolsScreen.php:137
-#: src/Modules/Billing/Admin/ToolsScreen.php:182
+#: src/Modules/Billing/Admin/OrdersListTable.php:72 src/Modules/Billing/Admin/SubscriptionsListTable.php:73 src/Modules/Billing/Admin/ToolsScreen.php:137 src/Modules/Billing/Admin/ToolsScreen.php:182
 #: src/Modules/Memberships/MembersListTable.php:94
 msgid "All"
 msgstr ""
@@ -2315,9 +2193,7 @@ msgstr ""
 msgid "All gateways"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersListTable.php:94
-#: src/Modules/Billing/Admin/ToolsScreen.php:186
-#: src/Modules/Memberships/MembersListTable.php:139
+#: src/Modules/Billing/Admin/OrdersListTable.php:94 src/Modules/Billing/Admin/ToolsScreen.php:186 src/Modules/Memberships/MembersListTable.php:139
 msgid "Filter"
 msgstr ""
 
@@ -2339,10 +2215,7 @@ msgstr ""
 msgid "You are not allowed to manage orders."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:61
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:239
-#: src/Modules/Billing/BillingModule.php:235
-#: src/Modules/Billing/BillingModule.php:236
+#: src/Modules/Billing/Admin/OrdersScreen.php:61 src/Modules/Billing/Admin/SubscriptionsScreen.php:239 src/Modules/Billing/BillingModule.php:236 src/Modules/Billing/BillingModule.php:237
 msgid "Orders"
 msgstr ""
 
@@ -2350,8 +2223,7 @@ msgstr ""
 msgid "Search orders"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:93
-#: src/Service/OrderService.php:381
+#: src/Modules/Billing/Admin/OrdersScreen.php:93 src/Service/OrderService.php:381
 msgid "Order not found."
 msgstr ""
 
@@ -2369,19 +2241,12 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:116
-#: src/Modules/Billing/Admin/OrdersScreen.php:146
-#: src/Modules/Billing/Admin/OrdersScreen.php:271
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:51
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:113
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:229
-#: src/Modules/Coupons/CouponsScreen.php:177
+#: src/Modules/Billing/Admin/OrdersScreen.php:116 src/Modules/Billing/Admin/OrdersScreen.php:146 src/Modules/Billing/Admin/OrdersScreen.php:273 src/Modules/Billing/Admin/SubscriptionsListTable.php:51
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:113 src/Modules/Billing/Admin/SubscriptionsScreen.php:229 src/Modules/Coupons/CouponsScreen.php:178
 msgid "Amount"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:117
-#: src/Modules/Billing/Admin/OrdersScreen.php:135
-#: templates/checkout/summary.php:28
+#: src/Modules/Billing/Admin/OrdersScreen.php:117 src/Modules/Billing/Admin/OrdersScreen.php:135 templates/checkout/summary.php:28
 msgid "Tax"
 msgstr ""
 
@@ -2395,7 +2260,6 @@ msgstr ""
 msgid "Discounts (coupon %s)"
 msgstr ""
 
-#. translators: %s: coupon code.
 #: src/Modules/Billing/Admin/OrdersScreen.php:133
 msgid "Discounts and credits"
 msgstr ""
@@ -2408,8 +2272,7 @@ msgstr ""
 msgid "Credit note"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:146
-#: src/Modules/Billing/Admin/OrdersScreen.php:274
+#: src/Modules/Billing/Admin/OrdersScreen.php:146 src/Modules/Billing/Admin/OrdersScreen.php:276
 msgid "Reason"
 msgstr ""
 
@@ -2425,15 +2288,11 @@ msgstr ""
 msgid "Add note"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:181
-#: src/Modules/Billing/BillingModule.php:57
-#: src/Modules/Levels/LevelsScreen.php:283
-#: src/Modules/Levels/LevelsScreen.php:284
+#: src/Modules/Billing/Admin/OrdersScreen.php:181 src/Modules/Billing/BillingModule.php:58 src/Modules/Levels/LevelsScreen.php:307 src/Modules/Levels/LevelsScreen.php:308
 msgid "Billing"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:185
-#: src/Modules/Billing/Admin/ToolsScreen.php:194
+#: src/Modules/Billing/Admin/OrdersScreen.php:185 src/Modules/Billing/Admin/ToolsScreen.php:194
 msgid "Details"
 msgstr ""
 
@@ -2489,10 +2348,7 @@ msgstr ""
 msgid "Reverse charge applied"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:222
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:161
-#: src/Modules/Memberships/MembersScreen.php:202
-#: templates/account/dashboard.php:70
+#: src/Modules/Billing/Admin/OrdersScreen.php:222 src/Modules/Billing/Admin/SubscriptionsScreen.php:161 src/Modules/Memberships/MembersScreen.php:203 templates/account/dashboard.php:70
 msgid "Actions"
 msgstr ""
 
@@ -2504,105 +2360,86 @@ msgstr ""
 msgid "Mark this order as paid? Access is granted immediately."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:247
+#: src/Modules/Billing/Admin/OrdersScreen.php:248
 msgid "Cancel order"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:249
+#: src/Modules/Billing/Admin/OrdersScreen.php:250
 msgid "Cancel this unpaid order?"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:264
-#: src/Modules/Billing/Admin/OrdersScreen.php:286
+#: src/Modules/Billing/Admin/OrdersScreen.php:266 src/Modules/Billing/Admin/OrdersScreen.php:288
 msgid "Refund"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:277
+#: src/Modules/Billing/Admin/OrdersScreen.php:279
 msgid "Also end the membership and cancel the subscription now"
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:282
+#: src/Modules/Billing/Admin/OrdersScreen.php:284
 msgid "Manual payments are refunded outside this site; this only records the refund."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:284
+#: src/Modules/Billing/Admin/OrdersScreen.php:286
 msgid "This gateway only supports full refunds."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:286
+#: src/Modules/Billing/Admin/OrdersScreen.php:288
 msgid "Refund this amount? This cannot be undone."
 msgstr ""
 
 #. translators: %s: user name.
-#: src/Modules/Billing/Admin/OrdersScreen.php:308
+#: src/Modules/Billing/Admin/OrdersScreen.php:310
 #, php-format
 msgid "Marked as paid by %s."
 msgstr ""
 
-#. translators: %s: user name.
-#: src/Modules/Billing/Admin/OrdersScreen.php:309
+#: src/Modules/Billing/Admin/OrdersScreen.php:311
 msgid "Order marked as paid."
 msgstr ""
 
 #. translators: %s: user name.
-#: src/Modules/Billing/Admin/OrdersScreen.php:312
+#: src/Modules/Billing/Admin/OrdersScreen.php:314
 #, php-format
 msgid "Cancelled by %s."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:314
+#: src/Modules/Billing/Admin/OrdersScreen.php:316
 msgid "Order cancelled."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:326
+#: src/Modules/Billing/Admin/OrdersScreen.php:328
 msgid "Refund requested. It is recorded here once the payment gateway approves it."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:326
+#: src/Modules/Billing/Admin/OrdersScreen.php:328
 msgid "Refund recorded."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:330
+#: src/Modules/Billing/Admin/OrdersScreen.php:332
 msgid "Note added."
 msgstr ""
 
-#: src/Modules/Billing/Admin/OrdersScreen.php:336
+#: src/Modules/Billing/Admin/OrdersScreen.php:338
 msgid "Enter a valid amount."
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:48
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:229
-#: src/Rest/BillingController.php:226
-#: src/Rest/BillingController.php:241
-#: src/Rest/MeController.php:174
+#: src/Modules/Billing/Admin/SubscriptionsListTable.php:48 src/Modules/Billing/Admin/SubscriptionsScreen.php:229 src/Rest/BillingController.php:224 src/Rest/BillingController.php:239
+#: src/Rest/MeController.php:173
 msgid "Subscription"
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:50
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:112
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:229
-#: src/Modules/Billing/Admin/ToolsScreen.php:187
-#: src/Modules/Memberships/MembersListTable.php:64
-#: src/Modules/Memberships/MembersScreen.php:194
-#: src/Modules/Memberships/MembersScreen.php:325
-#: src/Rest/LevelsController.php:191
-#: src/Rest/LevelsController.php:206
-#: src/Rest/LevelsController.php:220
-#: templates/account/dashboard.php:66
-#: assets/js/blocks.js:92
-#: assets/js/blocks.js:94
+#: src/Modules/Billing/Admin/SubscriptionsListTable.php:50 src/Modules/Billing/Admin/SubscriptionsScreen.php:112 src/Modules/Billing/Admin/SubscriptionsScreen.php:229 src/Modules/Billing/Admin/ToolsScreen.php:187
+#: src/Modules/Memberships/MembersListTable.php:64 src/Modules/Memberships/MembersScreen.php:195 src/Modules/Memberships/MembersScreen.php:326 src/Rest/LevelsController.php:190
+#: src/Rest/LevelsController.php:205 src/Rest/LevelsController.php:219 templates/account/dashboard.php:66
 msgid "Level"
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:53
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:131
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:229
+#: src/Modules/Billing/Admin/SubscriptionsListTable.php:53 src/Modules/Billing/Admin/SubscriptionsScreen.php:131 src/Modules/Billing/Admin/SubscriptionsScreen.php:229
 msgid "Next payment"
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsListTable.php:54
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:146
-#: src/Modules/Billing/Admin/ToolsScreen.php:155
+#: src/Modules/Billing/Admin/SubscriptionsListTable.php:54 src/Modules/Billing/Admin/SubscriptionsScreen.php:146 src/Modules/Billing/Admin/ToolsScreen.php:155
 msgid "Gateway"
 msgstr ""
 
@@ -2626,10 +2463,7 @@ msgstr ""
 msgid "You are not allowed to manage subscriptions."
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:65
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:228
-#: src/Modules/Billing/BillingModule.php:242
-#: src/Modules/Billing/BillingModule.php:243
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:65 src/Modules/Billing/Admin/SubscriptionsScreen.php:228 src/Modules/Billing/BillingModule.php:243 src/Modules/Billing/BillingModule.php:244
 #: templates/account/dashboard.php:105
 msgid "Subscriptions"
 msgstr ""
@@ -2684,10 +2518,7 @@ msgstr ""
 msgid "renewals billed by the gateway"
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:157
-#: src/Rest/CouponsController.php:143
-#: src/Rest/CouponsController.php:156
-#: src/Rest/CouponsController.php:171
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:157 src/Rest/CouponsController.php:142 src/Rest/CouponsController.php:155 src/Rest/CouponsController.php:170
 msgid "Coupon"
 msgstr ""
 
@@ -2711,13 +2542,11 @@ msgstr ""
 msgid "Cancel now? The member loses access immediately and is not refunded automatically."
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:172
-#: src/Modules/Memberships/MembersScreen.php:289
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:172 src/Modules/Memberships/MembersScreen.php:290
 msgid "Undo cancellation"
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:175
-#: src/Modules/Memberships/MembersScreen.php:286
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:175 src/Modules/Memberships/MembersScreen.php:287
 msgid "Resume"
 msgstr ""
 
@@ -2725,8 +2554,7 @@ msgstr ""
 msgid "Pause until"
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:187
-#: templates/account/dashboard.php:184
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:187 templates/account/dashboard.php:184
 msgid "Pause"
 msgstr ""
 
@@ -2734,8 +2562,7 @@ msgstr ""
 msgid "Leave the date empty to pause until resumed manually."
 msgstr ""
 
-#: src/Modules/Billing/Admin/SubscriptionsScreen.php:192
-#: src/Modules/Foundation/SettingsFields.php:35
+#: src/Modules/Billing/Admin/SubscriptionsScreen.php:192 src/Modules/Foundation/SettingsFields.php:35
 msgid "Payments"
 msgstr ""
 
@@ -2767,8 +2594,7 @@ msgstr ""
 msgid "You are not allowed to view this page."
 msgstr ""
 
-#: src/Modules/Billing/Admin/ToolsScreen.php:72
-#: src/Modules/Billing/BillingModule.php:249
+#: src/Modules/Billing/Admin/ToolsScreen.php:72 src/Modules/Billing/BillingModule.php:250
 msgid "Membership Tools"
 msgstr ""
 
@@ -2788,8 +2614,7 @@ msgstr ""
 msgid "Received"
 msgstr ""
 
-#: src/Modules/Billing/Admin/ToolsScreen.php:155
-#: src/Modules/Memberships/MembersScreen.php:240
+#: src/Modules/Billing/Admin/ToolsScreen.php:155 src/Modules/Memberships/MembersScreen.php:241
 msgid "Event"
 msgstr ""
 
@@ -2805,13 +2630,11 @@ msgstr ""
 msgid "Process again"
 msgstr ""
 
-#: src/Modules/Billing/Admin/ToolsScreen.php:182
-#: src/Modules/Billing/Admin/ToolsScreen.php:187
+#: src/Modules/Billing/Admin/ToolsScreen.php:182 src/Modules/Billing/Admin/ToolsScreen.php:187
 msgid "Channel"
 msgstr ""
 
 #: src/Modules/Billing/Admin/ToolsScreen.php:187
-#: assets/js/blocks.js:169
 msgid "Message"
 msgstr ""
 
@@ -2823,36 +2646,30 @@ msgstr ""
 msgid "The event was queued for processing."
 msgstr ""
 
-#: src/Modules/Billing/BillingModule.php:250
+#: src/Modules/Billing/BillingModule.php:251
 msgid "Tools"
 msgstr ""
 
 #. translators: %s: URL.
-#: src/Modules/Billing/BillingModule.php:301
+#: src/Modules/Billing/BillingModule.php:302
 #, php-format
 msgid "Webhook URL: %s"
 msgstr ""
 
-#: src/Modules/Billing/BillingModule.php:318
+#: src/Modules/Billing/BillingModule.php:319
 msgid "Enable one or more payment gateways. Credentials can also be defined as constants in wp-config.php; constants always win over values saved here."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:46
-#: src/Modules/Coupons/CouponsScreen.php:159
+#: src/Modules/Coupons/CouponsListTable.php:46 src/Modules/Coupons/CouponsScreen.php:160
 msgid "Code"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:47
-#: src/Modules/Coupons/CouponsScreen.php:170
+#: src/Modules/Coupons/CouponsListTable.php:47 src/Modules/Coupons/CouponsScreen.php:171
 msgid "Discount"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:48
-#: src/Modules/Coupons/CouponsScreen.php:271
-#: src/Modules/Levels/LevelsModule.php:37
-#: src/Modules/Levels/LevelsModule.php:76
+#: src/Modules/Coupons/CouponsListTable.php:48 src/Modules/Coupons/CouponsScreen.php:272 src/Modules/Levels/LevelsModule.php:37 src/Modules/Levels/LevelsModule.php:76
 #: src/Modules/Levels/LevelsModule.php:77
-#: assets/js/blocks.js:26
 msgid "Levels"
 msgstr ""
 
@@ -2860,14 +2677,11 @@ msgstr ""
 msgid "Uses"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:50
-#: src/Modules/Coupons/CouponsScreen.php:232
+#: src/Modules/Coupons/CouponsListTable.php:50 src/Modules/Coupons/CouponsScreen.php:233
 msgid "Valid"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:106
-#: src/Modules/Foundation/SettingsScreen.php:177
-#: src/Modules/Levels/LevelsScreen.php:162
+#: src/Modules/Coupons/CouponsListTable.php:106 src/Modules/Foundation/SettingsScreen.php:178 src/Modules/Levels/LevelsScreen.php:186
 msgid "Edit"
 msgstr ""
 
@@ -2875,13 +2689,11 @@ msgstr ""
 msgid "Delete this coupon?"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:107
-#: src/Modules/Levels/LevelsScreen.php:167
+#: src/Modules/Coupons/CouponsListTable.php:107 src/Modules/Levels/LevelsScreen.php:191
 msgid "Delete"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsListTable.php:124
-#: src/Modules/Memberships/MembersListTable.php:134
+#: src/Modules/Coupons/CouponsListTable.php:124 src/Modules/Memberships/MembersListTable.php:134
 msgid "All levels"
 msgstr ""
 
@@ -2901,10 +2713,7 @@ msgstr ""
 msgid "No coupons yet."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsModule.php:37
-#: src/Modules/Coupons/CouponsModule.php:71
-#: src/Modules/Coupons/CouponsModule.php:72
-#: src/Modules/Coupons/CouponsScreen.php:87
+#: src/Modules/Coupons/CouponsModule.php:37 src/Modules/Coupons/CouponsModule.php:71 src/Modules/Coupons/CouponsModule.php:72 src/Modules/Coupons/CouponsScreen.php:88
 msgid "Coupons"
 msgstr ""
 
@@ -2912,219 +2721,211 @@ msgstr ""
 msgid "Discount codes with usage limits, recurring discounts, trial overrides and per-level prices."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:61
+#: src/Modules/Coupons/CouponsScreen.php:62
 msgid "You are not allowed to manage coupons."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:88
-#: src/Modules/Coupons/CouponsScreen.php:144
+#: src/Modules/Coupons/CouponsScreen.php:89 src/Modules/Coupons/CouponsScreen.php:145
 msgid "Add New Coupon"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:94
+#: src/Modules/Coupons/CouponsScreen.php:95
 msgid "Search codes"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:134
+#: src/Modules/Coupons/CouponsScreen.php:135
 msgid "Coupon not found."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:144
+#: src/Modules/Coupons/CouponsScreen.php:145
 msgid "Edit Coupon"
 msgstr ""
 
 #. translators: 1: times used, 2: limit.
-#: src/Modules/Coupons/CouponsScreen.php:150
+#: src/Modules/Coupons/CouponsScreen.php:151
 #, php-format
 msgid "Used %1$d times (limit: %2$s)."
 msgstr ""
 
-#. translators: 1: times used, 2: limit.
-#: src/Modules/Coupons/CouponsScreen.php:150
+#: src/Modules/Coupons/CouponsScreen.php:151
 msgid "none"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:161
+#: src/Modules/Coupons/CouponsScreen.php:162
 msgid "Letters, numbers, dashes and underscores. Not case sensitive."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:162
-#: src/Modules/Foundation/SettingsScreen.php:216
-#: src/Modules/Levels/LevelsScreen.php:250
+#: src/Modules/Coupons/CouponsScreen.php:163 src/Modules/Foundation/SettingsScreen.php:217 src/Modules/Levels/LevelsScreen.php:274
 msgid "Description"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:164
+#: src/Modules/Coupons/CouponsScreen.php:165
 msgid "For your reference only."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:168
+#: src/Modules/Coupons/CouponsScreen.php:169
 msgid "Inactive"
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Modules/Coupons/CouponsScreen.php:182
+#: src/Modules/Coupons/CouponsScreen.php:183
 #, php-format
 msgid "Percent (e.g. 25) or an amount in %s."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:186
+#: src/Modules/Coupons/CouponsScreen.php:187
 msgid "Applies to"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:191
+#: src/Modules/Coupons/CouponsScreen.php:192
 msgid "First payment and renewals"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:192
+#: src/Modules/Coupons/CouponsScreen.php:193
 msgid "First payment only"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:193
+#: src/Modules/Coupons/CouponsScreen.php:194
 msgid "Renewals only"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:200
+#: src/Modules/Coupons/CouponsScreen.php:201
 msgid "Number of discounted renewals"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:202
+#: src/Modules/Coupons/CouponsScreen.php:203
 msgid "Leave empty to discount every renewal."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:204
+#: src/Modules/Coupons/CouponsScreen.php:205
 msgid "Different first-payment discount"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:208
+#: src/Modules/Coupons/CouponsScreen.php:209
 msgid "— Same as above —"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:213
+#: src/Modules/Coupons/CouponsScreen.php:214
 msgid "First payment discount amount"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:219
+#: src/Modules/Coupons/CouponsScreen.php:220
 msgid "Give a trial of"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:220
+#: src/Modules/Coupons/CouponsScreen.php:221
 msgid "Trial length"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:222
+#: src/Modules/Coupons/CouponsScreen.php:223
 msgid "Trial unit"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:228
-#: src/Modules/Levels/LevelsScreen.php:324
+#: src/Modules/Coupons/CouponsScreen.php:229 src/Modules/Levels/LevelsScreen.php:348
 msgid "for"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:230
+#: src/Modules/Coupons/CouponsScreen.php:231
 msgid "Replaces the level’s trial for subscriptions."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:235
+#: src/Modules/Coupons/CouponsScreen.php:236
 msgid "until"
 msgstr ""
 
 #. translators: %s: timezone name.
-#: src/Modules/Coupons/CouponsScreen.php:240
+#: src/Modules/Coupons/CouponsScreen.php:241
 #, php-format
 msgid "Site time (%s). Leave empty for no limit."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:244
+#: src/Modules/Coupons/CouponsScreen.php:245
 msgid "Usage limits"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:247
+#: src/Modules/Coupons/CouponsScreen.php:248
 msgid "uses in total;"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:249
+#: src/Modules/Coupons/CouponsScreen.php:250
 msgid "per member within"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:251
+#: src/Modules/Coupons/CouponsScreen.php:252
 msgid "days"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:252
+#: src/Modules/Coupons/CouponsScreen.php:253
 msgid "0 = unlimited / all time."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:254
-#: src/Modules/Levels/LevelsScreen.php:454
+#: src/Modules/Coupons/CouponsScreen.php:255 src/Modules/Levels/LevelsScreen.php:467
 msgid "Plan changes"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:255
+#: src/Modules/Coupons/CouponsScreen.php:256
 msgid "Can be used when upgrading or downgrading"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:256
+#: src/Modules/Coupons/CouponsScreen.php:257
 msgid "Apply automatically"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:258
+#: src/Modules/Coupons/CouponsScreen.php:259
 msgid "— No —"
 msgstr ""
 
 #. translators: %s: level group.
-#: src/Modules/Coupons/CouponsScreen.php:263
+#: src/Modules/Coupons/CouponsScreen.php:264
 #, php-format
 msgid "To checkouts of group “%s”"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:268
+#: src/Modules/Coupons/CouponsScreen.php:269
 msgid "Useful for sales: combine with the validity dates."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:272
+#: src/Modules/Coupons/CouponsScreen.php:273
 msgid "Leave all unchecked to allow every level. Optionally give a level a completely different price with this coupon."
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:289
+#: src/Modules/Coupons/CouponsScreen.php:290
 msgid "Custom price:"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:290
+#: src/Modules/Coupons/CouponsScreen.php:291
 msgid "First payment"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:291
+#: src/Modules/Coupons/CouponsScreen.php:292
 msgid "first"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:292
-#: src/Modules/Levels/LevelsScreen.php:305
+#: src/Modules/Coupons/CouponsScreen.php:293 src/Modules/Levels/LevelsScreen.php:329
 msgid "Recurring amount"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:293
+#: src/Modules/Coupons/CouponsScreen.php:294
 msgid "recurring"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:294
-#: src/Modules/Levels/LevelsScreen.php:308
+#: src/Modules/Coupons/CouponsScreen.php:295 src/Modules/Levels/LevelsScreen.php:332
 msgid "every"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:295
+#: src/Modules/Coupons/CouponsScreen.php:296
 msgid "Interval"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:297
+#: src/Modules/Coupons/CouponsScreen.php:298
 msgid "Period"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:308
+#: src/Modules/Coupons/CouponsScreen.php:309
 msgid "Save Coupon"
 msgstr ""
 
-#: src/Modules/Coupons/CouponsScreen.php:308
+#: src/Modules/Coupons/CouponsScreen.php:309
 msgid "Create Coupon"
 msgstr ""
 
@@ -3144,10 +2945,7 @@ msgstr ""
 msgid "You are not allowed to manage emails."
 msgstr ""
 
-#: src/Modules/Emails/Admin/EmailsScreen.php:83
-#: src/Modules/Emails/EmailsModule.php:32
-#: src/Modules/Emails/EmailsModule.php:59
-#: src/Modules/Emails/EmailsModule.php:60
+#: src/Modules/Emails/Admin/EmailsScreen.php:83 src/Modules/Emails/EmailsModule.php:32 src/Modules/Emails/EmailsModule.php:59 src/Modules/Emails/EmailsModule.php:60
 #: src/Modules/Foundation/SettingsFields.php:38
 msgid "Emails"
 msgstr ""
@@ -3168,8 +2966,7 @@ msgstr ""
 msgid "Recipient"
 msgstr ""
 
-#: src/Modules/Emails/Admin/EmailsScreen.php:86
-#: src/Modules/Emails/Admin/EmailsScreen.php:145
+#: src/Modules/Emails/Admin/EmailsScreen.php:86 src/Modules/Emails/Admin/EmailsScreen.php:145
 msgid "Subject"
 msgstr ""
 
@@ -3270,11 +3067,7 @@ msgid "Welcome to {site_name} — your {level_name} membership is active"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:30
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Thank you for joining {site_name}. Your <strong>{level_name}</strong> membership is now active.</p>\n"
-"<p><strong>Order:</strong> {order_number}<br><strong>Total paid:</strong> {order_total}<br>{next_payment_line}</p>\n"
-"<p>You can manage your membership on your account page: <a href=\"{account_url}\">{account_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Thank you for joining {site_name}. Your <strong>{level_name}</strong> membership is now active.</p>\n<p><strong>Order:</strong> {order_number}<br><strong>Total paid:</strong> {order_total}<br>{next_payment_line}</p>\n<p>You can manage your membership on your account page: <a href=\"{account_url}\">{account_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:33
@@ -3290,10 +3083,7 @@ msgid "Welcome to {site_name}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:37
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> membership at {site_name} is active.</p>\n"
-"<p>Log in any time: <a href=\"{login_url}\">{login_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> membership at {site_name} is active.</p>\n<p>Log in any time: <a href=\"{login_url}\">{login_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:40
@@ -3309,11 +3099,7 @@ msgid "Your {site_name} order {order_number} — payment instructions"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:44
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Thank you for your order of <strong>{level_name}</strong> ({order_total}).</p>\n"
-"<p>{payment_instructions}</p>\n"
-"<p>Please include the order number <strong>{order_number}</strong> with your payment.</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Thank you for your order of <strong>{level_name}</strong> ({order_total}).</p>\n<p>{payment_instructions}</p>\n<p>Please include the order number <strong>{order_number}</strong> with your payment.</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:47
@@ -3329,10 +3115,7 @@ msgid "Your {site_name} membership was changed to {level_name}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:51
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your membership is now <strong>{level_name}</strong>.</p>\n"
-"<p><strong>Charged today:</strong> {order_total}<br>{next_payment_line}</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your membership is now <strong>{level_name}</strong>.</p>\n<p><strong>Charged today:</strong> {order_total}<br>{next_payment_line}</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:54
@@ -3348,11 +3131,7 @@ msgid "You now have {level_name} access at {site_name}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:58
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>You have been given a <strong>{level_name}</strong> membership at {site_name}.</p>\n"
-"<p>{membership_end_line}</p>\n"
-"<p>Log in: <a href=\"{login_url}\">{login_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>You have been given a <strong>{level_name}</strong> membership at {site_name}.</p>\n<p>{membership_end_line}</p>\n<p>Log in: <a href=\"{login_url}\">{login_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:61
@@ -3368,10 +3147,7 @@ msgid "Receipt for your {site_name} membership"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:65
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>We received your payment of <strong>{order_total}</strong> for <strong>{level_name}</strong>.</p>\n"
-"<p><strong>Invoice:</strong> {invoice_number}<br>{next_payment_line}</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>We received your payment of <strong>{order_total}</strong> for <strong>{level_name}</strong>.</p>\n<p><strong>Invoice:</strong> {invoice_number}<br>{next_payment_line}</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:68
@@ -3387,11 +3163,7 @@ msgid "Your {site_name} membership renewal is due"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:72
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> membership renewal of <strong>{order_total}</strong> is due.</p>\n"
-"<p>{payment_instructions}</p>\n"
-"<p>Please include the order number <strong>{order_number}</strong>.</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> membership renewal of <strong>{order_total}</strong> is due.</p>\n<p>{payment_instructions}</p>\n<p>Please include the order number <strong>{order_number}</strong>.</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:77
@@ -3403,12 +3175,7 @@ msgid "Action needed: your {site_name} payment failed"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:79
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>We could not charge your payment method for your <strong>{level_name}</strong> membership.</p>\n"
-"<p><strong>Reason:</strong> {error}</p>\n"
-"<p>{retry_line}</p>\n"
-"<p>Please update your payment method to keep your access: <a href=\"{account_url}\">{account_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>We could not charge your payment method for your <strong>{level_name}</strong> membership.</p>\n<p><strong>Reason:</strong> {error}</p>\n<p>{retry_line}</p>\n<p>Please update your payment method to keep your access: <a href=\"{account_url}\">{account_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:82
@@ -3419,16 +3186,12 @@ msgstr ""
 msgid "Sent after the last retry failed."
 msgstr ""
 
-#: src/Modules/Emails/EmailTemplates.php:85
-#: src/Modules/Emails/EmailTemplates.php:106
+#: src/Modules/Emails/EmailTemplates.php:85 src/Modules/Emails/EmailTemplates.php:106
 msgid "Your {site_name} membership has ended"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:86
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>We could not collect payment for your <strong>{level_name}</strong> membership after several attempts, so it has ended.</p>\n"
-"<p>You can rejoin any time: <a href=\"{levels_url}\">{levels_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>We could not collect payment for your <strong>{level_name}</strong> membership after several attempts, so it has ended.</p>\n<p>You can rejoin any time: <a href=\"{levels_url}\">{levels_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:89
@@ -3444,10 +3207,7 @@ msgid "Please confirm your {site_name} payment"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:93
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your bank needs you to confirm the payment for your <strong>{level_name}</strong> membership.</p>\n"
-"<p>Please visit your account page to complete it: <a href=\"{account_url}\">{account_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your bank needs you to confirm the payment for your <strong>{level_name}</strong> membership.</p>\n<p>Please visit your account page to complete it: <a href=\"{account_url}\">{account_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:96
@@ -3463,10 +3223,7 @@ msgid "Your {site_name} subscription was cancelled"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:100
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> subscription was cancelled. You keep access until <strong>{membership_end_date}</strong>.</p>\n"
-"<p>Changed your mind? You can undo the cancellation on your account page: <a href=\"{account_url}\">{account_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> subscription was cancelled. You keep access until <strong>{membership_end_date}</strong>.</p>\n<p>Changed your mind? You can undo the cancellation on your account page: <a href=\"{account_url}\">{account_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:103
@@ -3478,10 +3235,7 @@ msgid "Sent when a membership ends because it was cancelled."
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:107
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> membership has ended.</p>\n"
-"<p>You can rejoin any time: <a href=\"{levels_url}\">{levels_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> membership has ended.</p>\n<p>You can rejoin any time: <a href=\"{levels_url}\">{levels_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:110
@@ -3497,10 +3251,7 @@ msgid "Your {site_name} membership has expired"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:114
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> membership expired on {membership_end_date}.</p>\n"
-"<p>Renew here: <a href=\"{renew_url}\">{renew_url}</a></p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> membership expired on {membership_end_date}.</p>\n<p>Renew here: <a href=\"{renew_url}\">{renew_url}</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:117
@@ -3516,9 +3267,7 @@ msgid "Your {site_name} membership is suspended"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:121
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> membership has been suspended. Please contact us if you have questions.</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> membership has been suspended. Please contact us if you have questions.</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:124
@@ -3534,9 +3283,7 @@ msgid "Your {site_name} subscription is paused"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:128
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> subscription is paused. {resume_line}</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> subscription is paused. {resume_line}</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:131
@@ -3552,9 +3299,7 @@ msgid "Welcome back — your {site_name} subscription has resumed"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:135
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>Your <strong>{level_name}</strong> subscription is active again. {next_payment_line}</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>Your <strong>{level_name}</strong> subscription is active again. {next_payment_line}</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:138
@@ -3570,9 +3315,7 @@ msgid "Refund for your {site_name} order {order_number}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:142
-msgid ""
-"<p>Hi {member_first_name},</p>\n"
-"<p>We refunded <strong>{refund_amount}</strong> for order {order_number}. It can take a few days to appear on your statement.</p>"
+msgid "<p>Hi {member_first_name},</p>\n<p>We refunded <strong>{refund_amount}</strong> for order {order_number}. It can take a few days to appear on your statement.</p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:145
@@ -3588,10 +3331,7 @@ msgid "[{site_name}] New {level_name} member: {member_name}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:149
-msgid ""
-"<p>{member_name} ({member_email}) signed up for <strong>{level_name}</strong>.</p>\n"
-"<p><strong>Order:</strong> {order_number} — {order_total} — {payment_method}</p>\n"
-"<p><a href=\"{admin_member_url}\">View member</a></p>"
+msgid "<p>{member_name} ({member_email}) signed up for <strong>{level_name}</strong>.</p>\n<p><strong>Order:</strong> {order_number} — {order_total} — {payment_method}</p>\n<p><a href=\"{admin_member_url}\">View member</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:152
@@ -3607,10 +3347,7 @@ msgid "[{site_name}] Payment failed for {member_name}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:156
-msgid ""
-"<p>A renewal payment for {member_name} ({member_email}), level <strong>{level_name}</strong>, failed.</p>\n"
-"<p><strong>Reason:</strong> {error}</p>\n"
-"<p><a href=\"{admin_member_url}\">View member</a></p>"
+msgid "<p>A renewal payment for {member_name} ({member_email}), level <strong>{level_name}</strong>, failed.</p>\n<p><strong>Reason:</strong> {error}</p>\n<p><a href=\"{admin_member_url}\">View member</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:159
@@ -3626,9 +3363,7 @@ msgid "[{site_name}] {member_name} cancelled {level_name}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:163
-msgid ""
-"<p>{member_name} ({member_email}) cancelled <strong>{level_name}</strong>. Access ends {membership_end_date}.</p>\n"
-"<p><a href=\"{admin_member_url}\">View member</a></p>"
+msgid "<p>{member_name} ({member_email}) cancelled <strong>{level_name}</strong>. Access ends {membership_end_date}.</p>\n<p><a href=\"{admin_member_url}\">View member</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:166
@@ -3644,9 +3379,7 @@ msgid "[{site_name}] Refund of {refund_amount} for order {order_number}"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:170
-msgid ""
-"<p>Order {order_number} for {member_name} was refunded: <strong>{refund_amount}</strong>.</p>\n"
-"<p><a href=\"{admin_order_url}\">View order</a></p>"
+msgid "<p>Order {order_number} for {member_name} was refunded: <strong>{refund_amount}</strong>.</p>\n<p><a href=\"{admin_order_url}\">View order</a></p>"
 msgstr ""
 
 #: src/Modules/Emails/EmailTemplates.php:190
@@ -3685,8 +3418,7 @@ msgstr ""
 msgid "\"Your membership ends on …\" or \"does not expire\""
 msgstr ""
 
-#: src/Modules/Emails/EmailTemplates.php:199
-#: templates/checkout/confirmation.php:46
+#: src/Modules/Emails/EmailTemplates.php:199 templates/checkout/confirmation.php:46
 msgid "Order number"
 msgstr ""
 
@@ -3702,9 +3434,7 @@ msgstr ""
 msgid "Invoice number"
 msgstr ""
 
-#: src/Modules/Emails/EmailTemplates.php:203
-#: templates/checkout/confirmation.php:55
-#: templates/checkout/form.php:185
+#: src/Modules/Emails/EmailTemplates.php:203 templates/checkout/confirmation.php:55 templates/checkout/form.php:186
 msgid "Payment method"
 msgstr ""
 
@@ -3740,18 +3470,15 @@ msgstr ""
 msgid "Payment instructions for unpaid orders"
 msgstr ""
 
-#: src/Modules/Emails/EmailTemplates.php:212
-#: src/Modules/Foundation/SettingsFields.php:146
+#: src/Modules/Emails/EmailTemplates.php:212 src/Modules/Foundation/SettingsFields.php:146
 msgid "Account page"
 msgstr ""
 
-#: src/Modules/Emails/EmailTemplates.php:213
-#: src/Modules/Foundation/SettingsFields.php:154
+#: src/Modules/Emails/EmailTemplates.php:213 src/Modules/Foundation/SettingsFields.php:154
 msgid "Login page"
 msgstr ""
 
-#: src/Modules/Emails/EmailTemplates.php:214
-#: src/Modules/Foundation/SettingsFields.php:122
+#: src/Modules/Emails/EmailTemplates.php:214 src/Modules/Foundation/SettingsFields.php:122
 msgid "Levels page"
 msgstr ""
 
@@ -3767,20 +3494,15 @@ msgstr ""
 msgid "Admin link to the order (admin emails)"
 msgstr ""
 
-#: src/Modules/Foundation/AdminMenu.php:63
-#: src/Modules/Foundation/SettingsScreen.php:60
+#: src/Modules/Foundation/AdminMenu.php:63 src/Modules/Foundation/SettingsScreen.php:61
 msgid "Membership Settings"
 msgstr ""
 
-#: src/Modules/Foundation/AdminMenu.php:64
-#: src/Modules/Foundation/FoundationModule.php:259
+#: src/Modules/Foundation/AdminMenu.php:64 src/Modules/Foundation/FoundationModule.php:259
 msgid "Settings"
 msgstr ""
 
-#: src/Modules/Foundation/AdminMenu.php:97
-#: src/Modules/Foundation/AdminMenu.php:98
-#: src/Modules/Memberships/MembershipsModule.php:38
-#: src/Modules/Memberships/MembersScreen.php:191
+#: src/Modules/Foundation/AdminMenu.php:97 src/Modules/Foundation/AdminMenu.php:98 src/Modules/Memberships/MembersScreen.php:192 src/Modules/Memberships/MembershipsModule.php:38
 #: templates/account/dashboard.php:57
 msgid "Memberships"
 msgstr ""
@@ -3789,8 +3511,7 @@ msgstr ""
 msgid "Foundation"
 msgstr ""
 
-#: src/Modules/Foundation/FoundationModule.php:134
-#: src/Modules/Foundation/FoundationModule.php:146
+#: src/Modules/Foundation/FoundationModule.php:134 src/Modules/Foundation/FoundationModule.php:146
 msgid "Membership private files are not publicly accessible"
 msgstr ""
 
@@ -3846,8 +3567,7 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:32
-#: src/Modules/Levels/LevelsScreen.php:243
+#: src/Modules/Foundation/SettingsFields.php:32 src/Modules/Levels/LevelsScreen.php:267
 msgid "General"
 msgstr ""
 
@@ -4159,445 +3879,405 @@ msgstr ""
 msgid "Removes levels, members, orders, subscriptions, settings and logs permanently."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:54
-#: src/Modules/Foundation/SettingsScreen.php:236
+#: src/Modules/Foundation/SettingsScreen.php:55 src/Modules/Foundation/SettingsScreen.php:237
 msgid "You are not allowed to manage these settings."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:64
+#: src/Modules/Foundation/SettingsScreen.php:65
 msgid "Settings saved."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:67
+#: src/Modules/Foundation/SettingsScreen.php:68
 msgid "Settings sections"
 msgstr ""
 
 #. translators: %s: constant name.
-#: src/Modules/Foundation/SettingsScreen.php:148
+#: src/Modules/Foundation/SettingsScreen.php:149
 msgid "is defined in wp-config.php and overrides this setting."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:171
+#: src/Modules/Foundation/SettingsScreen.php:172
 msgid "— Select a page —"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:194
+#: src/Modules/Foundation/SettingsScreen.php:195
 msgid "Saved. Leave empty to keep it, or enter \"-\" to remove it."
 msgstr ""
 
 #. translators: %s: constant name.
-#: src/Modules/Foundation/SettingsScreen.php:206
+#: src/Modules/Foundation/SettingsScreen.php:207
 #, php-format
 msgid "Can also be set with %s in wp-config.php."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:216
+#: src/Modules/Foundation/SettingsScreen.php:217
 msgid "Module"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsScreen.php:224
+#: src/Modules/Foundation/SettingsScreen.php:225
 msgid "Not available: a required plugin is missing."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:62
+#: src/Modules/Levels/LevelsScreen.php:63
 msgid "You are not allowed to manage levels."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:96
-#: src/Modules/Levels/LevelsScreen.php:236
+#: src/Modules/Levels/LevelsScreen.php:120 src/Modules/Levels/LevelsScreen.php:260
 msgid "Add New Level"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:97
+#: src/Modules/Levels/LevelsScreen.php:121
 msgid "Add New Group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:105
+#: src/Modules/Levels/LevelsScreen.php:129
 msgid "members may hold several levels"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:105
+#: src/Modules/Levels/LevelsScreen.php:129
 msgid "one level per member"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:117
+#: src/Modules/Levels/LevelsScreen.php:141
 msgid "Edit group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:123
+#: src/Modules/Levels/LevelsScreen.php:147
 msgid "ID"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:124
-#: src/Modules/Levels/LevelsScreen.php:245
-#: src/Modules/Levels/LevelsScreen.php:449
+#: src/Modules/Levels/LevelsScreen.php:148 src/Modules/Levels/LevelsScreen.php:269 src/Modules/Levels/LevelsScreen.php:462
 msgid "Name"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:125
-#: src/Modules/Memberships/MembersListTable.php:66
-#: src/Modules/Memberships/MembersScreen.php:196
+#: src/Modules/Levels/LevelsScreen.php:149 src/Modules/Memberships/MembersListTable.php:66 src/Modules/Memberships/MembersScreen.php:197
 msgid "Price"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:126
+#: src/Modules/Levels/LevelsScreen.php:150
 msgid "Active members"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:132
+#: src/Modules/Levels/LevelsScreen.php:156
 msgid "No levels in this group yet."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:163
+#: src/Modules/Levels/LevelsScreen.php:187
 msgid "Duplicate"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:165
+#: src/Modules/Levels/LevelsScreen.php:189
 msgid "Checkout link"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:167
+#: src/Modules/Levels/LevelsScreen.php:191
 msgid "Delete this level? Levels that have members are archived instead."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:175
+#: src/Modules/Levels/LevelsScreen.php:199
 msgid "Signups closed"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:215
-#: src/Service/LevelService.php:96
-#: src/Service/LevelService.php:284
-#: src/Service/LevelService.php:330
+#: src/Modules/Levels/LevelsScreen.php:239 src/Service/LevelService.php:96 src/Service/LevelService.php:284 src/Service/LevelService.php:330
 #: src/Service/MembershipService.php:175
 msgid "Level not found."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:236
+#: src/Modules/Levels/LevelsScreen.php:260
 msgid "Edit Level"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:247
+#: src/Modules/Levels/LevelsScreen.php:271
 msgid "Slug"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:249
+#: src/Modules/Levels/LevelsScreen.php:273
 msgid "Used in checkout links. Leave empty to generate it from the name."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:264
-#: assets/js/blocks.js:68
+#: src/Modules/Levels/LevelsScreen.php:288
 msgid "Group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:276
+#: src/Modules/Levels/LevelsScreen.php:300
 msgid "Allow new signups"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:277
-#: src/Modules/Levels/LevelsScreen.php:478
+#: src/Modules/Levels/LevelsScreen.php:301 src/Modules/Levels/LevelsScreen.php:491
 msgid "Display order"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:281
+#: src/Modules/Levels/LevelsScreen.php:305
 msgid "Pricing"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:288
+#: src/Modules/Levels/LevelsScreen.php:312
 msgid "One-time payment"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:289
+#: src/Modules/Levels/LevelsScreen.php:313
 msgid "Recurring subscription"
 msgstr ""
 
 #. translators: %s: currency code.
-#: src/Modules/Levels/LevelsScreen.php:299
+#: src/Modules/Levels/LevelsScreen.php:323
 #, php-format
 msgid "Amounts are in %s."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:302
+#: src/Modules/Levels/LevelsScreen.php:326
 msgid "Price / first payment"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:304
+#: src/Modules/Levels/LevelsScreen.php:328
 msgid "For subscriptions this is the first payment; usually the same as the recurring amount."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:310
+#: src/Modules/Levels/LevelsScreen.php:334
 msgid "Billing period"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:313
+#: src/Modules/Levels/LevelsScreen.php:337
 msgid "Number of payments"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:315
+#: src/Modules/Levels/LevelsScreen.php:339
 msgid "Total number of payments including the first one. 0 = until cancelled."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:316
-#: src/Service/PricingService.php:192
+#: src/Modules/Levels/LevelsScreen.php:340 src/Service/PricingService.php:192
 msgid "Signup fee"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:318
+#: src/Modules/Levels/LevelsScreen.php:342
 msgid "Added to the first payment only."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:322
+#: src/Modules/Levels/LevelsScreen.php:346
 msgid "Trial period"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:326
+#: src/Modules/Levels/LevelsScreen.php:350
 msgid "0 = no trial. Leave the price empty for a free trial."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:328
+#: src/Modules/Levels/LevelsScreen.php:352
 msgid "Membership ends"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:334
+#: src/Modules/Levels/LevelsScreen.php:358
 msgid "Never (or when the subscription ends)"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:335
+#: src/Modules/Levels/LevelsScreen.php:359
 msgid "After a period of time"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:336
+#: src/Modules/Levels/LevelsScreen.php:360
 msgid "On a fixed date"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:337
+#: src/Modules/Levels/LevelsScreen.php:361
 msgid "After the last payment period"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:344
+#: src/Modules/Levels/LevelsScreen.php:368
 msgid "Duration"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:346
+#: src/Modules/Levels/LevelsScreen.php:370
 msgid "Duration unit"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:349
+#: src/Modules/Levels/LevelsScreen.php:373
 msgid "Fixed date:"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:352
+#: src/Modules/Levels/LevelsScreen.php:376
 msgid "Options"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:354
+#: src/Modules/Levels/LevelsScreen.php:378
 msgid "Members get the trial only once"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:355
+#: src/Modules/Levels/LevelsScreen.php:379
 msgid "Allow early renewal of one-time memberships (extends the end date)"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:365
-msgid "Tax class"
-msgstr ""
-
-#: src/Modules/Levels/LevelsScreen.php:370
+#: src/Modules/Levels/LevelsScreen.php:383
 msgid "Display"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:372
+#: src/Modules/Levels/LevelsScreen.php:385
 msgid "Custom price text"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:374
+#: src/Modules/Levels/LevelsScreen.php:387
 msgid "Replaces the automatic price description on the levels page and at checkout."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:375
+#: src/Modules/Levels/LevelsScreen.php:388
 msgid "Benefits"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:377
+#: src/Modules/Levels/LevelsScreen.php:390
 msgid "One per line. Shown in pricing tables."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:378
-#: assets/js/blocks.js:101
+#: src/Modules/Levels/LevelsScreen.php:391
 msgid "Button text"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:379
-#: templates/levels.php:57
+#: src/Modules/Levels/LevelsScreen.php:392 templates/levels.php:57
 msgid "Select"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:380
+#: src/Modules/Levels/LevelsScreen.php:393
 msgid "Highlight in pricing tables"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:383
+#: src/Modules/Levels/LevelsScreen.php:396
 msgid "After signup"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:385
+#: src/Modules/Levels/LevelsScreen.php:398
 msgid "Confirmation message"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:387
+#: src/Modules/Levels/LevelsScreen.php:400
 msgid "Thank-you page"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:395
+#: src/Modules/Levels/LevelsScreen.php:408
 msgid "— Default confirmation page —"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:401
+#: src/Modules/Levels/LevelsScreen.php:414
 msgid "Login redirect"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:403
+#: src/Modules/Levels/LevelsScreen.php:416
 msgid "Where members of this level land after logging in. Empty = global setting."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:404
+#: src/Modules/Levels/LevelsScreen.php:417
 msgid "Account page message"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:406
-#: src/Modules/Levels/LevelsScreen.php:407
+#: src/Modules/Levels/LevelsScreen.php:419 src/Modules/Levels/LevelsScreen.php:420
 msgid "WordPress roles"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:418
+#: src/Modules/Levels/LevelsScreen.php:431
 msgid "Remove these roles when the membership ends"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:427
+#: src/Modules/Levels/LevelsScreen.php:440
 msgid "Save Level"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:427
+#: src/Modules/Levels/LevelsScreen.php:440
 msgid "Create Level"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:442
+#: src/Modules/Levels/LevelsScreen.php:455
 msgid "Edit Level Group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:442
+#: src/Modules/Levels/LevelsScreen.php:455
 msgid "Add Level Group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:451
+#: src/Modules/Levels/LevelsScreen.php:464
 msgid "Multiple levels"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:452
+#: src/Modules/Levels/LevelsScreen.php:465
 msgid "Members can hold several levels of this group at the same time"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:453
+#: src/Modules/Levels/LevelsScreen.php:466
 msgid "When off, joining another level of this group replaces the current one (upgrade/downgrade)."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:455
+#: src/Modules/Levels/LevelsScreen.php:468
 msgid "Offer \"change plan\" between these levels on the account page"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:456
+#: src/Modules/Levels/LevelsScreen.php:469
 msgid "Upgrades"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:458
+#: src/Modules/Levels/LevelsScreen.php:471
 msgid "Downgrades"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:463
+#: src/Modules/Levels/LevelsScreen.php:476
 msgid "Take effect at the end of the paid period"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:464
+#: src/Modules/Levels/LevelsScreen.php:477
 msgid "Take effect immediately (with proration)"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:470
+#: src/Modules/Levels/LevelsScreen.php:483
 msgid "Fallback level"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:472
+#: src/Modules/Levels/LevelsScreen.php:485
 msgid "— None —"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:477
+#: src/Modules/Levels/LevelsScreen.php:490
 msgid "Granted automatically when a membership in this group expires or is cancelled (for example a free tier)."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:481
+#: src/Modules/Levels/LevelsScreen.php:494
 msgid "Save Group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:481
+#: src/Modules/Levels/LevelsScreen.php:494
 msgid "Create Group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:499
+#: src/Modules/Levels/LevelsScreen.php:512
 msgid "Delete this group? Its levels move to another group."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:499
+#: src/Modules/Levels/LevelsScreen.php:512
 msgid "Delete group"
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:531
-msgid "Standard rate"
-msgstr ""
-
-#: src/Modules/Levels/LevelsScreen.php:532
-msgid "Reduced rate"
-msgstr ""
-
-#: src/Modules/Levels/LevelsScreen.php:533
-msgid "Tax exempt"
-msgstr ""
-
-#: src/Modules/Levels/LevelsScreen.php:551
+#: src/Modules/Levels/LevelsScreen.php:542
 msgid "Level saved."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:583
+#: src/Modules/Levels/LevelsScreen.php:574
 msgid "Group saved."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:611
+#: src/Modules/Levels/LevelsScreen.php:602
 msgid "Level duplicated. The copy is hidden until you review it."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:623
+#: src/Modules/Levels/LevelsScreen.php:614
 msgid "The level has members, so it was archived instead of deleted."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:623
+#: src/Modules/Levels/LevelsScreen.php:614
 msgid "Level deleted."
 msgstr ""
 
-#: src/Modules/Levels/LevelsScreen.php:627
+#: src/Modules/Levels/LevelsScreen.php:618
 msgid "Group deleted."
 msgstr ""
 
-#: src/Modules/Memberships/MembershipsModule.php:96
-#: src/Modules/Memberships/MembershipsModule.php:97
-#: src/Modules/Memberships/MembersScreen.php:109
-#: assets/js/blocks.js:139
-msgid "Members"
-msgstr ""
-
-#: src/Modules/Memberships/MembersListTable.php:67
-#: src/Modules/Memberships/MembersScreen.php:197
+#: src/Modules/Memberships/MembersListTable.php:67 src/Modules/Memberships/MembersScreen.php:198
 msgid "Started"
 msgstr ""
 
-#: src/Modules/Memberships/MembersListTable.php:68
-#: src/Modules/Memberships/MembersScreen.php:198
+#: src/Modules/Memberships/MembersListTable.php:68 src/Modules/Memberships/MembersScreen.php:199
 msgid "Ends"
 msgstr ""
 
@@ -4605,13 +4285,11 @@ msgstr ""
 msgid "Current"
 msgstr ""
 
-#: src/Modules/Memberships/MembersListTable.php:117
-#: src/Modules/Memberships/MembersScreen.php:283
+#: src/Modules/Memberships/MembersListTable.php:117 src/Modules/Memberships/MembersScreen.php:284
 msgid "Suspend"
 msgstr ""
 
-#: src/Modules/Memberships/MembersListTable.php:118
-#: src/Modules/Memberships/MembersScreen.php:281
+#: src/Modules/Memberships/MembersListTable.php:118 src/Modules/Memberships/MembersScreen.php:282
 msgid "Lift suspension"
 msgstr ""
 
@@ -4631,13 +4309,11 @@ msgstr ""
 msgid "View member"
 msgstr ""
 
-#: src/Modules/Memberships/MembersListTable.php:214
-#: src/Modules/Memberships/MembersScreen.php:166
+#: src/Modules/Memberships/MembersListTable.php:214 src/Modules/Memberships/MembersScreen.php:167
 msgid "Edit user"
 msgstr ""
 
-#: src/Modules/Memberships/MembersListTable.php:238
-#: src/Modules/Memberships/MembersScreen.php:215
+#: src/Modules/Memberships/MembersListTable.php:238 src/Modules/Memberships/MembersScreen.php:216
 msgid "Never"
 msgstr ""
 
@@ -4646,134 +4322,132 @@ msgid "No memberships found."
 msgstr ""
 
 #. translators: %s: date.
-#: src/Modules/Memberships/MembersScreen.php:73
+#: src/Modules/Memberships/MembersScreen.php:74
 #, php-format
 msgid "Access until %s"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:83
+#: src/Modules/Memberships/MembersScreen.php:84
 msgid "You are not allowed to view members."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:124
+#: src/Modules/Memberships/MembersScreen.php:110 src/Modules/Memberships/MembershipsModule.php:96 src/Modules/Memberships/MembershipsModule.php:97
+msgid "Members"
+msgstr ""
+
+#: src/Modules/Memberships/MembersScreen.php:125
 msgid "Add Membership"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:143
+#: src/Modules/Memberships/MembersScreen.php:144
 msgid "Search members"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:157
-#: src/Service/MembershipService.php:171
+#: src/Modules/Memberships/MembersScreen.php:158 src/Service/MembershipService.php:171
 msgid "User not found."
 msgstr ""
 
 #. translators: %s: date.
-#: src/Modules/Memberships/MembersScreen.php:185
+#: src/Modules/Memberships/MembersScreen.php:186
 #, php-format
 msgid "Registered %s"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:187
+#: src/Modules/Memberships/MembersScreen.php:188
 msgid "← All members"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:206
+#: src/Modules/Memberships/MembersScreen.php:207
 msgid "This user has no memberships."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:236
+#: src/Modules/Memberships/MembersScreen.php:237
 msgid "History"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:241
+#: src/Modules/Memberships/MembersScreen.php:242
 msgid "By"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:246
+#: src/Modules/Memberships/MembersScreen.php:247
 msgid "No history yet."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:278
+#: src/Modules/Memberships/MembersScreen.php:279
 msgid "Approve"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:278
+#: src/Modules/Memberships/MembersScreen.php:279
 msgid "Activate"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:283
+#: src/Modules/Memberships/MembersScreen.php:284
 msgid "Suspend this membership? The member loses access until you lift the suspension."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:291
+#: src/Modules/Memberships/MembersScreen.php:292
 msgid "End now"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:291
+#: src/Modules/Memberships/MembersScreen.php:292
 msgid "End this membership now? The member loses access immediately."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:298
-#: src/Modules/Memberships/MembersScreen.php:331
+#: src/Modules/Memberships/MembersScreen.php:299 src/Modules/Memberships/MembersScreen.php:332
 msgid "End date"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:300
+#: src/Modules/Memberships/MembersScreen.php:301
 msgid "Set end date"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:301
+#: src/Modules/Memberships/MembersScreen.php:302
 msgid "Leave empty for no end date."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:312
+#: src/Modules/Memberships/MembersScreen.php:313
 msgid "Add a membership"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:320
+#: src/Modules/Memberships/MembersScreen.php:321
 msgid "User (email or username)"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:333
+#: src/Modules/Memberships/MembersScreen.php:334
 msgid "Empty: use the level’s expiration settings. No payment is taken; the member gets access immediately."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:334
+#: src/Modules/Memberships/MembersScreen.php:335
 msgid "Notify"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:335
+#: src/Modules/Memberships/MembersScreen.php:336
 msgid "Send the member a welcome email"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:337
+#: src/Modules/Memberships/MembersScreen.php:338
 msgid "Add membership"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:349
-#: src/Modules/Memberships/MembersScreen.php:445
+#: src/Modules/Memberships/MembersScreen.php:350 src/Modules/Memberships/MembersScreen.php:449
 msgid "You are not allowed to manage members."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:370
+#: src/Modules/Memberships/MembersScreen.php:371
 msgid "Membership added."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:374
-#: src/Service/MembershipService.php:274
-#: src/Service/MembershipService.php:392
-#: src/Service/MembershipService.php:467
+#: src/Modules/Memberships/MembersScreen.php:375 src/Service/MembershipService.php:274 src/Service/MembershipService.php:392 src/Service/MembershipService.php:467
 #: src/Service/MembershipService.php:535
 msgid "Membership not found."
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:423
+#: src/Modules/Memberships/MembersScreen.php:424
 msgid "Membership updated."
 msgstr ""
 
 #. translators: %d: number of memberships.
-#: src/Modules/Memberships/MembersScreen.php:463
+#: src/Modules/Memberships/MembersScreen.php:467
 #, php-format
 msgid "%d membership updated."
 msgid_plural "%d memberships updated."
@@ -4781,130 +4455,121 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships.
-#: src/Modules/Memberships/MembersScreen.php:466
+#: src/Modules/Memberships/MembersScreen.php:470
 #, php-format
 msgid "%d membership could not be changed in its current status."
 msgid_plural "%d memberships could not be changed in their current status."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Modules/Memberships/MembersScreen.php:485
+#: src/Modules/Memberships/MembersScreen.php:489
 msgid "No user with that email address or username."
-msgstr ""
-
-#. translators: %s: level name.
-#: src/Modules/Memberships/MembersScreen.php:518
-#, php-format
-msgid "Membership “%s” created"
-msgstr ""
-
-#. translators: %s: level name.
-#: src/Modules/Memberships/MembersScreen.php:520
-#, php-format
-msgid "Membership “%s” activated"
 msgstr ""
 
 #. translators: %s: level name.
 #: src/Modules/Memberships/MembersScreen.php:522
 #, php-format
-msgid "Membership “%s” cancelled (access continues until the end date)"
+msgid "Membership “%s” created"
 msgstr ""
 
 #. translators: %s: level name.
 #: src/Modules/Memberships/MembersScreen.php:524
 #, php-format
-msgid "Payment for “%s” is overdue"
+msgid "Membership “%s” activated"
 msgstr ""
 
 #. translators: %s: level name.
 #: src/Modules/Memberships/MembersScreen.php:526
 #, php-format
-msgid "Membership “%s” paused"
+msgid "Membership “%s” cancelled (access continues until the end date)"
 msgstr ""
 
 #. translators: %s: level name.
 #: src/Modules/Memberships/MembersScreen.php:528
 #, php-format
-msgid "Membership “%s” suspended"
+msgid "Payment for “%s” is overdue"
 msgstr ""
 
 #. translators: %s: level name.
 #: src/Modules/Memberships/MembersScreen.php:530
 #, php-format
-msgid "Membership “%s” ended"
+msgid "Membership “%s” paused"
 msgstr ""
 
 #. translators: %s: level name.
 #: src/Modules/Memberships/MembersScreen.php:532
 #, php-format
+msgid "Membership “%s” suspended"
+msgstr ""
+
+#. translators: %s: level name.
+#: src/Modules/Memberships/MembersScreen.php:534
+#, php-format
+msgid "Membership “%s” ended"
+msgstr ""
+
+#. translators: %s: level name.
+#: src/Modules/Memberships/MembersScreen.php:536
+#, php-format
 msgid "Dates of “%s” changed"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:561
+#: src/Modules/Memberships/MembersScreen.php:565
 msgid "Payment gateway"
 msgstr ""
 
-#: src/Modules/Memberships/MembersScreen.php:561
+#: src/Modules/Memberships/MembersScreen.php:565
 msgid "System"
 msgstr ""
 
-#: src/Rest/AccessController.php:117
-#: src/Rest/AccessController.php:131
-#: src/Rest/AccessController.php:179
+#: src/Rest/AccessController.php:116 src/Rest/AccessController.php:130 src/Rest/AccessController.php:180
 msgid "Post"
 msgstr ""
 
-#: src/Rest/AccessController.php:117
-#: src/Rest/AccessController.php:131
+#: src/Rest/AccessController.php:116 src/Rest/AccessController.php:130
 msgid "Term"
 msgstr ""
 
 #. translators: %d: level id.
-#: src/Rest/AccessController.php:141
+#: src/Rest/AccessController.php:140
 #, php-format
 msgid "Level %d not found."
 msgstr ""
 
-#: src/Rest/AccessController.php:185
+#: src/Rest/AccessController.php:186
 msgid "Pass post_id or uri."
 msgstr ""
 
-#: src/Rest/BillingController.php:141
+#: src/Rest/BillingController.php:139
 msgid "Decimal amount, e.g. \"12.50\". Omit for the remaining balance."
 msgstr ""
 
 #. translators: %s: user name.
-#: src/Rest/BillingController.php:346
+#: src/Rest/BillingController.php:344
 #, php-format
 msgid "Marked as paid by %s (REST API)."
 msgstr ""
 
 #. translators: %s: user name.
-#: src/Rest/BillingController.php:350
+#: src/Rest/BillingController.php:348
 #, php-format
 msgid "Cancelled by %s (REST API)."
 msgstr ""
 
-#: src/Rest/BillingController.php:356
+#: src/Rest/BillingController.php:354
 msgid "Enter a note."
 msgstr ""
 
-#: src/Rest/LevelsController.php:244
-#: src/Rest/LevelsController.php:257
-#: src/Rest/LevelsController.php:271
+#: src/Rest/LevelsController.php:243 src/Rest/LevelsController.php:256 src/Rest/LevelsController.php:270
 msgid "Level group"
 msgstr ""
 
-#: src/Rest/MeController.php:198
+#: src/Rest/MeController.php:197
 msgid "This subscription is not paused."
 msgstr ""
 
-#: src/Rest/MembershipsController.php:32
+#: src/Rest/MembershipsController.php:31
 msgid "Membership status, \"current\" (default) or \"all\"."
-msgstr ""
-
-#: src/Rest/MembershipsController.php:238
-msgid "User"
 msgstr ""
 
 #: src/Rest/RestController.php:48
@@ -4929,8 +4594,7 @@ msgstr ""
 msgid "Enter a valid date."
 msgstr ""
 
-#: src/Service/Checkout/CheckoutService.php:195
-#: src/Service/Checkout/CheckoutService.php:608
+#: src/Service/Checkout/CheckoutService.php:195 src/Service/Checkout/CheckoutService.php:608
 msgid "Your payment is already being processed. Please wait a moment."
 msgstr ""
 
@@ -4962,8 +4626,7 @@ msgstr ""
 msgid "Choose a payment method."
 msgstr ""
 
-#: src/Service/Checkout/CheckoutService.php:280
-#: templates/checkout/form.php:181
+#: src/Service/Checkout/CheckoutService.php:280 templates/checkout/form.php:182
 msgid "No payment method is available for this purchase. Please contact us."
 msgstr ""
 
@@ -5003,13 +4666,11 @@ msgstr ""
 msgid "The payment could not be processed. Please try again."
 msgstr ""
 
-#: src/Service/Checkout/CheckoutService.php:547
-#: src/Service/RenewalService.php:172
+#: src/Service/Checkout/CheckoutService.php:547 src/Service/RenewalService.php:172
 msgid "The payment was declined."
 msgstr ""
 
-#: src/Service/Checkout/CheckoutService.php:576
-#: src/Service/Checkout/CheckoutService.php:585
+#: src/Service/Checkout/CheckoutService.php:576 src/Service/Checkout/CheckoutService.php:585
 msgid "This checkout has expired. Please start again."
 msgstr ""
 
@@ -5029,8 +4690,7 @@ msgstr ""
 msgid "This coupon has expired."
 msgstr ""
 
-#: src/Service/CouponService.php:79
-#: src/Service/CouponService.php:191
+#: src/Service/CouponService.php:79 src/Service/CouponService.php:191
 msgid "This coupon has been used up."
 msgstr ""
 
@@ -5154,8 +4814,7 @@ msgstr ""
 msgid "This order cannot be marked as paid."
 msgstr ""
 
-#: src/Service/OrderService.php:293
-#: src/Service/RefundService.php:68
+#: src/Service/OrderService.php:293 src/Service/RefundService.php:68
 msgid "Only paid orders can be refunded."
 msgstr ""
 
@@ -5331,10 +4990,7 @@ msgstr ""
 msgid "See membership options"
 msgstr ""
 
-#. translators: %s: login link.
-#: templates/access/restricted.php:42
-#: templates/account/logged-out.php:15
-#: templates/checkout/form.php:90
+#: templates/access/restricted.php:42 templates/account/logged-out.php:15 templates/checkout/form.php:88
 msgid "Log in"
 msgstr ""
 
@@ -5348,8 +5004,7 @@ msgstr ""
 msgid "Edit profile"
 msgstr ""
 
-#: templates/account/dashboard.php:53
-#: templates/login/logged-in.php:25
+#: templates/account/dashboard.php:53 templates/login/logged-in.php:25
 msgid "Log out"
 msgstr ""
 
@@ -5357,8 +5012,7 @@ msgstr ""
 msgid "You do not have a membership yet."
 msgstr ""
 
-#: templates/account/dashboard.php:61
-#: templates/checkout/no-level.php:16
+#: templates/account/dashboard.php:61 templates/checkout/no-level.php:16
 msgid "See membership levels"
 msgstr ""
 
@@ -5404,7 +5058,6 @@ msgstr ""
 msgid "Paused until %s."
 msgstr ""
 
-#. translators: %s: date.
 #: templates/account/dashboard.php:136
 msgid "Paused."
 msgstr ""
@@ -5471,13 +5124,11 @@ msgstr ""
 msgid "Please log in to see your account."
 msgstr ""
 
-#: templates/account/profile.php:24
-#: templates/checkout/form.php:95
+#: templates/account/profile.php:24 templates/checkout/form.php:93
 msgid "First name"
 msgstr ""
 
-#: templates/account/profile.php:25
-#: templates/checkout/form.php:100
+#: templates/account/profile.php:25 templates/checkout/form.php:98
 msgid "Last name"
 msgstr ""
 
@@ -5485,8 +5136,7 @@ msgstr ""
 msgid "Display name"
 msgstr ""
 
-#: templates/account/profile.php:28
-#: templates/checkout/form.php:106
+#: templates/account/profile.php:28 templates/checkout/form.php:104
 msgid "Email address"
 msgstr ""
 
@@ -5494,13 +5144,11 @@ msgstr ""
 msgid "Change password"
 msgstr ""
 
-#: templates/account/profile.php:31
-#: templates/login/reset-password.php:29
+#: templates/account/profile.php:31 templates/login/reset-password.php:29
 msgid "New password"
 msgstr ""
 
-#: templates/account/profile.php:32
-#: templates/login/reset-password.php:33
+#: templates/account/profile.php:32 templates/login/reset-password.php:33
 msgid "Confirm new password"
 msgstr ""
 
@@ -5540,124 +5188,117 @@ msgstr ""
 msgid "Invoice"
 msgstr ""
 
-#: templates/checkout/confirmation.php:61
-#: templates/checkout/unavailable.php:19
+#: templates/checkout/confirmation.php:61 templates/checkout/unavailable.php:19
 msgid "Go to your account"
 msgstr ""
 
-#: templates/checkout/form.php:42
+#: templates/checkout/form.php:40
 msgid "Please check the following:"
 msgstr ""
 
-#: templates/checkout/form.php:58
+#: templates/checkout/form.php:56
 msgid "Leave this field empty"
 msgstr ""
 
-#: templates/checkout/form.php:61
+#: templates/checkout/form.php:59
 msgid "Your membership"
 msgid_plural "Your memberships"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/checkout/form.php:76
+#: templates/checkout/form.php:74
 msgid "Coupon code"
 msgstr ""
 
-#: templates/checkout/form.php:78
+#: templates/checkout/form.php:76
 msgid "Apply"
 msgstr ""
 
-#: templates/checkout/form.php:86
+#: templates/checkout/form.php:84
 msgid "Account"
 msgstr ""
 
 #. translators: %s: login link.
-#: templates/checkout/form.php:90
+#: templates/checkout/form.php:88
 #, php-format
 msgid "Already have an account? %s"
 msgstr ""
 
-#: templates/checkout/form.php:112
+#: templates/checkout/form.php:110
 msgid "Username"
 msgstr ""
 
-#: templates/checkout/form.php:118
+#: templates/checkout/form.php:116
 msgid "Password"
 msgstr ""
 
-#: templates/checkout/form.php:137
+#: templates/checkout/form.php:135
 msgid "Billing address"
 msgstr ""
 
-#: templates/checkout/form.php:140
+#: templates/checkout/form.php:138
 msgid "Full name"
 msgstr ""
 
-#: templates/checkout/form.php:141
+#: templates/checkout/form.php:139
 msgid "Company (optional)"
 msgstr ""
 
-#: templates/checkout/form.php:142
+#: templates/checkout/form.php:140
 msgid "Street address"
 msgstr ""
 
-#: templates/checkout/form.php:143
+#: templates/checkout/form.php:141
 msgid "Apartment, suite, etc. (optional)"
 msgstr ""
 
-#: templates/checkout/form.php:144
+#: templates/checkout/form.php:142
 msgid "City"
 msgstr ""
 
-#: templates/checkout/form.php:145
+#: templates/checkout/form.php:143
 msgid "State / region"
 msgstr ""
 
-#: templates/checkout/form.php:146
+#: templates/checkout/form.php:144
 msgid "Postcode"
 msgstr ""
 
-#: templates/checkout/form.php:157
+#: templates/checkout/form.php:155
 msgid "Country"
 msgstr ""
 
-#: templates/checkout/form.php:159
+#: templates/checkout/form.php:157
 msgid "— Select —"
 msgstr ""
 
-#: templates/checkout/form.php:168
-msgid "VAT number (businesses, optional)"
-msgstr ""
-
 #. translators: %s: link to the terms page.
-#: templates/checkout/form.php:207
+#: templates/checkout/form.php:208
 #, php-format
 msgid "I agree to the %s."
 msgstr ""
 
 #. translators: %s: link to the privacy policy.
-#: templates/checkout/form.php:220
+#: templates/checkout/form.php:221
 #, php-format
 msgid "I have read the %s."
 msgstr ""
 
-#. translators: %s: link to the privacy policy.
-#: templates/checkout/form.php:220
+#: templates/checkout/form.php:221
 msgid "privacy policy"
 msgstr ""
 
-#: templates/checkout/form.php:222
+#: templates/checkout/form.php:223
 msgid "I agree that my data is processed to provide my membership."
 msgstr ""
 
 #. translators: %s: amount.
-#: templates/checkout/form.php:242
+#: templates/checkout/form.php:243
 #, php-format
 msgid "Pay %s"
 msgstr ""
 
-#. translators: %s: amount.
-#: templates/checkout/form.php:242
+#: templates/checkout/form.php:243
 msgid "Complete signup"
 msgstr ""
 
@@ -5683,8 +5324,7 @@ msgstr ""
 msgid "You receive this email because you have an account at %s."
 msgstr ""
 
-#: templates/level.php:29
-#: templates/levels.php:41
+#: templates/level.php:29 templates/levels.php:41
 msgid "Your current membership"
 msgstr ""
 
@@ -5696,8 +5336,7 @@ msgstr ""
 msgid "No membership levels are available right now."
 msgstr ""
 
-#: templates/levels.php:43
-#: templates/login/logged-in.php:23
+#: templates/levels.php:43 templates/login/logged-in.php:23
 msgid "Your account"
 msgstr ""
 
@@ -5707,8 +5346,7 @@ msgstr ""
 msgid "Today: %s"
 msgstr ""
 
-#: templates/login/form.php:22
-#: templates/login/lost-password.php:22
+#: templates/login/form.php:22 templates/login/lost-password.php:22
 msgid "Username or email address"
 msgstr ""
 
@@ -5746,305 +5384,3 @@ msgstr ""
 msgid "Save password"
 msgstr ""
 
-#: assets/js/blocks.js:37
-msgid "No levels yet."
-msgstr ""
-
-#: assets/js/blocks.js:66
-msgid "Levels to show"
-msgstr ""
-
-#: assets/js/blocks.js:70
-msgid "All groups"
-msgstr ""
-
-#: assets/js/blocks.js:76
-msgid "Tick levels to show only those, in this order. None ticked: every listed level (of the group)."
-msgstr ""
-
-#: assets/js/blocks.js:96
-msgid "Choose a level"
-msgstr ""
-
-#: assets/js/blocks.js:102
-msgid "Empty: the level’s button text, else “Join now”."
-msgstr ""
-
-#: assets/js/blocks.js:107
-msgid "Show the name"
-msgstr ""
-
-#: assets/js/blocks.js:108
-msgid "Show the price"
-msgstr ""
-
-#: assets/js/blocks.js:111
-msgid "Level button"
-msgstr ""
-
-#: assets/js/blocks.js:111
-msgid "Choose a level in the block settings."
-msgstr ""
-
-#: assets/js/blocks.js:119
-msgid "Shows the checkout form for the level in the link (for example ?level=gold). Use it on your checkout page."
-msgstr ""
-
-#: assets/js/blocks.js:120
-msgid "Shows the order and next steps after checkout. Use it on your confirmation page."
-msgstr ""
-
-#: assets/js/blocks.js:121
-msgid "Shows the member’s memberships, subscriptions and payments. Use it on your account page."
-msgstr ""
-
-#: assets/js/blocks.js:122
-msgid "Lets members change their name, email, password and profile fields."
-msgstr ""
-
-#: assets/js/blocks.js:123
-msgid "Login form with a lost-password link."
-msgstr ""
-
-#: assets/js/blocks.js:140
-msgid "Non-members"
-msgstr ""
-
-#: assets/js/blocks.js:141
-msgid "Logged-in visitors"
-msgstr ""
-
-#: assets/js/blocks.js:142
-msgid "Logged-out visitors"
-msgstr ""
-
-#: assets/js/blocks.js:149
-msgid "Who sees this"
-msgstr ""
-
-#: assets/js/blocks.js:151
-msgid "Show to"
-msgstr ""
-
-#: assets/js/blocks.js:157
-msgid "None ticked: any level."
-msgstr ""
-
-#: assets/js/blocks.js:159
-msgid "Everyone else sees"
-msgstr ""
-
-#: assets/js/blocks.js:163
-msgid "The standard “members only” message with join links"
-msgstr ""
-
-#: assets/js/blocks.js:164
-msgid "My own message"
-msgstr ""
-
-#: assets/js/blocks.js:165
-msgid "Nothing"
-msgstr ""
-
-#: assets/js/blocks.js:167
-msgid "This part is for members."
-msgstr ""
-
-#: assets/js/blocks.js:173
-msgid "Visible to:"
-msgstr ""
-
-#: blocks/account/block.json
-msgctxt "block title"
-msgid "Membership account"
-msgstr ""
-
-#: blocks/account/block.json
-msgctxt "block description"
-msgid "The member's account: memberships, subscriptions, payments and invoices, plus team and gift sections."
-msgstr ""
-
-#: blocks/account/block.json
-msgctxt "block keyword"
-msgid "my account"
-msgstr ""
-
-#: blocks/account/block.json
-msgctxt "block keyword"
-msgid "dashboard"
-msgstr ""
-
-#: blocks/account/block.json
-msgctxt "block keyword"
-msgid "subscription"
-msgstr ""
-
-#: blocks/checkout/block.json
-msgctxt "block title"
-msgid "Membership checkout"
-msgstr ""
-
-#: blocks/checkout/block.json
-msgctxt "block description"
-msgid "The checkout form (the level comes from the link, e.g. ?level=gold)."
-msgstr ""
-
-#: blocks/checkout/block.json
-msgctxt "block keyword"
-msgid "signup"
-msgstr ""
-
-#: blocks/checkout/block.json
-msgctxt "block keyword"
-msgid "register"
-msgstr ""
-
-#: blocks/checkout/block.json
-msgctxt "block keyword"
-msgid "payment"
-msgstr ""
-
-#: blocks/confirmation/block.json
-msgctxt "block title"
-msgid "Membership confirmation"
-msgstr ""
-
-#: blocks/confirmation/block.json
-msgctxt "block description"
-msgid "Thank-you page shown after checkout."
-msgstr ""
-
-#: blocks/confirmation/block.json
-msgctxt "block keyword"
-msgid "thank you"
-msgstr ""
-
-#: blocks/confirmation/block.json
-msgctxt "block keyword"
-msgid "order"
-msgstr ""
-
-#: blocks/level/block.json
-msgctxt "block title"
-msgid "Level button"
-msgstr ""
-
-#: blocks/level/block.json
-msgctxt "block description"
-msgid "One level's name, price and a button to its checkout."
-msgstr ""
-
-#: blocks/level/block.json
-msgctxt "block keyword"
-msgid "buy"
-msgstr ""
-
-#: blocks/level/block.json
-msgctxt "block keyword"
-msgid "join"
-msgstr ""
-
-#: blocks/level/block.json
-msgctxt "block keyword"
-msgid "price"
-msgstr ""
-
-#: blocks/level/block.json
-msgctxt "block keyword"
-msgid "button"
-msgstr ""
-
-#: blocks/levels/block.json
-msgctxt "block title"
-msgid "Membership levels"
-msgstr ""
-
-#: blocks/levels/block.json
-msgctxt "block description"
-msgid "Pricing table of the levels members can join (all, a group, or chosen levels)."
-msgstr ""
-
-#: blocks/levels/block.json
-msgctxt "block keyword"
-msgid "pricing"
-msgstr ""
-
-#: blocks/levels/block.json
-msgctxt "block keyword"
-msgid "plans"
-msgstr ""
-
-#: blocks/levels/block.json
-msgctxt "block keyword"
-msgid "membership"
-msgstr ""
-
-#: blocks/login/block.json
-msgctxt "block title"
-msgid "Membership login"
-msgstr ""
-
-#: blocks/login/block.json
-msgctxt "block description"
-msgid "Login form with lost-password link."
-msgstr ""
-
-#: blocks/login/block.json
-msgctxt "block keyword"
-msgid "sign in"
-msgstr ""
-
-#: blocks/login/block.json
-msgctxt "block keyword"
-msgid "log in"
-msgstr ""
-
-#: blocks/members-content/block.json
-msgctxt "block title"
-msgid "Members content"
-msgstr ""
-
-#: blocks/members-content/block.json
-msgctxt "block description"
-msgid "Shows its content only to chosen visitors: members (of some levels), non-members, logged-in or logged-out visitors."
-msgstr ""
-
-#: blocks/members-content/block.json
-msgctxt "block keyword"
-msgid "restrict"
-msgstr ""
-
-#: blocks/members-content/block.json
-msgctxt "block keyword"
-msgid "private"
-msgstr ""
-
-#: blocks/members-content/block.json
-msgctxt "block keyword"
-msgid "members only"
-msgstr ""
-
-#: blocks/members-content/block.json
-msgctxt "block keyword"
-msgid "paywall"
-msgstr ""
-
-#: blocks/profile/block.json
-msgctxt "block title"
-msgid "Edit profile"
-msgstr ""
-
-#: blocks/profile/block.json
-msgctxt "block description"
-msgid "Form where members change their name, email, password and profile fields."
-msgstr ""
-
-#: blocks/profile/block.json
-msgctxt "block keyword"
-msgid "account"
-msgstr ""
-
-#: blocks/profile/block.json
-msgctxt "block keyword"
-msgid "password"
-msgstr ""

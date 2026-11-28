@@ -147,7 +147,7 @@ final class BlocksTest extends BillingTestCase {
 			$inner
 		);
 		$this->assertStringContainsString( 'Log in to read <b>more</b>', do_blocks( $custom ) );
-		$this->assertSame( array( 'levels' => '', 'show_to' => 'members', 'message' => 'default' ), Blocks::shortcode_atts( 'members-content', array( 'showTo' => 'everyone' ) ), 'unknown audiences fall back to members' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$this->assertSame( array( 'levels' => '', 'show_to' => 'members', 'message' => 'default', 'delay' => '0' ), Blocks::shortcode_atts( 'members-content', array( 'showTo' => 'everyone' ) ), 'unknown audiences fall back to members' ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 	}
 
 }

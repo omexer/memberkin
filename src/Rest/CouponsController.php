@@ -23,7 +23,6 @@ final class CouponsController extends RestController {
 	 * Routes.
 	 */
 	public function register_routes(): void {
-		$manage = $this->can( Capabilities::MANAGE_COUPONS );
 		register_rest_route(
 			$this->namespace,
 			'/coupons',
@@ -31,7 +30,7 @@ final class CouponsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'list_items' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_COUPONS ),
 					'args'                => $this->list_args(
 						array(
 							'search' => array( 'type' => 'string' ),
@@ -42,7 +41,7 @@ final class CouponsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'save' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_COUPONS ),
 				),
 				'schema' => array( $this, 'get_public_item_schema' ),
 			)
@@ -55,17 +54,17 @@ final class CouponsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_one' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_COUPONS ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'save' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_COUPONS ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::DELETABLE,
 					'callback'            => array( $this, 'delete' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_COUPONS ),
 				),
 				'schema' => array( $this, 'get_public_item_schema' ),
 			)

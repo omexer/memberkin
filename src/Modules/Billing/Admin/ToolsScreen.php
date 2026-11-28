@@ -157,9 +157,9 @@ final class ToolsScreen {
 			echo '<tr><td colspan="6">' . esc_html__( 'No webhook events yet.', 'memberkin' ) . '</td></tr>';
 		}
 		foreach ( $rows as $row ) {
-			echo '<tr><td>' . Html::date( Db::to_date( $row->received_at ), true ) . '</td><td>' . esc_html( $row->gateway . ' (' . $row->gateway_mode . ')' ) . '</td><td>' . esc_html( $row->event_type ) . '<br /><code class="memberkin-muted">' . esc_html( $row->event_id ) . '</code></td><td>' . Html::badge( 'processed' === $row->status ? 'paid' : ( 'failed' === $row->status ? 'failed' : 'pending' ), $row->status ) . ( $row->attempts > 1 ? ' <span class="memberkin-muted">×' . (int) $row->attempts . '</span>' : '' ) . '</td><td>' . esc_html( (string) $row->last_error ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Html helpers escape.
+			echo wp_kses( '<tr><td>' . Html::date( Db::to_date( $row->received_at ), true ) . '</td><td>' . esc_html( $row->gateway . ' (' . $row->gateway_mode . ')' ) . '</td><td>' . esc_html( $row->event_type ) . '<br /><code class="memberkin-muted">' . esc_html( $row->event_id ) . '</code></td><td>' . Html::badge( 'processed' === $row->status ? 'paid' : ( 'failed' === $row->status ? 'failed' : 'pending' ), $row->status ) . ( $row->attempts > 1 ? ' <span class="memberkin-muted">×' . (int) $row->attempts . '</span>' : '' ) . '</td><td>' . esc_html( (string) $row->last_error ) . '</td><td>', memberkin_allowed_html() );
 			if ( in_array( $row->status, array( 'failed', 'received', 'ignored' ), true ) ) {
-				echo Html::action_button( 'memberkin_replay_webhook', 'memberkin_replay_webhook_' . $row->id, array( 'id' => $row->id ), __( 'Process again', 'memberkin' ), 'button button-small' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses( Html::action_button( 'memberkin_replay_webhook', 'memberkin_replay_webhook_' . $row->id, array( 'id' => $row->id ), __( 'Process again', 'memberkin' ), 'button button-small' ), memberkin_allowed_html() );
 			}
 			echo '</td></tr>';
 		}
@@ -189,7 +189,7 @@ final class ToolsScreen {
 			echo '<tr><td colspan="4">' . esc_html__( 'The log is empty.', 'memberkin' ) . '</td></tr>';
 		}
 		foreach ( $rows as $row ) {
-			echo '<tr><td>' . Html::date( Db::to_date( $row->created_at ), true ) . '</td><td>' . esc_html( $row->level ) . '</td><td>' . esc_html( $row->channel ) . '</td><td>' . esc_html( $row->message ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<tr><td>' . Html::date( Db::to_date( $row->created_at ), true ) . '</td><td>' . esc_html( $row->level ) . '</td><td>' . esc_html( $row->channel ) . '</td><td>' . esc_html( $row->message ), memberkin_allowed_html() );
 			if ( $row->context ) {
 				echo '<details><summary>' . esc_html__( 'Details', 'memberkin' ) . '</summary><pre style="white-space:pre-wrap;">' . esc_html( (string) wp_json_encode( json_decode( (string) $row->context, true ), JSON_PRETTY_PRINT ) ) . '</pre></details>';
 			}

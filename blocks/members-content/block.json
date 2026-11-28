@@ -33,6 +33,10 @@
 		"message": {
 			"type": "string",
 			"default": "default"
+		},
+		"delay": {
+			"type": "integer",
+			"default": 0
 		}
 	},
 	"supports": {

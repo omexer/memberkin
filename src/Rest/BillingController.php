@@ -29,15 +29,13 @@ final class BillingController extends RestController {
 	 * Routes.
 	 */
 	public function register_routes(): void {
-		$manage = $this->can( Capabilities::MANAGE_ORDERS );
-		$refund = $this->can( Capabilities::REFUND_ORDERS );
 		register_rest_route(
 			$this->namespace,
 			'/subscriptions',
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'list_subscriptions' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 				'args'                => $this->list_args(
 					array(
 						'status'   => array( 'type' => 'string' ),
@@ -54,7 +52,7 @@ final class BillingController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_subscription' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 				'args'                => self::id_arg(),
 			)
 		);
@@ -64,7 +62,7 @@ final class BillingController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'subscription_action' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 				'args'                => array_merge(
 					self::id_arg(),
 					array(
@@ -84,7 +82,7 @@ final class BillingController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'list_orders' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 				'args'                => $this->list_args(
 					array(
 						'status'          => array( 'type' => 'string' ),
@@ -105,7 +103,7 @@ final class BillingController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_order' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 				'args'                => self::id_arg(),
 			)
 		);
@@ -115,7 +113,7 @@ final class BillingController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'order_action' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 				'args'                => array_merge( self::id_arg(), array( 'note' => array( 'type' => 'string' ) ) ),
 			)
 		);
@@ -126,13 +124,13 @@ final class BillingController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'list_refunds' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_ORDERS ),
 					'args'                => self::id_arg(),
 				),
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'create_refund' ),
-					'permission_callback' => $refund,
+					'permission_callback' => $this->can( Capabilities::REFUND_ORDERS ),
 					'args'                => array_merge(
 						self::id_arg(),
 						array(

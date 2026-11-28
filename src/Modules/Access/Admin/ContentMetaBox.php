@@ -66,7 +66,9 @@ final class ContentMetaBox {
 		echo '<p class="description">' . esc_html__( 'Only members of the checked levels can see this content. Leave all unchecked for public content (category rules and access rules may still apply).', 'memberkin' ) . '</p>';
 		foreach ( $levels as $level ) {
 			$checked = array_key_exists( $level->id, $assigned );
+			$delay   = $checked ? (int) $assigned[ $level->id ] : 0;
 			echo '<p><label><input type="checkbox" name="memberkin_access_levels[]" value="' . (int) $level->id . '" ' . checked( $checked, true, false ) . ' /> ' . esc_html( $level->name ) . '</label>';
+			echo '<br /><label class="memberkin-muted">' . esc_html__( 'Available after', 'memberkin' ) . ' <input type="number" min="0" class="small-text" name="memberkin_access_delay[' . (int) $level->id . ']" value="' . esc_attr( $delay ? (string) $delay : '' ) . '" placeholder="0" /> ' . esc_html__( 'days of membership', 'memberkin' ) . '</label>';
 			/**
 			 * Fires after a level's checkbox in the "Membership access" meta box (add-ons print per-level options).
 			 *
@@ -94,10 +96,15 @@ final class ContentMetaBox {
 		}
 		$repo = $this->plugin->get( AccessRepository::class );
 
-		// Bulk edit (nonce verified by WordPress for bulk-posts).
-		// phpcs:disable WordPress.Security.NonceVerification -- bulk edit is verified by core (check_admin_referer( 'bulk-posts' )).
-		if ( isset( $_REQUEST['bulk_edit'], $_REQUEST['memberkin_bulk_access'] ) && '' !== $_REQUEST['memberkin_bulk_access'] ) {
-			$mode   = sanitize_key( wp_unslash( $_REQUEST['memberkin_bulk_access'] ) );
+		// Bulk edit on the posts list (WordPress core's "bulk-posts" nonce).
+		if ( isset( $_REQUEST['bulk_edit'], $_REQUEST['memberkin_bulk_access'] ) ) {
+			if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'bulk-posts' ) ) {
+				return;
+			}
+			$mode = sanitize_key( wp_unslash( $_REQUEST['memberkin_bulk_access'] ) );
+			if ( '' === $mode ) {
+				return; // "No change" in the bulk edit box.
+			}
 			$level  = isset( $_REQUEST['memberkin_bulk_level'] ) ? absint( $_REQUEST['memberkin_bulk_level'] ) : 0;
 			$levels = $repo->levels_for( 'post', (int) $post_id );
 			if ( 'add' === $mode && $level ) {
@@ -110,17 +117,16 @@ final class ContentMetaBox {
 			$repo->set_levels( 'post', (int) $post_id, $levels );
 			return;
 		}
-		// phpcs:enable
 
 		if ( empty( $_POST['memberkin_access_present'] ) || ! isset( $_POST['_memberkin_access_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_memberkin_access_nonce'] ) ), 'memberkin_access_post_' . $post_id ) ) {
 			return;
 		}
-		$ids     = isset( $_POST['memberkin_access_levels'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['memberkin_access_levels'] ) ) : array();
-		$current = $repo->levels_for( 'post', (int) $post_id );
-		$levels  = array();
+		$ids    = isset( $_POST['memberkin_access_levels'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['memberkin_access_levels'] ) ) : array();
+		$delays = isset( $_POST['memberkin_access_delay'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['memberkin_access_delay'] ) ) : array();
+		$levels = array();
 		foreach ( $ids as $id ) {
 			if ( $this->plugin->get( LevelRepository::class )->find( $id ) ) {
-				$levels[ $id ] = $current[ $id ] ?? null; // Keep a delay set by an add-on.
+				$levels[ $id ] = ! empty( $delays[ $id ] ) ? (int) $delays[ $id ] : null;
 			}
 		}
 		/**

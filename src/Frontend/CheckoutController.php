@@ -7,6 +7,7 @@
 
 namespace Memberkin\Frontend;
 
+use Memberkin\Core\Input;
 use Memberkin\Core\Settings;
 use Memberkin\Core\Templates;
 use Memberkin\Core\ValidationException;
@@ -85,7 +86,7 @@ final class CheckoutController {
 	 * levels bought without automatic renewal) contributed by add-ons.
 	 *
 	 * @param Level[] $levels  Requested levels.
-	 * @param array   $src     Raw form or request data (add-ons sanitise their own keys).
+	 * @param array   $src     Submitted form or request data, sanitised as plain text.
 	 * @param int     $user_id Buyer.
 	 * @return array{level_ids: int[], custom_prices: array<int, string>, one_time: int[]}
 	 */
@@ -100,7 +101,7 @@ final class CheckoutController {
 		 *
 		 * @param array   $resolved level_ids (int[]), custom_prices (level id => decimal string), one_time (int[]).
 		 * @param Level[] $levels   Requested levels.
-		 * @param array   $src      Raw form or request data.
+		 * @param array   $src      Submitted form or request data, sanitised as plain text.
 		 * @param int     $user_id  Buyer.
 		 */
 		$filtered = (array) apply_filters( 'memberkin_checkout_resolve_levels', $resolved, $levels, $src, $user_id );
@@ -164,7 +165,12 @@ final class CheckoutController {
 			return;
 		}
 
-		$post     = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is sanitised by CheckoutService/OrderService.
+		// Everything is sanitised as plain text here; the password is the only value kept as typed.
+		$post     = Input::all_post();
+		$password = (string) Input::post( array( 'account', 'password' ), Input::PASSWORD, '' );
+		if ( isset( $post['account'] ) && is_array( $post['account'] ) ) {
+			unset( $post['account']['password'] );
+		}
 		$resolved = self::resolve_choices( $this->requested_levels(), $post, get_current_user_id() );
 		$input    = array(
 			'token'          => sanitize_text_field( (string) ( $post['memberkin_token'] ?? '' ) ),
@@ -176,7 +182,7 @@ final class CheckoutController {
 			'account'        => array(
 				'email'      => sanitize_email( (string) ( $post['account']['email'] ?? '' ) ),
 				'username'   => sanitize_user( (string) ( $post['account']['username'] ?? '' ), true ),
-				'password'   => (string) ( $post['account']['password'] ?? '' ), // Not sanitised: any character is valid in a password.
+				'password'   => $password, // Any character is valid in a password (as in WordPress core).
 				'first_name' => sanitize_text_field( (string) ( $post['account']['first_name'] ?? '' ) ),
 				'last_name'  => sanitize_text_field( (string) ( $post['account']['last_name'] ?? '' ) ),
 			),
@@ -189,7 +195,7 @@ final class CheckoutController {
 			'gateway_fields' => array_map( 'sanitize_text_field', array_map( 'strval', (array) ( $post['memberkin_gateway'] ?? array() ) ) ),
 			'ip'             => self::ip(),
 			'ip_country'     => self::ip_country(),
-			'extra'          => isset( $post['memberkin_extra'] ) && is_array( $post['memberkin_extra'] ) ? $post['memberkin_extra'] : array(), // Modules sanitise their own keys.
+			'extra'          => isset( $post['memberkin_extra'] ) && is_array( $post['memberkin_extra'] ) ? $post['memberkin_extra'] : array(), // Sanitised as plain text; modules validate their own keys.
 		);
 
 		/**
@@ -197,7 +203,7 @@ final class CheckoutController {
 		 * in their own CheckoutService hooks.
 		 *
 		 * @param array $input Checkout input.
-		 * @param array $post  Raw (unslashed) form data. The nonce was already verified.
+		 * @param array $post  Submitted form data, sanitised as plain text (password left out). The nonce was already verified.
 		 */
 		$input = (array) apply_filters( 'memberkin_checkout_input', $input, $post );
 
@@ -238,15 +244,18 @@ final class CheckoutController {
 			}
 		}
 		// phpcs:disable WordPress.Security.NonceVerification -- display only.
-		$coupon = sanitize_text_field( wp_unslash( (string) ( $_POST['coupon_code'] ?? ( $_GET['coupon'] ?? '' ) ) ) );
+		$coupon = (string) Input::post( 'coupon_code', Input::TEXT, Input::get( 'coupon', Input::TEXT, '' ) );
 		$values = array(
-			'account' => isset( $_POST['account'] ) && is_array( $_POST['account'] ) ? array_diff_key( array_map( 'sanitize_text_field', wp_unslash( $_POST['account'] ) ), array( 'password' => 1 ) ) : array(),
-			'billing' => isset( $_POST['billing'] ) && is_array( $_POST['billing'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['billing'] ) ) : array(),
-			'gateway' => sanitize_key( (string) ( $_POST['gateway'] ?? '' ) ),
+			'account' => array_diff_key( (array) Input::post( 'account', Input::TEXT, array() ), array( 'password' => 1 ) ),
+			'billing' => (array) Input::post( 'billing', Input::TEXT, array() ),
+			'gateway' => (string) Input::post( 'gateway', Input::KEY, '' ),
 		);
 		// phpcs:enable
 
-		$choices  = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- display only; add-ons parse and sanitise their own keys.
+		$choices = Input::all_post(); // Display only.
+		if ( isset( $choices['account'] ) && is_array( $choices['account'] ) ) {
+			unset( $choices['account']['password'] );
+		}
 		$resolved = self::resolve_choices( $levels, $choices, $user_id );
 		$base     = array(
 			'level_ids'          => $resolved['level_ids'],
@@ -262,7 +271,7 @@ final class CheckoutController {
 					'custom_prices' => $resolved['custom_prices'],
 					'coupon_code'   => $coupon,
 					'tax'           => array(
-						'vat_number' => isset( $_POST['vat_number'] ) ? sanitize_text_field( wp_unslash( $_POST['vat_number'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing -- display only.
+						'vat_number' => (string) Input::post( 'vat_number', Input::TEXT, '' ),
 						'country'    => $values['billing']['country'] ?? '',
 						'region'     => $values['billing']['region'] ?? '',
 						'postcode'   => $values['billing']['postcode'] ?? '',
@@ -311,13 +320,25 @@ final class CheckoutController {
 		 */
 		do_action( 'memberkin_checkout_enqueue_scripts' );
 		$settings = Settings::section( 'checkout' );
+		/**
+		 * Filters extra HTML printed in the checkout form above the order summary (add-on options such as
+		 * a member-chosen price or automatic renewal).
+		 *
+		 * @param string  $html     HTML (escaped by the template with wp_kses()).
+		 * @param Level[] $levels   Levels being bought.
+		 * @param array   $choices  Submitted form data, sanitised as plain text.
+		 * @param array   $resolved What is bought (see resolve_choices()).
+		 * @param array   $errors   Field errors.
+		 * @param int     $user_id  Buyer.
+		 */
+		$options = (string) apply_filters( 'memberkin_checkout_options_html', '', $levels, $choices, $resolved, $errors, $user_id );
 
 		return Templates::render(
 			'checkout/form',
 			array(
 				'levels'          => $levels,
 				'quote'           => $quote,
-				'options'         => (string) apply_filters( 'memberkin_checkout_options_html', '', $levels, $choices, $resolved, $errors, $user_id ),
+				'options'         => $options,
 				'errors'          => $errors,
 				'gateways'        => $gateways,
 				'user'            => $user_id ? wp_get_current_user() : null,
@@ -327,8 +348,6 @@ final class CheckoutController {
 				'token'           => $token,
 				'settings'        => $settings,
 				'need_address'    => $quote->requires_payment() && ( ! empty( $settings['require_billing_address'] ) || $quote->tax->address_required ),
-				'vat_field'       => (bool) apply_filters( 'memberkin_checkout_show_vat_field', false, $quote ),
-				'vat_number'      => isset( $_POST['vat_number'] ) ? sanitize_text_field( wp_unslash( $_POST['vat_number'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Missing -- display only.
 				'client_secret'   => $this->result && CheckoutResult::REQUIRES_ACTION === $this->result->status ? $this->result->client_secret : '',
 				'login_url'       => wp_login_url( (string) ( isset( $_SERVER['REQUEST_URI'] ) ? home_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) : '' ) ),
 			)
@@ -438,7 +457,8 @@ final class CheckoutController {
 		$repo    = memberkin()->get( LevelRepository::class );
 		$levels  = array_values( array_filter( array_map( static fn( $id ) => $repo->find( (int) $id ), (array) $request['level_ids'] ) ) );
 		$choices = array();
-		wp_parse_str( (string) $request['choices'], $choices ); // Form fields named memberkin_*; add-ons sanitise their own keys.
+		wp_parse_str( (string) $request['choices'], $choices ); // Form fields named memberkin_* (add-on choices).
+		$choices  = (array) Input::sanitize( $choices, Input::TEXTAREA );
 		$resolved = self::resolve_choices( $levels, $choices, get_current_user_id() );
 		try {
 			$quote = memberkin()->get( PricingService::class )->quote(

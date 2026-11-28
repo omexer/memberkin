@@ -24,7 +24,7 @@ composer install --working-dir="$dest" --no-dev --optimize-autoloader --no-inter
 rm -rf "$dest/vendor/bin"
 
 # Composer packages may ship hidden files and dev config; WordPress.org does not allow them.
-find "$dest/vendor" \( -name '.*' -o -name 'phpcs.xml*' -o -name 'phpunit.xml*' -o -name 'composer.lock' \) -prune -exec rm -rf {} +
+find "$dest/vendor" \( -name '.*' -o -name 'phpcs.xml*' -o -name 'phpunit.xml*' -o -name 'composer.lock' -o -name 'AGENTS.md' -o -name 'CLAUDE.md' \) -prune -exec rm -rf {} +
 
 ( cd "$build" && zip -qr "$slug-$version.zip" "$slug" )
 

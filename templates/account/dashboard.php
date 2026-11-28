@@ -88,7 +88,7 @@ $memberkin_date = static function ( $d ): string {
 							<?php endif; ?>
 							<?php if ( $allow_cancel && ! $memberkin_m->subscription_id && $memberkin_m->grants_access() && Membership::CANCELLING !== $memberkin_m->status ) : ?>
 								<form method="post" class="memberkin-inline-form">
-									<?php echo AccountController::nonce_field( 'cancel_membership', $memberkin_m->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in nonce_field(). ?>
+									<?php echo wp_kses( AccountController::nonce_field( 'cancel_membership', $memberkin_m->id ), memberkin_allowed_html() ); ?>
 									<button type="submit" class="memberkin-link-button" onclick="return confirm('<?php echo esc_js( __( 'Cancel this membership?', 'memberkin' ) ); ?>');"><?php esc_html_e( 'Cancel', 'memberkin' ); ?></button>
 								</form>
 							<?php endif; ?>
@@ -149,16 +149,16 @@ $memberkin_date = static function ( $d ): string {
 					</p>
 					<div class="memberkin-actions">
 						<?php if ( $memberkin_gateway && $memberkin_gateway->supports( Capability::PAYMENT_METHOD_UPDATE ) && Subscription::PAUSED !== $memberkin_sub->status ) : ?>
-							<form method="post" class="memberkin-inline-form"><?php echo AccountController::nonce_field( 'update_card', $memberkin_sub->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><button type="submit" class="memberkin-button memberkin-button--secondary"><?php esc_html_e( 'Update payment method', 'memberkin' ); ?></button></form>
+							<form method="post" class="memberkin-inline-form"><?php echo wp_kses( AccountController::nonce_field( 'update_card', $memberkin_sub->id ), memberkin_allowed_html() ); ?><button type="submit" class="memberkin-button memberkin-button--secondary"><?php esc_html_e( 'Update payment method', 'memberkin' ); ?></button></form>
 						<?php endif; ?>
 						<?php if ( $memberkin_sub->cancel_at_period_end ) : ?>
-							<form method="post" class="memberkin-inline-form"><?php echo AccountController::nonce_field( 'reactivate', $memberkin_sub->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><button type="submit" class="memberkin-button"><?php esc_html_e( 'Keep my subscription', 'memberkin' ); ?></button></form>
+							<form method="post" class="memberkin-inline-form"><?php echo wp_kses( AccountController::nonce_field( 'reactivate', $memberkin_sub->id ), memberkin_allowed_html() ); ?><button type="submit" class="memberkin-button"><?php esc_html_e( 'Keep my subscription', 'memberkin' ); ?></button></form>
 						<?php elseif ( Subscription::PAUSED === $memberkin_sub->status ) : ?>
-							<form method="post" class="memberkin-inline-form"><?php echo AccountController::nonce_field( 'resume', $memberkin_sub->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><button type="submit" class="memberkin-button"><?php esc_html_e( 'Resume now', 'memberkin' ); ?></button></form>
+							<form method="post" class="memberkin-inline-form"><?php echo wp_kses( AccountController::nonce_field( 'resume', $memberkin_sub->id ), memberkin_allowed_html() ); ?><button type="submit" class="memberkin-button"><?php esc_html_e( 'Resume now', 'memberkin' ); ?></button></form>
 						<?php else : ?>
 							<?php if ( AccountController::can_pause( $memberkin_sub ) ) : ?>
 								<form method="post" class="memberkin-inline-form">
-									<?php echo AccountController::nonce_field( 'pause', $memberkin_sub->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php echo wp_kses( AccountController::nonce_field( 'pause', $memberkin_sub->id ), memberkin_allowed_html() ); ?>
 									<label for="memberkin-pause-<?php echo (int) $memberkin_sub->id; ?>"><?php esc_html_e( 'Pause for', 'memberkin' ); ?></label>
 									<select id="memberkin-pause-<?php echo (int) $memberkin_sub->id; ?>" name="days">
 										<?php foreach ( array( 7, 14, 30, 60, 90, 180 ) as $memberkin_days ) : ?>
@@ -186,12 +186,12 @@ $memberkin_date = static function ( $d ): string {
 								</form>
 							<?php endif; ?>
 							<?php if ( $allow_cancel ) : ?>
-								<form method="post" class="memberkin-inline-form"><?php echo AccountController::nonce_field( 'cancel', $memberkin_sub->id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><button type="submit" class="memberkin-link-button" onclick="return confirm('<?php echo esc_js( __( 'Cancel your subscription? You keep access until the end of the paid period.', 'memberkin' ) ); ?>');"><?php esc_html_e( 'Cancel subscription', 'memberkin' ); ?></button></form>
+								<form method="post" class="memberkin-inline-form"><?php echo wp_kses( AccountController::nonce_field( 'cancel', $memberkin_sub->id ), memberkin_allowed_html() ); ?><button type="submit" class="memberkin-link-button" onclick="return confirm('<?php echo esc_js( __( 'Cancel your subscription? You keep access until the end of the paid period.', 'memberkin' ) ); ?>');"><?php esc_html_e( 'Cancel subscription', 'memberkin' ); ?></button></form>
 							<?php endif; ?>
 						<?php endif; ?>
 					</div>
 					<?php if ( $update_id === $memberkin_sub->id && '' !== $update_form ) : ?>
-						<div class="memberkin-update-card"><?php echo $update_form; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- gateway-rendered markup. ?></div>
+						<div class="memberkin-update-card"><?php echo wp_kses( $update_form, memberkin_allowed_html() ); ?></div>
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>

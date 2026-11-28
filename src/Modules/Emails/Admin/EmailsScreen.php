@@ -96,7 +96,7 @@ final class EmailsScreen {
 			echo '</strong><br /><span class="memberkin-muted">' . esc_html( $t['description'] ) . '</span></td>';
 			echo '<td>' . esc_html( 'admin' === $t['recipient'] ? __( 'Admins', 'memberkin' ) : __( 'Member', 'memberkin' ) ) . '</td>';
 			echo '<td>' . esc_html( $t['subject'] ) . '</td>';
-			echo '<td>' . Html::badge( $t['enabled'] ? 'active' : 'ended', $t['enabled'] ? __( 'On', 'memberkin' ) : __( 'Off', 'memberkin' ) ) . ' '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Html helpers escape.
+			echo wp_kses( '<td>' . Html::badge( $t['enabled'] ? 'active' : 'ended', $t['enabled'] ? __( 'On', 'memberkin' ) : __( 'Off', 'memberkin' ) ) . ' ', memberkin_allowed_html() );
 			$toggle = Html::action_button(
 				'memberkin_toggle_email',
 				'memberkin_toggle_email_' . $id,
@@ -107,7 +107,7 @@ final class EmailsScreen {
 				$t['enabled'] ? __( 'Turn off', 'memberkin' ) : __( 'Turn on', 'memberkin' ),
 				'button button-small'
 			);
-			echo $toggle . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a form built by Html::action_button(), which escapes every value.
+			echo wp_kses( $toggle . '</td></tr>', memberkin_allowed_html() );
 		}
 		echo '</tbody></table>';
 	}
@@ -148,9 +148,9 @@ final class EmailsScreen {
 		}
 		foreach ( $rows as $row ) {
 			$badge = 'sent' === $row->status ? 'paid' : ( 'failed' === $row->status ? 'failed' : 'pending' );
-			echo '<tr><td>' . Html::date( Db::to_date( $row->created_at ), true ) . '</td><td>' . esc_html( $row->recipient ) . '</td><td>' . esc_html( $row->subject ) . '<br /><span class="memberkin-muted">' . esc_html( $row->template ) . '</span></td><td>' . Html::badge( $badge, $row->status ) . ( $row->error ? '<br /><span class="memberkin-muted">' . esc_html( $row->error ) . '</span>' : '' ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Html helpers escape.
+			echo wp_kses( '<tr><td>' . Html::date( Db::to_date( $row->created_at ), true ) . '</td><td>' . esc_html( $row->recipient ) . '</td><td>' . esc_html( $row->subject ) . '<br /><span class="memberkin-muted">' . esc_html( $row->template ) . '</span></td><td>' . Html::badge( $badge, $row->status ) . ( $row->error ? '<br /><span class="memberkin-muted">' . esc_html( $row->error ) . '</span>' : '' ) . '</td><td>', memberkin_allowed_html() );
 			if ( (int) $row->has_body ) {
-				echo Html::action_button( 'memberkin_resend_email', 'memberkin_resend_email_' . $row->id, array( 'id' => $row->id ), __( 'Resend', 'memberkin' ), 'button button-small' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses( Html::action_button( 'memberkin_resend_email', 'memberkin_resend_email_' . $row->id, array( 'id' => $row->id ), __( 'Resend', 'memberkin' ), 'button button-small' ), memberkin_allowed_html() );
 			}
 			echo '</td></tr>';
 		}

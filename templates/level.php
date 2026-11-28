@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
 	<?php else : ?>
 		<?php
 		$memberkin_label = esc_html( $button ) . ( $show_name ? '' : '<span class="screen-reader-text"> ' . esc_html( $level->name ) . '</span>' );
-		echo '<a class="memberkin-button" href="' . esc_url( $url ) . '">' . $memberkin_label . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo wp_kses( '<a class="memberkin-button" href="' . esc_url( $url ) . '">' . $memberkin_label . '</a>', memberkin_allowed_html() );
 		?>
 	<?php endif; ?>
 </div>

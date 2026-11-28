@@ -518,6 +518,23 @@ final class SettingsFields {
 	}
 
 	/**
+	 * How a field's submitted value is read from the request (see Core\Input), before sanitize() applies its rules.
+	 *
+	 * @param array $field Field.
+	 */
+	public static function input_type( array $field ): string {
+		return match ( $field['type'] ) {
+			'checkbox'       => \Memberkin\Core\Input::BOOL,
+			'number', 'page' => \Memberkin\Core\Input::INT,
+			'email'          => \Memberkin\Core\Input::EMAIL,
+			'url'            => \Memberkin\Core\Input::URL,
+			'textarea'       => \Memberkin\Core\Input::TEXTAREA,
+			'html'           => \Memberkin\Core\Input::HTML,
+			default          => \Memberkin\Core\Input::TEXT,
+		};
+	}
+
+	/**
 	 * Sanitises a submitted value for a field.
 	 *
 	 * @param array $field Field definition.

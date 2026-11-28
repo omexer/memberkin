@@ -7,6 +7,7 @@
 
 namespace Memberkin\Modules\Billing;
 
+use Memberkin\Core\Input;
 use Memberkin\Core\Capabilities;
 use Memberkin\Core\Container;
 use Memberkin\Core\Module;
@@ -371,9 +372,9 @@ final class BillingModule extends Module {
 		}
 		$token  = sanitize_text_field( wp_unslash( $_GET['memberkin_return'] ) );
 		$params = array();
-		foreach ( wp_unslash( $_GET ) as $key => $value ) {
+		foreach ( (array) Input::get( array(), Input::TEXT, array() ) as $key => $value ) {
 			if ( is_scalar( $value ) ) {
-				$params[ sanitize_key( (string) $key ) ] = sanitize_text_field( (string) $value );
+				$params[ sanitize_key( (string) $key ) ] = (string) $value;
 			}
 		}
 		// phpcs:enable
