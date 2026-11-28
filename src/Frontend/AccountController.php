@@ -8,6 +8,7 @@
 namespace Memberkin\Frontend;
 
 use Memberkin\Core\Clock;
+use Memberkin\Core\Input;
 use Memberkin\Core\Settings;
 use Memberkin\Core\Templates;
 use Memberkin\Core\ValidationException;
@@ -96,7 +97,7 @@ final class AccountController {
 		$code    = '';
 		try {
 			if ( 'profile' === $action ) {
-				$this->save_profile( $user_id, wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised in save_profile().
+				$this->save_profile( $user_id, Input::all_post( array( 'pass1', 'pass2', 'current_password' ) ) );
 				$code = 'profile';
 			} elseif ( 'cancel_membership' === $action ) {
 				$m = memberkin()->get( MembershipRepository::class )->find( $id );
@@ -194,7 +195,7 @@ final class AccountController {
 	 * Saves the profile form.
 	 *
 	 * @param int   $user_id User.
-	 * @param array $post    Unslashed POST.
+	 * @param array $post    Submitted fields from Input::all_post() (passwords as typed, everything else sanitised).
 	 * @throws ValidationException On invalid input.
 	 */
 	private function save_profile( int $user_id, array $post ): void {
@@ -245,9 +246,9 @@ final class AccountController {
 		 *
 		 * @param array $errors  Errors.
 		 * @param int   $user_id User.
-		 * @param array $post    Submitted data (unslashed).
+		 * @param array $post    Submitted data, sanitised as plain text (passwords left out).
 		 */
-		$errors = (array) apply_filters( 'memberkin_profile_validate', $errors, $user_id, $post );
+		$errors = (array) apply_filters( 'memberkin_profile_validate', $errors, $user_id, array_diff_key( $post, array_flip( array( 'pass1', 'pass2', 'current_password' ) ) ) );
 		if ( $errors ) {
 			throw new ValidationException( array_map( 'esc_html', $errors ) );
 		}
@@ -263,7 +264,7 @@ final class AccountController {
 		 * Fires after a member updated their profile on the frontend.
 		 *
 		 * @param int   $user_id User.
-		 * @param array $post    Submitted data (unslashed, unsanitised).
+		 * @param array $post    Submitted data, sanitised as plain text (passwords left out).
 		 */
 		do_action( 'memberkin_profile_updated', $user_id, array_diff_key( $post, array_flip( array( 'pass1', 'pass2', 'current_password' ) ) ) );
 	}

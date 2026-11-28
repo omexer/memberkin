@@ -51,9 +51,10 @@ final class Flash {
 	/**
 	 * Stores submitted form values so a form can be re-filled after a validation error.
 	 *
-	 * @param array $values Values.
+	 * @param array $values Values, already sanitised by the caller (see Core\Input).
 	 */
 	public static function keep_input( array $values ): void {
+		$values = array_diff_key( $values, array_flip( array( '_wpnonce', '_wp_http_referer', 'action', 'password', 'pass1', 'pass2', 'current_password' ) ) );
 		set_transient( self::key() . '_input', $values, 5 * MINUTE_IN_SECONDS );
 	}
 

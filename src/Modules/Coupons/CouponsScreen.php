@@ -9,6 +9,7 @@ namespace Memberkin\Modules\Coupons;
 
 use Memberkin\Admin\Flash;
 use Memberkin\Core\Capabilities;
+use Memberkin\Core\Input;
 use Memberkin\Core\Currency;
 use Memberkin\Core\Money;
 use Memberkin\Core\Plugin;
@@ -69,7 +70,7 @@ final class CouponsScreen {
 		$this->authorize();
 		echo '<div class="wrap">';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['view'] ) && 'edit' === $_GET['view'] ) {
+		if ( 'edit' === Input::get( 'view', Input::KEY, '' ) ) {
 			$this->render_edit( isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		} else {
 			$this->render_list();
@@ -316,8 +317,7 @@ final class CouponsScreen {
 	public function handle_save(): void {
 		$this->authorize();
 		check_admin_referer( 'memberkin_save_coupon' );
-		$input = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised in CouponService::save().
-		unset( $input['_wpnonce'], $input['_wp_http_referer'], $input['action'] );
+		$input              = Input::all_post();
 		$input['level_ids'] = array_values( array_filter( array_map( 'intval', (array) ( $input['level_ids'] ?? array() ) ) ) );
 		if ( empty( $input['first_payment_type'] ) ) {
 			unset( $input['first_payment_type'] );

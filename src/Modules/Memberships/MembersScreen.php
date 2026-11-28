@@ -9,6 +9,7 @@ namespace Memberkin\Modules\Memberships;
 
 use Memberkin\Admin\Flash;
 use Memberkin\Admin\Html;
+use Memberkin\Core\Input;
 use Memberkin\Core\Capabilities;
 use Memberkin\Core\Events;
 use Memberkin\Core\Plugin;
@@ -107,7 +108,7 @@ final class MembersScreen {
 		// phpcs:enable
 		?>
 		<h1 class="wp-heading-inline"><?php esc_html_e( 'Members', 'memberkin' ); ?></h1>
-		<?php echo Html::screen_actions( 'members', $export_filters ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Html::screen_actions(). ?>
+		<?php echo wp_kses( Html::screen_actions( 'members', $export_filters ), memberkin_allowed_html() ); ?>
 		<?php if ( current_user_can( Capabilities::MANAGE_MEMBERS ) ) : ?>
 			<a href="
 			<?php
@@ -209,7 +210,7 @@ final class MembersScreen {
 				<?php $level = $levels->find( $m->level_id ); ?>
 				<tr>
 					<td><strong><?php echo esc_html( $level ? $level->name : '#' . $m->level_id ); ?></strong><br /><span class="memberkin-muted">#<?php echo (int) $m->id; ?> · <?php echo esc_html( $m->source ); ?></span></td>
-					<td><?php echo self::status_badge( $m ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in status_badge(). ?></td>
+					<td><?php echo wp_kses( self::status_badge( $m ), memberkin_allowed_html() ); ?></td>
 					<td><?php echo esc_html( $m->schedule->is_free() ? __( 'Free', 'memberkin' ) : $m->schedule->describe() ); ?></td>
 					<td><?php echo esc_html( $date( $m->starts_at ) ); ?></td>
 					<td><?php echo $m->ends_at ? esc_html( $date( $m->ends_at ) ) : esc_html__( 'Never', 'memberkin' ); ?></td>
@@ -432,11 +433,14 @@ final class MembersScreen {
 	 * Bulk actions from the list table.
 	 */
 	public function handle_bulk(): void {
-		if ( ! isset( $_GET['page'], $_GET['membership_ids'] ) || self::PAGE !== $_GET['page'] ) {
+		if ( self::PAGE !== Input::get( 'page', Input::KEY, '' ) || null === Input::get( 'membership_ids' ) ) {
 			return;
 		}
-		$action = isset( $_GET['action'] ) && '-1' !== $_GET['action'] ? sanitize_key( wp_unslash( $_GET['action'] ) ) : ( isset( $_GET['action2'] ) ? sanitize_key( wp_unslash( $_GET['action2'] ) ) : '' );
-		$ids    = array_map( 'absint', (array) wp_unslash( $_GET['membership_ids'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce checked below once we know this is our request.
+		$action = (string) Input::get( 'action', Input::KEY, '' );
+		if ( '' === $action || '-1' === $action ) {
+			$action = (string) Input::get( 'action2', Input::KEY, '' );
+		}
+		$ids = array_map( 'absint', (array) Input::get( 'membership_ids', Input::INT, array() ) ); // The nonce is checked below once we know this is our request.
 		if ( ! in_array( $action, array( 'suspend', 'unsuspend', 'end' ), true ) ) {
 			return;
 		}

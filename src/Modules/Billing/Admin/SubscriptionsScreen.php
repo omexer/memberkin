@@ -70,7 +70,7 @@ final class SubscriptionsScreen {
 				's'       => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
 			);
 			// phpcs:enable
-			echo Html::screen_actions( 'subscriptions', $filters ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Html::screen_actions().
+			echo wp_kses( Html::screen_actions( 'subscriptions', $filters ), memberkin_allowed_html() );
 			echo '<hr class="wp-header-end" />';
 			Flash::render();
 			$table->views();
@@ -103,16 +103,16 @@ final class SubscriptionsScreen {
 			echo esc_html( sprintf( __( 'Subscription #%d', 'memberkin' ), $sub->id ) );
 			?>
 		</h1>
-		<?php echo Html::badge( $sub->status, Subscription::statuses()[ $sub->status ] ?? $sub->status ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php echo wp_kses( Html::badge( $sub->status, Subscription::statuses()[ $sub->status ] ?? $sub->status ), memberkin_allowed_html() ); ?>
 		<hr class="wp-header-end" />
 		<?php Flash::render(); ?>
 		<p><a href="<?php echo esc_url( Html::url( self::PAGE ) ); ?>"><?php esc_html_e( '← All subscriptions', 'memberkin' ); ?></a></p>
 		<table class="form-table" role="presentation"><tbody>
-			<tr><th scope="row"><?php esc_html_e( 'Member', 'memberkin' ); ?></th><td><?php echo Html::member_link( $sub->user_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Member', 'memberkin' ); ?></th><td><?php echo wp_kses( Html::member_link( $sub->user_id ), memberkin_allowed_html() ); ?></td></tr>
 			<tr><th scope="row"><?php esc_html_e( 'Level', 'memberkin' ); ?></th><td><?php echo esc_html( $level ? $level->name : '#' . $sub->level_id ); ?></td></tr>
 			<tr><th scope="row"><?php esc_html_e( 'Amount', 'memberkin' ); ?></th><td>
 				<?php
-				echo Html::money( $sub->recurring_amount + $sub->tax_amount, $sub->currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses( Html::money( $sub->recurring_amount + $sub->tax_amount, $sub->currency ), memberkin_allowed_html() );
 				echo ' ' . esc_html(
 					sprintf(
 						/* translators: 1: interval, 2: unit. */
@@ -127,10 +127,10 @@ final class SubscriptionsScreen {
 				}
 				?>
 			</td></tr>
-			<tr><th scope="row"><?php esc_html_e( 'Current period', 'memberkin' ); ?></th><td><?php echo Html::date( $sub->current_period_start ) . ' – ' . Html::date( $sub->current_period_end ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
-			<tr><th scope="row"><?php esc_html_e( 'Next payment', 'memberkin' ); ?></th><td><?php echo $sub->cancel_at_period_end ? esc_html__( 'None — cancels at the end of the period', 'memberkin' ) : Html::date( $sub->next_payment_at, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Current period', 'memberkin' ); ?></th><td><?php echo wp_kses( Html::date( $sub->current_period_start ) . ' – ' . Html::date( $sub->current_period_end ), memberkin_allowed_html() ); ?></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Next payment', 'memberkin' ); ?></th><td><?php echo wp_kses( $sub->cancel_at_period_end ? esc_html__( 'None — cancels at the end of the period', 'memberkin' ) : Html::date( $sub->next_payment_at, true ), memberkin_allowed_html() ); ?></td></tr>
 			<?php if ( $sub->trial_ends_at ) : ?>
-				<tr><th scope="row"><?php esc_html_e( 'Trial ends', 'memberkin' ); ?></th><td><?php echo Html::date( $sub->trial_ends_at ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
+				<tr><th scope="row"><?php esc_html_e( 'Trial ends', 'memberkin' ); ?></th><td><?php echo wp_kses( Html::date( $sub->trial_ends_at ), memberkin_allowed_html() ); ?></td></tr>
 			<?php endif; ?>
 			<?php if ( $sub->retry_count ) : ?>
 				<tr><th scope="row"><?php esc_html_e( 'Failed payments', 'memberkin' ); ?></th><td>
@@ -138,7 +138,7 @@ final class SubscriptionsScreen {
 					/* translators: 1: attempts, 2: error. */
 					echo esc_html( sprintf( __( '%1$d failed attempts. Last error: %2$s', 'memberkin' ), $sub->retry_count, (string) $sub->last_payment_error ) );
 					if ( $sub->next_retry_at ) {
-						echo '<br />' . esc_html__( 'Next retry:', 'memberkin' ) . ' ' . Html::date( $sub->next_retry_at, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						echo wp_kses( '<br />' . esc_html__( 'Next retry:', 'memberkin' ) . ' ' . Html::date( $sub->next_retry_at, true ), memberkin_allowed_html() );
 					}
 					?>
 				</td></tr>
@@ -163,16 +163,16 @@ final class SubscriptionsScreen {
 		<?php
 		$fields = array( 'subscription_id' => $sub->id );
 		if ( $sub->is_live() && ! $sub->cancel_at_period_end && $sub->current_period_end && $sub->current_period_end > \Memberkin\Core\Clock::now() ) {
-			echo Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_cancel_end_' . $sub->id, $fields + array( 'do' => 'cancel_end' ), __( 'Cancel at period end', 'memberkin' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_cancel_end_' . $sub->id, $fields + array( 'do' => 'cancel_end' ), __( 'Cancel at period end', 'memberkin' ) ), memberkin_allowed_html() );
 		}
 		if ( $sub->is_live() ) {
-			echo Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_cancel_now_' . $sub->id, $fields + array( 'do' => 'cancel_now' ), __( 'Cancel now', 'memberkin' ), 'button button-link-delete', __( 'Cancel now? The member loses access immediately and is not refunded automatically.', 'memberkin' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_cancel_now_' . $sub->id, $fields + array( 'do' => 'cancel_now' ), __( 'Cancel now', 'memberkin' ), 'button button-link-delete', __( 'Cancel now? The member loses access immediately and is not refunded automatically.', 'memberkin' ) ), memberkin_allowed_html() );
 		}
 		if ( $sub->cancel_at_period_end && $sub->is_live() ) {
-			echo Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_reactivate_' . $sub->id, $fields + array( 'do' => 'reactivate' ), __( 'Undo cancellation', 'memberkin' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_reactivate_' . $sub->id, $fields + array( 'do' => 'reactivate' ), __( 'Undo cancellation', 'memberkin' ) ), memberkin_allowed_html() );
 		}
 		if ( Subscription::PAUSED === $sub->status ) {
-			echo Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_resume_' . $sub->id, $fields + array( 'do' => 'resume' ), __( 'Resume', 'memberkin' ), 'button button-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( Html::action_button( 'memberkin_subscription_action', 'memberkin_sub_resume_' . $sub->id, $fields + array( 'do' => 'resume' ), __( 'Resume', 'memberkin' ), 'button button-primary' ), memberkin_allowed_html() );
 		}
 		?>
 		</p>
@@ -205,7 +205,7 @@ final class SubscriptionsScreen {
 			echo '<tr><td colspan="5">' . esc_html__( 'No orders.', 'memberkin' ) . '</td></tr>';
 		}
 		foreach ( $orders as $order ) {
-			echo '<tr><td><a href="' . esc_url( Html::url( OrdersScreen::PAGE, array( 'id' => $order->id ) ) ) . '">' . esc_html( $order->number ) . '</a></td><td>' . Html::date( $order->created_at, true ) . '</td><td>' . esc_html( Order::types()[ $order->type ] ?? $order->type ) . '</td><td>' . Html::money( $order->total, $order->currency ) . '</td><td>' . Html::badge( $order->status, Order::statuses()[ $order->status ] ?? $order->status ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Html helpers escape.
+			echo wp_kses( '<tr><td><a href="' . esc_url( Html::url( OrdersScreen::PAGE, array( 'id' => $order->id ) ) ) . '">' . esc_html( $order->number ) . '</a></td><td>' . Html::date( $order->created_at, true ) . '</td><td>' . esc_html( Order::types()[ $order->type ] ?? $order->type ) . '</td><td>' . Html::money( $order->total, $order->currency ) . '</td><td>' . Html::badge( $order->status, Order::statuses()[ $order->status ] ?? $order->status ) . '</td></tr>', memberkin_allowed_html() );
 		}
 		echo '</tbody></table>';
 	}
@@ -233,7 +233,7 @@ final class SubscriptionsScreen {
 		$levels = $this->plugin->get( LevelRepository::class );
 		foreach ( $subs as $sub ) {
 			$level = $levels->find( $sub->level_id );
-			echo '<tr><td><a href="' . esc_url( Html::url( self::PAGE, array( 'id' => $sub->id ) ) ) . '">#' . (int) $sub->id . '</a></td><td>' . esc_html( $level ? $level->name : '#' . $sub->level_id ) . '</td><td>' . Html::money( $sub->recurring_amount + $sub->tax_amount, $sub->currency ) . '</td><td>' . Html::badge( $sub->status, Subscription::statuses()[ $sub->status ] ?? $sub->status ) . '</td><td>' . ( $sub->cancel_at_period_end ? '—' : Html::date( $sub->next_payment_at ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Html helpers escape.
+			echo wp_kses( '<tr><td><a href="' . esc_url( Html::url( self::PAGE, array( 'id' => $sub->id ) ) ) . '">#' . (int) $sub->id . '</a></td><td>' . esc_html( $level ? $level->name : '#' . $sub->level_id ) . '</td><td>' . Html::money( $sub->recurring_amount + $sub->tax_amount, $sub->currency ) . '</td><td>' . Html::badge( $sub->status, Subscription::statuses()[ $sub->status ] ?? $sub->status ) . '</td><td>' . ( $sub->cancel_at_period_end ? '—' : Html::date( $sub->next_payment_at ) ) . '</td></tr>', memberkin_allowed_html() );
 		}
 		echo '</tbody></table>';
 		echo '<h2 class="memberkin-form-section">' . esc_html__( 'Orders', 'memberkin' ) . '</h2>';

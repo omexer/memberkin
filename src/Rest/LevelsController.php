@@ -25,7 +25,6 @@ final class LevelsController extends RestController {
 	 * Routes.
 	 */
 	public function register_routes(): void {
-		$manage = $this->can( Capabilities::MANAGE_LEVELS );
 		register_rest_route(
 			$this->namespace,
 			'/levels',
@@ -42,7 +41,7 @@ final class LevelsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'save_level' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_LEVELS ),
 				),
 				'schema' => array( $this, 'get_public_item_schema' ),
 			)
@@ -60,12 +59,12 @@ final class LevelsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'save_level' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_LEVELS ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::DELETABLE,
 					'callback'            => array( $this, 'delete_level' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_LEVELS ),
 				),
 				'schema' => array( $this, 'get_public_item_schema' ),
 			)
@@ -82,7 +81,7 @@ final class LevelsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'save_group' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_LEVELS ),
 				),
 			)
 		);
@@ -99,12 +98,12 @@ final class LevelsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'save_group' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_LEVELS ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::DELETABLE,
 					'callback'            => array( $this, 'delete_group' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_LEVELS ),
 				),
 			)
 		);

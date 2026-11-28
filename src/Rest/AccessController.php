@@ -25,7 +25,6 @@ final class AccessController extends RestController {
 	 * Routes.
 	 */
 	public function register_routes(): void {
-		$manage = $this->can( Capabilities::MANAGE_RULES );
 		register_rest_route(
 			$this->namespace,
 			'/content-access/(?P<object_type>post|term)/(?P<object_id>\d+)',
@@ -33,12 +32,12 @@ final class AccessController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_assignments' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_RULES ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'set_assignments' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_RULES ),
 					'args'                => array(
 						'levels' => array(
 							'type'     => 'array',
@@ -175,7 +174,9 @@ final class AccessController extends RestController {
 		$user_id = (int) ( $request['user_id'] ? $request['user_id'] : get_current_user_id() );
 		$service = memberkin()->get( AccessService::class );
 		if ( $request['post_id'] ) {
-			if ( ! get_post( (int) $request['post_id'] ) ) {
+			$post = get_post( (int) $request['post_id'] );
+			// Members may only check content they could see if they had access: no private, draft or other hidden posts.
+			if ( ! $post || ( ! current_user_can( Capabilities::VIEW_MEMBERS ) && ! is_post_publicly_viewable( $post ) && ! current_user_can( 'read_post', $post->ID ) ) ) {
 				return self::not_found( __( 'Post', 'memberkin' ) );
 			}
 			$decision = $service->decide_post( (int) $request['post_id'], $user_id );

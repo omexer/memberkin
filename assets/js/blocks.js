@@ -154,7 +154,15 @@
 							onChange: function ( v ) { set( { showTo: v } ); },
 							__nextHasNoMarginBottom: true
 						} ),
-						( a.showTo === 'members' || a.showTo === 'non-members' ) ? levelChecklist( a.levels, function ( v ) { set( { levels: v } ); }, __( 'None ticked: any level.', 'memberkin' ) ) : null
+						( a.showTo === 'members' || a.showTo === 'non-members' ) ? levelChecklist( a.levels, function ( v ) { set( { levels: v } ); }, __( 'None ticked: any level.', 'memberkin' ) ) : null,
+						a.showTo === 'members' ? el( c.TextControl, {
+							type: 'number',
+							min: 0,
+							label: __( 'Only after (days of membership)', 'memberkin' ),
+							value: a.delay || 0,
+							onChange: function ( v ) { set( { delay: Math.max( 0, parseInt( v, 10 ) || 0 ) } ); },
+							__nextHasNoMarginBottom: true
+						} ) : null
 					),
 					el( c.PanelBody, { title: __( 'Everyone else sees', 'memberkin' ) },
 						el( c.RadioControl, {

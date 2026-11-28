@@ -115,3 +115,152 @@ function memberkin_checkout_url( \Memberkin\Domain\Level $level, array $args = a
 	}
 	return add_query_arg( array_merge( array( 'level' => $level->slug ), $args ), $base );
 }
+
+/**
+ * Allowed HTML for markup the plugin builds and prints (admin screens, templates, gateway fields): the post tags
+ * plus forms, inputs and the data/ARIA attributes the plugin's scripts use. Pass it to wp_kses() at output.
+ *
+ * @return array<string, array<string, bool>>
+ */
+function memberkin_allowed_html(): array {
+	static $allowed = null;
+	if ( null !== $allowed ) {
+		return $allowed;
+	}
+	$global  = array(
+		'class'            => true,
+		'id'               => true,
+		'style'            => true,
+		'title'            => true,
+		'role'             => true,
+		'hidden'           => true,
+		'tabindex'         => true,
+		'lang'             => true,
+		'aria-describedby' => true,
+		'aria-invalid'     => true,
+		'aria-hidden'      => true,
+		'aria-label'       => true,
+		'aria-labelledby'  => true,
+		'aria-live'        => true,
+		'aria-expanded'    => true,
+		'aria-controls'    => true,
+		'aria-current'     => true,
+		'aria-busy'        => true,
+		'data-*'           => true,
+	);
+	$field   = array(
+		'name'         => true,
+		'value'        => true,
+		'disabled'     => true,
+		'required'     => true,
+		'readonly'     => true,
+		'autocomplete' => true,
+		'form'         => true,
+	);
+	$tags    = array(
+		'form'     => array(
+			'action'     => true,
+			'method'     => true,
+			'enctype'    => true,
+			'target'     => true,
+			'novalidate' => true,
+		),
+		'input'    => $field + array(
+			'type'        => true,
+			'checked'     => true,
+			'placeholder' => true,
+			'min'         => true,
+			'max'         => true,
+			'step'        => true,
+			'minlength'   => true,
+			'maxlength'   => true,
+			'size'        => true,
+			'pattern'     => true,
+			'inputmode'   => true,
+			'accept'      => true,
+			'multiple'    => true,
+		),
+		'button'   => $field + array( 'type' => true ),
+		'select'   => $field + array(
+			'multiple' => true,
+			'size'     => true,
+		),
+		'option'   => array(
+			'value'    => true,
+			'selected' => true,
+			'disabled' => true,
+			'label'    => true,
+		),
+		'optgroup' => array(
+			'label'    => true,
+			'disabled' => true,
+		),
+		'textarea' => $field + array(
+			'rows'        => true,
+			'cols'        => true,
+			'placeholder' => true,
+			'maxlength'   => true,
+		),
+		'label'    => array( 'for' => true ),
+		'fieldset' => array(),
+		'legend'   => array(),
+		'output'   => array( 'for' => true ),
+		'noscript' => array(),
+		'time'     => array( 'datetime' => true ),
+	);
+	$allowed = wp_kses_allowed_html( 'post' );
+	foreach ( $tags as $tag => $attributes ) {
+		$allowed[ $tag ] = array_merge( $allowed[ $tag ] ?? array(), $attributes );
+	}
+	foreach ( $allowed as $tag => $attributes ) {
+		$allowed[ $tag ] = array_merge( is_array( $attributes ) ? $attributes : array(), $global );
+	}
+	/**
+	 * Filters the HTML allowed in markup the plugin prints (add-ons that print extra form controls can add theirs).
+	 *
+	 * @param array $allowed Allowed tags and attributes, as for wp_kses().
+	 */
+	$allowed = (array) apply_filters( 'memberkin_allowed_html', $allowed );
+	return $allowed;
+}
+
+/**
+ * Allowed HTML for member-only content the plugin returns ([memberkin_restrict], the Members Content block):
+ * memberkin_allowed_html() plus embeds (iframes) and responsive media, so videos and embeds keep working.
+ *
+ * @return array<string, array<string, bool>>
+ */
+function memberkin_content_allowed_html(): array {
+	$allowed            = memberkin_allowed_html();
+	$allowed['iframe']  = array(
+		'src'             => true,
+		'width'           => true,
+		'height'          => true,
+		'title'           => true,
+		'name'            => true,
+		'allow'           => true,
+		'allowfullscreen' => true,
+		'frameborder'     => true,
+		'loading'         => true,
+		'referrerpolicy'  => true,
+		'sandbox'         => true,
+		'class'           => true,
+		'id'              => true,
+		'style'           => true,
+		'data-*'          => true,
+	);
+	$allowed['source']  = array(
+		'src'    => true,
+		'srcset' => true,
+		'sizes'  => true,
+		'type'   => true,
+		'media'  => true,
+	);
+	$allowed['picture'] = array( 'class' => true );
+	/**
+	 * Filters the HTML allowed in member-only content returned by [memberkin_restrict] and the Members Content block.
+	 *
+	 * @param array $allowed Allowed tags and attributes, as for wp_kses().
+	 */
+	return (array) apply_filters( 'memberkin_content_allowed_html', $allowed );
+}

@@ -66,7 +66,7 @@ final class OrdersScreen {
 				's'       => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
 			);
 			// phpcs:enable
-			echo Html::screen_actions( 'orders', $filters ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Html::screen_actions().
+			echo wp_kses( Html::screen_actions( 'orders', $filters ), memberkin_allowed_html() );
 			echo '<hr class="wp-header-end" />';
 			Flash::render();
 			$table->views();
@@ -103,7 +103,7 @@ final class OrdersScreen {
 			echo esc_html( sprintf( __( 'Order %s', 'memberkin' ), $order->number ) );
 			?>
 		</h1>
-		<?php echo Html::badge( $order->status, Order::statuses()[ $order->status ] ?? $order->status ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Html::badge(). ?>
+		<?php echo wp_kses( Html::badge( $order->status, Order::statuses()[ $order->status ] ?? $order->status ), memberkin_allowed_html() ); ?>
 		<hr class="wp-header-end" />
 		<?php Flash::render(); ?>
 		<p><a href="<?php echo esc_url( Html::url( self::PAGE ) ); ?>"><?php esc_html_e( '← All orders', 'memberkin' ); ?></a></p>
@@ -121,21 +121,21 @@ final class OrdersScreen {
 				<?php foreach ( $order->items as $item ) : ?>
 					<tr>
 						<td><?php echo esc_html( $item->description ); ?></td>
-						<td><?php echo Html::money( $item->net(), $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
-						<td><?php echo Html::money( $item->tax_amount, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo '0' !== $item->tax_rate && (float) $item->tax_rate > 0 ? ' <span class="memberkin-muted">(' . esc_html( rtrim( rtrim( $item->tax_rate, '0' ), '.' ) ) . '%)</span>' : ''; ?></td>
-						<td><?php echo Html::money( $item->total(), $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
+						<td><?php echo wp_kses( Html::money( $item->net(), $currency ), memberkin_allowed_html() ); ?></td>
+						<td><?php echo wp_kses( Html::money( $item->tax_amount, $currency ), memberkin_allowed_html() ); ?><?php echo '0' !== $item->tax_rate && (float) $item->tax_rate > 0 ? ' <span class="memberkin-muted">(' . esc_html( rtrim( rtrim( $item->tax_rate, '0' ), '.' ) ) . '%)</span>' : ''; ?></td>
+						<td><?php echo wp_kses( Html::money( $item->total(), $currency ), memberkin_allowed_html() ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
 				<tfoot>
-					<tr><th scope="row" colspan="3" style="text-align:right;"><?php esc_html_e( 'Subtotal', 'memberkin' ); ?></th><td><?php echo Html::money( $order->subtotal, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
+					<tr><th scope="row" colspan="3" style="text-align:right;"><?php esc_html_e( 'Subtotal', 'memberkin' ); ?></th><td><?php echo wp_kses( Html::money( $order->subtotal, $currency ), memberkin_allowed_html() ); ?></td></tr>
 					<?php if ( $order->discount_total ) : ?>
-						<tr><th scope="row" colspan="3" style="text-align:right;"><?php echo $order->coupon_code ? esc_html( sprintf( /* translators: %s: coupon code. */ __( 'Discounts (coupon %s)', 'memberkin' ), $order->coupon_code ) ) : esc_html__( 'Discounts and credits', 'memberkin' ); ?></th><td>−<?php echo Html::money( $order->discount_total, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
+						<tr><th scope="row" colspan="3" style="text-align:right;"><?php echo $order->coupon_code ? esc_html( sprintf( /* translators: %s: coupon code. */ __( 'Discounts (coupon %s)', 'memberkin' ), $order->coupon_code ) ) : esc_html__( 'Discounts and credits', 'memberkin' ); ?></th><td>−<?php echo wp_kses( Html::money( $order->discount_total, $currency ), memberkin_allowed_html() ); ?></td></tr>
 					<?php endif; ?>
-					<tr><th scope="row" colspan="3" style="text-align:right;"><?php esc_html_e( 'Tax', 'memberkin' ); ?></th><td><?php echo Html::money( $order->tax_total, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
-					<tr><th scope="row" colspan="3" style="text-align:right;"><strong><?php esc_html_e( 'Total', 'memberkin' ); ?></strong></th><td><strong><?php echo Html::money( $order->total, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></strong></td></tr>
+					<tr><th scope="row" colspan="3" style="text-align:right;"><?php esc_html_e( 'Tax', 'memberkin' ); ?></th><td><?php echo wp_kses( Html::money( $order->tax_total, $currency ), memberkin_allowed_html() ); ?></td></tr>
+					<tr><th scope="row" colspan="3" style="text-align:right;"><strong><?php esc_html_e( 'Total', 'memberkin' ); ?></strong></th><td><strong><?php echo wp_kses( Html::money( $order->total, $currency ), memberkin_allowed_html() ); ?></strong></td></tr>
 					<?php if ( $order->amount_refunded ) : ?>
-						<tr><th scope="row" colspan="3" style="text-align:right;"><?php esc_html_e( 'Refunded', 'memberkin' ); ?></th><td>−<?php echo Html::money( $order->amount_refunded, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td></tr>
+						<tr><th scope="row" colspan="3" style="text-align:right;"><?php esc_html_e( 'Refunded', 'memberkin' ); ?></th><td>−<?php echo wp_kses( Html::money( $order->amount_refunded, $currency ), memberkin_allowed_html() ); ?></td></tr>
 					<?php endif; ?>
 				</tfoot>
 			</table>
@@ -147,8 +147,8 @@ final class OrdersScreen {
 					<tbody>
 					<?php foreach ( $refunds as $refund ) : ?>
 						<tr>
-							<td><?php echo Html::date( \Memberkin\Core\Db::to_date( $refund->created_at ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
-							<td><?php echo Html::money( (int) $refund->amount, $currency ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
+							<td><?php echo wp_kses( Html::date( \Memberkin\Core\Db::to_date( $refund->created_at ), true ), memberkin_allowed_html() ); ?></td>
+							<td><?php echo wp_kses( Html::money( (int) $refund->amount, $currency ), memberkin_allowed_html() ); ?></td>
 							<td><?php echo esc_html( (string) $refund->credit_note_number ); ?></td>
 							<td><?php echo esc_html( (string) $refund->reason ); ?></td>
 						</tr>
@@ -176,7 +176,7 @@ final class OrdersScreen {
 
 		<div id="postbox-container-1" class="postbox-container">
 			<div class="postbox"><div class="postbox-header"><h2><?php esc_html_e( 'Member', 'memberkin' ); ?></h2></div><div class="inside">
-				<p><?php echo Html::member_link( $order->user_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Html. ?></p>
+				<p><?php echo wp_kses( Html::member_link( $order->user_id ), memberkin_allowed_html() ); ?></p>
 				<?php if ( $order->billing ) : ?>
 					<p><strong><?php esc_html_e( 'Billing', 'memberkin' ); ?></strong><br />
 					<?php echo nl2br( esc_html( implode( "\n", array_filter( array( $order->billing['name'] ?? '', $order->billing['company'] ?? '', $order->billing['line1'] ?? '', $order->billing['line2'] ?? '', trim( ( $order->billing['postcode'] ?? '' ) . ' ' . ( $order->billing['city'] ?? '' ) ), $order->billing['region'] ?? '', $order->billing['country'] ?? '', $order->billing['phone'] ?? '' ) ) ) ) ); ?></p>
@@ -185,8 +185,8 @@ final class OrdersScreen {
 			<div class="postbox"><div class="postbox-header"><h2><?php esc_html_e( 'Details', 'memberkin' ); ?></h2></div><div class="inside">
 				<p>
 					<strong><?php esc_html_e( 'Type:', 'memberkin' ); ?></strong> <?php echo esc_html( Order::types()[ $order->type ] ?? $order->type ); ?><br />
-					<strong><?php esc_html_e( 'Created:', 'memberkin' ); ?></strong> <?php echo Html::date( $order->created_at, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><br />
-					<strong><?php esc_html_e( 'Paid:', 'memberkin' ); ?></strong> <?php echo Html::date( $order->paid_at, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><br />
+					<strong><?php esc_html_e( 'Created:', 'memberkin' ); ?></strong> <?php echo wp_kses( Html::date( $order->created_at, true ), memberkin_allowed_html() ); ?><br />
+					<strong><?php esc_html_e( 'Paid:', 'memberkin' ); ?></strong> <?php echo wp_kses( Html::date( $order->paid_at, true ), memberkin_allowed_html() ); ?><br />
 					<strong><?php esc_html_e( 'Invoice:', 'memberkin' ); ?></strong> <?php echo esc_html( $order->invoice_number ?? '—' ); ?><br />
 					<strong><?php esc_html_e( 'Gateway:', 'memberkin' ); ?></strong> <?php echo esc_html( $gateway ? $gateway->label() : $order->gateway ); ?> (<?php echo esc_html( $order->gateway_mode ); ?>)<br />
 					<strong><?php esc_html_e( 'Transaction:', 'memberkin' ); ?></strong> <code><?php echo esc_html( $order->gateway_transaction_id ?? '—' ); ?></code><br />
@@ -221,34 +221,36 @@ final class OrdersScreen {
 	private function render_actions( Order $order, $gateway ): void {
 		echo '<h2>' . esc_html__( 'Actions', 'memberkin' ) . '</h2><p>';
 		if ( Order::can_transition( $order->status, Order::PAID ) ) {
-			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- a form built by Html::action_button(), which escapes every value.
-			echo Html::action_button(
-				'memberkin_order_action',
-				'memberkin_order_mark_paid_' . $order->id,
-				array(
-					'do'       => 'mark_paid',
-					'order_id' => $order->id,
+			echo wp_kses(
+				Html::action_button(
+					'memberkin_order_action',
+					'memberkin_order_mark_paid_' . $order->id,
+					array(
+						'do'       => 'mark_paid',
+						'order_id' => $order->id,
+					),
+					__( 'Mark as paid', 'memberkin' ),
+					'button button-primary',
+					__( 'Mark this order as paid? Access is granted immediately.', 'memberkin' )
 				),
-				__( 'Mark as paid', 'memberkin' ),
-				'button button-primary',
-				__( 'Mark this order as paid? Access is granted immediately.', 'memberkin' )
+				memberkin_allowed_html()
 			);
-			// phpcs:enable
 		}
 		if ( Order::can_transition( $order->status, Order::CANCELLED ) ) {
-			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- a form built by Html::action_button(), which escapes every value.
-			echo Html::action_button(
-				'memberkin_order_action',
-				'memberkin_order_cancel_' . $order->id,
-				array(
-					'do'       => 'cancel',
-					'order_id' => $order->id,
+			echo wp_kses(
+				Html::action_button(
+					'memberkin_order_action',
+					'memberkin_order_cancel_' . $order->id,
+					array(
+						'do'       => 'cancel',
+						'order_id' => $order->id,
+					),
+					__( 'Cancel order', 'memberkin' ),
+					'button',
+					__( 'Cancel this unpaid order?', 'memberkin' )
 				),
-				__( 'Cancel order', 'memberkin' ),
-				'button',
-				__( 'Cancel this unpaid order?', 'memberkin' )
+				memberkin_allowed_html()
 			);
-			// phpcs:enable
 		}
 		/**
 		 * Prints extra action buttons on the order screen (e.g. invoice downloads).

@@ -1,7 +1,7 @@
 === Memberkin ===
 Contributors: omexer, amhossain
 Tags: membership, subscriptions, stripe, paypal, restrict content
-Requires at least: 6.5
+Requires at least: 6.9
 Tested up to: 7.1
 Stable tag: 1.0.0
 Requires PHP: 8.1
@@ -39,8 +39,9 @@ Everything in this plugin works on its own. There are no locked features, trials
 
 = Content restriction =
 
-* Restrict posts and pages to one or more levels, or whole categories and tags.
-* `[memberkin_restrict]` shortcode and a "Members content" block for parts of a page.
+* Restrict posts, pages and any custom post type to one or more levels, or whole categories, tags and custom taxonomy terms.
+* Drip content: make it available a number of days after the member joined, per level.
+* `[memberkin_restrict]` shortcode and a "Members content" block for parts of a page, with an optional delay.
 * Restricted content is also hidden from search, archives, feeds, the REST API, comments and embeds.
 
 = Admin =
@@ -52,7 +53,7 @@ Everything in this plugin works on its own. There are no locked features, trials
 
 = Memberkin Pro =
 
-An optional paid add-on, Memberkin Pro, adds more payment gateways and advanced features such as access rules for custom post types and URLs, dripped content, tax and invoices, reports and integrations. Memberkin works fully without it.
+Memberkin Pro is a separate, optional add-on with more payment gateways and extra features: rule-based access (URL patterns, child pages, whole sections of a site), drip schedules with "new content" emails, tax and invoices, reports and integrations. It is a different plugin; nothing in Memberkin is locked or limited without it.
 
 == Installation ==
 

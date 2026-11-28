@@ -55,7 +55,7 @@ class AccessService {
 	 * @return string[]
 	 */
 	public static function restrictable_post_types(): array {
-		$types = array_values( array_intersect( array( 'post', 'page' ), get_post_types( array( 'public' => true ) ) ) );
+		$types = array_values( array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment' ) ) );
 		/**
 		 * Filters restrictable post types.
 		 *
@@ -70,7 +70,7 @@ class AccessService {
 	 * @return string[]
 	 */
 	public static function restrictable_taxonomies(): array {
-		$taxonomies = array_values( array_intersect( array( 'category', 'post_tag' ), get_taxonomies( array( 'public' => true ) ) ) );
+		$taxonomies = array_values( array_diff( get_taxonomies( array( 'public' => true ) ), array( 'post_format' ) ) );
 		/**
 		 * Filters restrictable taxonomies.
 		 *

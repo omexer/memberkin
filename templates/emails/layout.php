@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
 				<a href="<?php echo esc_url( $site_url ); ?>" style="color:#1d2327;text-decoration:none;"><?php echo esc_html( $site_name ); ?></a>
 			</td></tr>
 			<tr><td style="padding:24px 32px;font-size:15px;line-height:1.6;">
-				<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitised with wp_kses_post() by the renderer. ?>
+				<?php echo wp_kses( $content, memberkin_allowed_html() ); ?>
 			</td></tr>
 			<tr><td style="padding:16px 32px;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;">
 				<?php

@@ -141,6 +141,7 @@ final class Blocks {
 					'levels'  => $ids( $attributes['levels'] ?? array() ),
 					'show_to' => in_array( $attributes['showTo'] ?? '', array( 'members', 'non-members', 'logged-in', 'logged-out' ), true ) ? (string) $attributes['showTo'] : 'members',
 					'message' => (string) ( $attributes['message'] ?? 'default' ),
+					'delay'   => (string) max( 0, (int) ( $attributes['delay'] ?? 0 ) ),
 				);
 		}
 		return array();
@@ -172,6 +173,10 @@ final class Blocks {
 		$html = (string) apply_filters( 'do_shortcode_tag', $html, $tag, $atts, array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
 		if ( '' === trim( $html ) ) {
 			return '';
+		}
+		if ( 'members-content' === $name ) {
+			// Arbitrary inner blocks: filter them like the [memberkin_restrict] shortcode does.
+			$html = wp_kses( $html, memberkin_content_allowed_html() );
 		}
 		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
 	}

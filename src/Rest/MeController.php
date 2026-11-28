@@ -33,7 +33,6 @@ final class MeController extends RestController {
 	 * Routes.
 	 */
 	public function register_routes(): void {
-		$logged_in = static fn() => is_user_logged_in() ? true : self::denied();
 		foreach ( array(
 			''               => 'me',
 			'/memberships'   => 'memberships',
@@ -46,7 +45,7 @@ final class MeController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, $method ),
-					'permission_callback' => $logged_in,
+					'permission_callback' => array( $this, 'logged_in' ),
 				)
 			);
 		}
@@ -56,7 +55,7 @@ final class MeController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'subscription_action' ),
-				'permission_callback' => $logged_in,
+				'permission_callback' => array( $this, 'logged_in' ),
 				'args'                => array_merge(
 					self::id_arg(),
 					array(
@@ -75,7 +74,7 @@ final class MeController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'cancel_membership' ),
-				'permission_callback' => $logged_in,
+				'permission_callback' => array( $this, 'logged_in' ),
 				'args'                => self::id_arg(),
 			)
 		);
@@ -223,5 +222,14 @@ final class MeController extends RestController {
 				return self::membership( memberkin()->get( MembershipService::class )->cancel( $m->id, null, array( 'reason' => 'member' ) ) );
 			}
 		);
+	}
+
+	/**
+	 * Permission: any logged-in user (each route returns only the current user's own data).
+	 *
+	 * @return true|\WP_Error
+	 */
+	public function logged_in(): bool|\WP_Error {
+		return is_user_logged_in() ? true : self::denied();
 	}
 }

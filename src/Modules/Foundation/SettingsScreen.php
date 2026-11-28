@@ -8,6 +8,7 @@
 namespace Memberkin\Modules\Foundation;
 
 use Memberkin\Admin\Flash;
+use Memberkin\Core\Input;
 use Memberkin\Core\Capabilities;
 use Memberkin\Core\Crypto;
 use Memberkin\Core\Plugin;
@@ -235,11 +236,11 @@ final class SettingsScreen {
 		if ( ! current_user_can( Capabilities::MANAGE_SETTINGS ) ) {
 			wp_die( esc_html__( 'You are not allowed to manage these settings.', 'memberkin' ), 403 );
 		}
-		$tab = isset( $_POST['tab'] ) ? sanitize_key( wp_unslash( $_POST['tab'] ) ) : '';
+		$tab = (string) Input::post( 'tab', Input::KEY, '' );
 		check_admin_referer( 'memberkin_save_settings_' . $tab );
 
 		if ( 'modules' === $tab ) {
-			$submitted = isset( $_POST['memberkin_modules'] ) && is_array( $_POST['memberkin_modules'] ) ? wp_unslash( $_POST['memberkin_modules'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each value cast to bool below.
+			$submitted = (array) Input::post( 'memberkin_modules', Input::KEY, array() );
 			foreach ( $this->plugin->modules()->all() as $module ) {
 				if ( ! $module->is_core() && array_key_exists( $module->id(), $submitted ) ) {
 					$enable = '1' === (string) $submitted[ $module->id() ];
@@ -262,7 +263,6 @@ final class SettingsScreen {
 			delete_transient( 'memberkin_jobs_checked' );
 			update_option( 'memberkin_flush_rewrite', 1, true );
 		} else {
-			$raw     = isset( $_POST['memberkin'] ) && is_array( $_POST['memberkin'] ) ? wp_unslash( $_POST['memberkin'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised per field below.
 			$updates = array();
 			foreach ( SettingsFields::all() as $field ) {
 				if ( $field['tab'] !== $tab ) {
@@ -272,10 +272,11 @@ final class SettingsScreen {
 					continue;
 				}
 				$section = $field['section'];
-				if ( ! isset( $raw[ $section ] ) || ! array_key_exists( $field['key'], (array) $raw[ $section ] ) ) {
+				$path    = array( 'memberkin', $section, $field['key'] );
+				if ( ! Input::has_post( $path ) ) {
 					continue;
 				}
-				$updates[ $section ][ $field['key'] ] = SettingsFields::sanitize( $field, $raw[ $section ][ $field['key'] ], Settings::get( $section, $field['key'] ) );
+				$updates[ $section ][ $field['key'] ] = SettingsFields::sanitize( $field, Input::post( $path, SettingsFields::input_type( $field ) ), Settings::get( $section, $field['key'] ) );
 			}
 			foreach ( $updates as $section => $values ) {
 				Settings::update( $section, $values );
@@ -283,10 +284,10 @@ final class SettingsScreen {
 			/**
 			 * Fires after a settings tab was saved (for custom tab content).
 			 *
-			 * @param string $tab Tab id.
-			 * @param array  $raw Unslashed submitted data (unsanitised).
+			 * @param string $tab     Tab id.
+			 * @param array  $updates Saved values of the tab's fields, by section (sanitised).
 			 */
-			do_action( 'memberkin_settings_saved', $tab, $raw );
+			do_action( 'memberkin_settings_saved', $tab, $updates );
 		}
 
 		wp_safe_redirect(

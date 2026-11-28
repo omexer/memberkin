@@ -7,6 +7,7 @@
 
 namespace Memberkin\Frontend;
 
+use Memberkin\Core\Input;
 use Memberkin\Core\Settings;
 use Memberkin\Core\Templates;
 use Memberkin\Repository\LevelRepository;
@@ -246,9 +247,9 @@ final class LoginController {
 			 *
 			 * @param string $message '' = allowed.
 			 * @param string $form    lostpassword|signup.
-			 * @param array  $post    Submitted data (unslashed).
+			 * @param array  $post    Submitted data, sanitised as plain text.
 			 */
-			$blocked = (string) apply_filters( 'memberkin_form_blocked', '', 'lostpassword', wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- each consumer sanitises what it reads.
+			$blocked = (string) apply_filters( 'memberkin_form_blocked', '', 'lostpassword', Input::all_post() );
 			if ( '' !== $blocked ) {
 				$this->notice = array(
 					'type' => 'error',
@@ -269,11 +270,9 @@ final class LoginController {
 		if ( 'resetpass' === $action ) {
 			$key   = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
 			$login = isset( $_POST['login'] ) ? sanitize_user( wp_unslash( $_POST['login'] ) ) : '';
-			// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$pass1 = isset( $_POST['pass1'] ) ? (string) wp_unslash( $_POST['pass1'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords are not sanitised.
-			$pass2 = isset( $_POST['pass2'] ) ? (string) wp_unslash( $_POST['pass2'] ) : '';
-			// phpcs:enable
-			$user = check_password_reset_key( $key, $login );
+			$pass1 = (string) Input::post( 'pass1', Input::PASSWORD, '' ); // Passwords are used as typed, like in WordPress core.
+			$pass2 = (string) Input::post( 'pass2', Input::PASSWORD, '' );
+			$user  = check_password_reset_key( $key, $login );
 			if ( is_wp_error( $user ) ) {
 				$this->notice = array(
 					'type' => 'error',
@@ -326,7 +325,7 @@ final class LoginController {
 				'text' => __( 'Too many failed login attempts. Please wait 15 minutes and try again.', 'memberkin' ),
 			);
 		}
-		if ( ! $notice && isset( $_GET['password'] ) && 'changed' === $_GET['password'] ) {
+		if ( ! $notice && 'changed' === Input::get( 'password', Input::KEY, '' ) ) {
 			$notice = array(
 				'type' => 'success',
 				'text' => __( 'Your password was changed. You can log in now.', 'memberkin' ),

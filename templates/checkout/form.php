@@ -20,8 +20,6 @@
  * @var bool                                                    $need_address    Billing address required.
  * @var string                                                  $client_secret   3-D Secure secret.
  * @var string                                                  $login_url       Login URL.
- * @var bool                                                    $vat_field       Show the VAT number field.
- * @var string                                                  $vat_number      Submitted VAT number.
  * @var string                                                  $options         Own price / automatic renewal / add-ons (HTML, 1.1.0).
  */
 
@@ -67,16 +65,16 @@ $memberkin_describedby = static function ( string $field ) use ( $errors ): stri
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>
-			<?php echo $options ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered by the checkout/options template. ?>
+			<?php echo wp_kses( $options ?? '', memberkin_allowed_html() ); ?>
 			<div class="memberkin-summary-wrap" aria-live="polite">
-				<?php echo Templates::render( 'checkout/summary', array( 'quote' => $quote ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template escapes. ?>
+				<?php echo wp_kses( Templates::render( 'checkout/summary', array( 'quote' => $quote ) ), memberkin_allowed_html() ); ?>
 			</div>
 			<?php if ( $coupons_enabled ) : ?>
 				<p class="memberkin-coupon">
 					<label for="memberkin-coupon"><?php esc_html_e( 'Coupon code', 'memberkin' ); ?></label>
-					<input type="text" id="memberkin-coupon" name="coupon_code" value="<?php echo esc_attr( $coupon ); ?>" autocomplete="off"<?php echo $memberkin_describedby( 'coupon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
+					<input type="text" id="memberkin-coupon" name="coupon_code" value="<?php echo esc_attr( $coupon ); ?>" autocomplete="off"<?php echo wp_kses( $memberkin_describedby( 'coupon' ), memberkin_allowed_html() ); ?> />
 					<button type="submit" name="memberkin_apply_coupon" value="1" class="memberkin-button memberkin-button--secondary"><?php esc_html_e( 'Apply', 'memberkin' ); ?></button>
-					<?php echo $memberkin_error( 'coupon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses( $memberkin_error( 'coupon' ), memberkin_allowed_html() ); ?>
 				</p>
 			<?php endif; ?>
 		</section>
@@ -93,31 +91,31 @@ $memberkin_describedby = static function ( string $field ) use ( $errors ): stri
 									<div class="memberkin-row">
 						<p class="memberkin-field">
 							<label for="memberkin-first-name"><?php esc_html_e( 'First name', 'memberkin' ); ?><?php echo ! empty( $settings['require_name'] ) ? ' <span class="memberkin-required" aria-hidden="true">*</span>' : ''; ?></label>
-							<input type="text" id="memberkin-first-name" name="account[first_name]" autocomplete="given-name" value="<?php echo esc_attr( $values['account']['first_name'] ?? '' ); ?>"<?php echo ! empty( $settings['require_name'] ) ? ' required' : ''; ?><?php echo $memberkin_describedby( 'first_name' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
-							<?php echo $memberkin_error( 'first_name' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<input type="text" id="memberkin-first-name" name="account[first_name]" autocomplete="given-name" value="<?php echo esc_attr( $values['account']['first_name'] ?? '' ); ?>"<?php echo ! empty( $settings['require_name'] ) ? ' required' : ''; ?><?php echo wp_kses( $memberkin_describedby( 'first_name' ), memberkin_allowed_html() ); ?> />
+							<?php echo wp_kses( $memberkin_error( 'first_name' ), memberkin_allowed_html() ); ?>
 						</p>
 						<p class="memberkin-field">
 							<label for="memberkin-last-name"><?php esc_html_e( 'Last name', 'memberkin' ); ?><?php echo ! empty( $settings['require_name'] ) ? ' <span class="memberkin-required" aria-hidden="true">*</span>' : ''; ?></label>
-							<input type="text" id="memberkin-last-name" name="account[last_name]" autocomplete="family-name" value="<?php echo esc_attr( $values['account']['last_name'] ?? '' ); ?>"<?php echo ! empty( $settings['require_name'] ) ? ' required' : ''; ?><?php echo $memberkin_describedby( 'last_name' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
-							<?php echo $memberkin_error( 'last_name' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<input type="text" id="memberkin-last-name" name="account[last_name]" autocomplete="family-name" value="<?php echo esc_attr( $values['account']['last_name'] ?? '' ); ?>"<?php echo ! empty( $settings['require_name'] ) ? ' required' : ''; ?><?php echo wp_kses( $memberkin_describedby( 'last_name' ), memberkin_allowed_html() ); ?> />
+							<?php echo wp_kses( $memberkin_error( 'last_name' ), memberkin_allowed_html() ); ?>
 						</p>
 					</div>
 				<p class="memberkin-field">
 					<label for="memberkin-email"><?php esc_html_e( 'Email address', 'memberkin' ); ?> <span class="memberkin-required" aria-hidden="true">*</span></label>
-					<input type="email" id="memberkin-email" name="account[email]" autocomplete="email" required value="<?php echo esc_attr( $values['account']['email'] ?? '' ); ?>"<?php echo $memberkin_describedby( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
-					<?php echo $memberkin_error( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<input type="email" id="memberkin-email" name="account[email]" autocomplete="email" required value="<?php echo esc_attr( $values['account']['email'] ?? '' ); ?>"<?php echo wp_kses( $memberkin_describedby( 'email' ), memberkin_allowed_html() ); ?> />
+					<?php echo wp_kses( $memberkin_error( 'email' ), memberkin_allowed_html() ); ?>
 				</p>
 				<?php if ( empty( $settings['username_is_email'] ) ) : ?>
 					<p class="memberkin-field">
 						<label for="memberkin-username"><?php esc_html_e( 'Username', 'memberkin' ); ?> <span class="memberkin-required" aria-hidden="true">*</span></label>
-						<input type="text" id="memberkin-username" name="account[username]" autocomplete="username" required value="<?php echo esc_attr( $values['account']['username'] ?? '' ); ?>"<?php echo $memberkin_describedby( 'username' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
-						<?php echo $memberkin_error( 'username' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<input type="text" id="memberkin-username" name="account[username]" autocomplete="username" required value="<?php echo esc_attr( $values['account']['username'] ?? '' ); ?>"<?php echo wp_kses( $memberkin_describedby( 'username' ), memberkin_allowed_html() ); ?> />
+						<?php echo wp_kses( $memberkin_error( 'username' ), memberkin_allowed_html() ); ?>
 					</p>
 				<?php endif; ?>
 				<p class="memberkin-field">
 					<label for="memberkin-password"><?php esc_html_e( 'Password', 'memberkin' ); ?> <span class="memberkin-required" aria-hidden="true">*</span></label>
-					<input type="password" id="memberkin-password" name="account[password]" autocomplete="new-password" required minlength="8" data-memberkin-strength<?php echo $memberkin_describedby( 'password' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
-					<?php echo $memberkin_error( 'password' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<input type="password" id="memberkin-password" name="account[password]" autocomplete="new-password" required minlength="8" data-memberkin-strength<?php echo wp_kses( $memberkin_describedby( 'password' ), memberkin_allowed_html() ); ?> />
+					<?php echo wp_kses( $memberkin_error( 'password' ), memberkin_allowed_html() ); ?>
 				</p>
 			</section>
 		<?php endif; ?>
@@ -149,34 +147,37 @@ $memberkin_describedby = static function ( string $field ) use ( $errors ): stri
 					?>
 					<p class="memberkin-field">
 						<label for="memberkin-billing-<?php echo esc_attr( $memberkin_key ); ?>"><?php echo esc_html( $memberkin_field[0] ); ?><?php echo $memberkin_field[2] ? ' <span class="memberkin-required" aria-hidden="true">*</span>' : ''; ?></label>
-						<input type="text" id="memberkin-billing-<?php echo esc_attr( $memberkin_key ); ?>" name="billing[<?php echo esc_attr( $memberkin_key ); ?>]" autocomplete="<?php echo esc_attr( $memberkin_field[1] ); ?>" value="<?php echo esc_attr( $values['billing'][ $memberkin_key ] ?? '' ); ?>"<?php echo $memberkin_field[2] ? ' required' : ''; ?><?php echo $memberkin_describedby( 'billing_' . $memberkin_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
-						<?php echo $memberkin_error( 'billing_' . $memberkin_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<input type="text" id="memberkin-billing-<?php echo esc_attr( $memberkin_key ); ?>" name="billing[<?php echo esc_attr( $memberkin_key ); ?>]" autocomplete="<?php echo esc_attr( $memberkin_field[1] ); ?>" value="<?php echo esc_attr( $values['billing'][ $memberkin_key ] ?? '' ); ?>"<?php echo $memberkin_field[2] ? ' required' : ''; ?><?php echo wp_kses( $memberkin_describedby( 'billing_' . $memberkin_key ), memberkin_allowed_html() ); ?> />
+						<?php echo wp_kses( $memberkin_error( 'billing_' . $memberkin_key ), memberkin_allowed_html() ); ?>
 					</p>
 				<?php endforeach; ?>
 				<p class="memberkin-field">
 					<label for="memberkin-billing-country"><?php esc_html_e( 'Country', 'memberkin' ); ?> <span class="memberkin-required" aria-hidden="true">*</span></label>
-					<select id="memberkin-billing-country" name="billing[country]" autocomplete="country" required data-memberkin-requote<?php echo $memberkin_describedby( 'billing_country' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<select id="memberkin-billing-country" name="billing[country]" autocomplete="country" required data-memberkin-requote<?php echo wp_kses( $memberkin_describedby( 'billing_country' ), memberkin_allowed_html() ); ?>>
 						<option value=""><?php esc_html_e( '— Select —', 'memberkin' ); ?></option>
 						<?php foreach ( \Memberkin\Core\Countries::all() as $memberkin_code => $memberkin_name ) : ?>
 							<option value="<?php echo esc_attr( $memberkin_code ); ?>" <?php selected( $values['billing']['country'] ?? '', $memberkin_code ); ?>><?php echo esc_html( $memberkin_name ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<?php echo $memberkin_error( 'billing_country' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo wp_kses( $memberkin_error( 'billing_country' ), memberkin_allowed_html() ); ?>
 				</p>
-				<?php if ( ! empty( $vat_field ) ) : ?>
-					<p class="memberkin-field">
-						<label for="memberkin-vat-number"><?php esc_html_e( 'VAT number (businesses, optional)', 'memberkin' ); ?></label>
-						<input type="text" id="memberkin-vat-number" name="vat_number" autocomplete="off" value="<?php echo esc_attr( $vat_number ); ?>" placeholder="DE123456789" data-memberkin-requote />
-					</p>
-				<?php endif; ?>
+				<?php
+				/**
+				 * Fires at the end of the billing address fields of the checkout form (add-ons print extra fields).
+				 *
+				 * @param \Memberkin\Domain\Pricing\Quote $quote  Current quote.
+				 * @param array                            $errors Field errors.
+				 */
+				do_action( 'memberkin_checkout_billing_fields', $quote, $errors );
+				?>
 			</section>
 		<?php endif; ?>
 
 		<?php if ( $quote->requires_payment() ) : ?>
 			<section class="memberkin-section memberkin-section--payment">
 				<h2><?php esc_html_e( 'Payment', 'memberkin' ); ?></h2>
-				<?php echo $memberkin_error( 'gateway' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<?php echo $memberkin_error( 'payment' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo wp_kses( $memberkin_error( 'gateway' ), memberkin_allowed_html() ); ?>
+				<?php echo wp_kses( $memberkin_error( 'payment' ), memberkin_allowed_html() ); ?>
 				<?php if ( ! $gateways ) : ?>
 					<p class="memberkin-notice"><?php esc_html_e( 'No payment method is available for this purchase. Please contact us.', 'memberkin' ); ?></p>
 				<?php else : ?>
@@ -188,7 +189,7 @@ $memberkin_describedby = static function ( string $field ) use ( $errors ): stri
 							<div class="memberkin-gateway">
 								<label><input type="radio" name="gateway" value="<?php echo esc_attr( $memberkin_id ); ?>" <?php checked( $memberkin_selected, $memberkin_id ); ?> /> <?php echo esc_html( $memberkin_gateway->checkout_label() ); ?></label>
 								<div class="memberkin-gateway__fields" data-gateway="<?php echo esc_attr( $memberkin_id ); ?>">
-									<?php echo $memberkin_gateway->render_payment_fields( $quote ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- gateways escape their own markup. ?>
+									<?php echo wp_kses( $memberkin_gateway->render_payment_fields( $quote ), memberkin_allowed_html() ); ?>
 								</div>
 							</div>
 						<?php endforeach; ?>
@@ -201,18 +202,18 @@ $memberkin_describedby = static function ( string $field ) use ( $errors ): stri
 			<section class="memberkin-section memberkin-section--consent">
 				<?php if ( ! empty( $settings['terms_page'] ) ) : ?>
 					<p class="memberkin-field memberkin-field--checkbox">
-						<label><input type="checkbox" name="consent[terms]" value="1" required<?php echo $memberkin_describedby( 'terms' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
+						<label><input type="checkbox" name="consent[terms]" value="1" required<?php echo wp_kses( $memberkin_describedby( 'terms' ), memberkin_allowed_html() ); ?> />
 						<?php
 						/* translators: %s: link to the terms page. */
 						printf( esc_html__( 'I agree to the %s.', 'memberkin' ), '<a href="' . esc_url( (string) get_permalink( (int) $settings['terms_page'] ) ) . '" target="_blank" rel="noopener">' . esc_html( get_the_title( (int) $settings['terms_page'] ) ) . '</a>' );
 						?>
 						</label>
-						<?php echo $memberkin_error( 'terms' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo wp_kses( $memberkin_error( 'terms' ), memberkin_allowed_html() ); ?>
 					</p>
 				<?php endif; ?>
 				<?php if ( ! empty( $settings['privacy_consent'] ) ) : ?>
 					<p class="memberkin-field memberkin-field--checkbox">
-						<label><input type="checkbox" name="consent[privacy]" value="1" required<?php echo $memberkin_describedby( 'privacy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> />
+						<label><input type="checkbox" name="consent[privacy]" value="1" required<?php echo wp_kses( $memberkin_describedby( 'privacy' ), memberkin_allowed_html() ); ?> />
 						<?php
 						$memberkin_privacy = get_privacy_policy_url();
 						if ( $memberkin_privacy ) {
@@ -223,7 +224,7 @@ $memberkin_describedby = static function ( string $field ) use ( $errors ): stri
 						}
 						?>
 						</label>
-						<?php echo $memberkin_error( 'privacy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo wp_kses( $memberkin_error( 'privacy' ), memberkin_allowed_html() ); ?>
 					</p>
 				<?php endif; ?>
 			</section>

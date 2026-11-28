@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="memberkin-<?php echo 'error' === $notice['type'] ? 'errors' : 'success'; ?>" role="<?php echo 'error' === $notice['type'] ? 'alert' : 'status'; ?>"><p><?php echo esc_html( $notice['text'] ); ?></p></div>
 	<?php endif; ?>
 	<form method="post" class="memberkin-form" enctype="multipart/form-data">
-		<?php echo AccountController::nonce_field( 'profile', 0 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php echo wp_kses( AccountController::nonce_field( 'profile', 0 ), memberkin_allowed_html() ); ?>
 		<div class="memberkin-row">
 			<p class="memberkin-field"><label for="memberkin-p-first"><?php esc_html_e( 'First name', 'memberkin' ); ?></label><input type="text" id="memberkin-p-first" name="first_name" autocomplete="given-name" value="<?php echo esc_attr( $user->first_name ); ?>" /></p>
 			<p class="memberkin-field"><label for="memberkin-p-last"><?php esc_html_e( 'Last name', 'memberkin' ); ?></label><input type="text" id="memberkin-p-last" name="last_name" autocomplete="family-name" value="<?php echo esc_attr( $user->last_name ); ?>" /></p>

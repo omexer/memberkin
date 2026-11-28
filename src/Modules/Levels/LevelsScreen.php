@@ -9,6 +9,7 @@ namespace Memberkin\Modules\Levels;
 
 use Memberkin\Admin\Flash;
 use Memberkin\Core\Capabilities;
+use Memberkin\Core\Input;
 use Memberkin\Core\Money;
 use Memberkin\Core\Plugin;
 use Memberkin\Core\ValidationException;
@@ -61,6 +62,29 @@ final class LevelsScreen {
 		if ( ! current_user_can( Capabilities::MANAGE_LEVELS ) ) {
 			wp_die( esc_html__( 'You are not allowed to manage levels.', 'memberkin' ), 403 );
 		}
+	}
+
+	/**
+	 * The submitted level form, sanitised: plain text by default, HTML and URL fields with their own sanitisers.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function posted_level(): array {
+		$input = Input::all_post();
+		if ( Input::has_post( 'description' ) ) {
+			$input['description'] = Input::post( 'description', Input::HTML, '' );
+		}
+		foreach ( LevelService::meta_fields() as $key => $sanitizer ) {
+			if ( ! Input::has_post( array( 'meta', $key ) ) ) {
+				continue;
+			}
+			if ( 'wp_kses_post' === $sanitizer ) {
+				$input['meta'][ $key ] = Input::post( array( 'meta', $key ), Input::HTML, '' );
+			} elseif ( 'esc_url_raw' === $sanitizer ) {
+				$input['meta'][ $key ] = Input::post( array( 'meta', $key ), Input::URL, '' );
+			}
+		}
+		return $input;
 	}
 
 	/**
@@ -354,17 +378,6 @@ final class LevelsScreen {
 						<label><input type="hidden" name="meta[trial_once]" value="0" /><input type="checkbox" name="meta[trial_once]" value="1" <?php checked( (bool) $m( 'trial_once', true ) ); ?> /> <?php esc_html_e( 'Members get the trial only once', 'memberkin' ); ?></label><br />
 						<label><input type="hidden" name="meta[allow_renewal]" value="0" /><input type="checkbox" name="meta[allow_renewal]" value="1" <?php checked( (bool) $m( 'allow_renewal', true ) ); ?> /> <?php esc_html_e( 'Allow early renewal of one-time memberships (extends the end date)', 'memberkin' ); ?></label>
 					</td></tr>
-				<?php
-				/**
-				 * Whether the level screen shows the tax class field (a tax add-on turns it on).
-				 *
-				 * @param bool $show Show.
-				 */
-				if ( apply_filters( 'memberkin_level_tax_class_field', false ) ) :
-					?>
-				<tr><th scope="row"><label for="memberkin-tax-class"><?php esc_html_e( 'Tax class', 'memberkin' ); ?></label></th>
-					<td><select id="memberkin-tax-class" name="tax_class"><?php $this->options( self::tax_classes(), (string) $v( 'tax_class', $level->tax_class ?? 'standard' ) ); ?></select></td></tr>
-				<?php endif; ?>
 			</tbody></table>
 
 			<h2><?php esc_html_e( 'Display', 'memberkin' ); ?></h2>
@@ -515,34 +528,12 @@ final class LevelsScreen {
 	}
 
 	/**
-	 * Tax classes.
-	 *
-	 * @return array<string, string>
-	 */
-	public static function tax_classes(): array {
-		/**
-		 * Filters tax classes.
-		 *
-		 * @param array<string,string> $classes Classes.
-		 */
-		return (array) apply_filters(
-			'memberkin_tax_classes',
-			array(
-				'standard' => __( 'Standard rate', 'memberkin' ),
-				'reduced'  => __( 'Reduced rate', 'memberkin' ),
-				'exempt'   => __( 'Tax exempt', 'memberkin' ),
-			)
-		);
-	}
-
-	/**
 	 * Saves the level form.
 	 */
 	public function handle_save(): void {
 		$this->authorize();
 		check_admin_referer( 'memberkin_save_level' );
-		$input = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised in LevelService::save().
-		unset( $input['_wpnonce'], $input['_wp_http_referer'], $input['action'] );
+		$input = self::posted_level();
 		if ( isset( $input['meta']['roles'] ) && '' === $input['meta']['roles'] ) {
 			$input['meta']['roles'] = array();
 		}
@@ -577,7 +568,7 @@ final class LevelsScreen {
 	public function handle_save_group(): void {
 		$this->authorize();
 		check_admin_referer( 'memberkin_save_level_group' );
-		$input = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised in LevelService::save_group().
+		$input = Input::all_post();
 		try {
 			$this->plugin->get( LevelService::class )->save_group( $input );
 			Flash::add( __( 'Group saved.', 'memberkin' ) );

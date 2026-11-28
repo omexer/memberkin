@@ -10,6 +10,7 @@ namespace Memberkin\Rest;
 use Memberkin\Core\Capabilities;
 use Memberkin\Domain\Membership;
 use Memberkin\Repository\MembershipRepository;
+use Memberkin\Repository\OrderRepository;
 use Memberkin\Repository\SubscriptionRepository;
 use Memberkin\Service\MembershipService;
 
@@ -24,8 +25,6 @@ final class MembershipsController extends RestController {
 	 * Routes.
 	 */
 	public function register_routes(): void {
-		$view   = $this->can( Capabilities::VIEW_MEMBERS );
-		$manage = $this->can( Capabilities::MANAGE_MEMBERS );
 		$filter = array(
 			'status'   => array(
 				'type'        => 'string',
@@ -41,7 +40,7 @@ final class MembershipsController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'list_members' ),
-				'permission_callback' => $view,
+				'permission_callback' => $this->can( Capabilities::VIEW_MEMBERS ),
 				'args'                => $this->list_args( $filter ),
 			)
 		);
@@ -51,7 +50,7 @@ final class MembershipsController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_member' ),
-				'permission_callback' => $view,
+				'permission_callback' => $this->can( Capabilities::VIEW_MEMBERS ),
 			)
 		);
 		register_rest_route(
@@ -61,13 +60,13 @@ final class MembershipsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'list_memberships' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_MEMBERS ),
 					'args'                => $this->list_args( $filter ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'grant' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_MEMBERS ),
 					'args'                => array(
 						'user_id'   => array(
 							'type'     => 'integer',
@@ -100,12 +99,12 @@ final class MembershipsController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_membership' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_MEMBERS ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'update_membership' ),
-					'permission_callback' => $manage,
+					'permission_callback' => $this->can( Capabilities::MANAGE_MEMBERS ),
 					'args'                => array(
 						'ends_at'   => array( 'type' => array( 'string', 'null' ) ),
 						'starts_at' => array( 'type' => 'string' ),
@@ -120,7 +119,7 @@ final class MembershipsController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( $this, 'action' ),
-				'permission_callback' => $manage,
+				'permission_callback' => $this->can( Capabilities::MANAGE_MEMBERS ),
 				'args'                => array_merge(
 					self::id_arg(),
 					array(
@@ -232,18 +231,20 @@ final class MembershipsController extends RestController {
 	 * @param \WP_REST_Request $request Request.
 	 */
 	public function get_member( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
-		$user_id = (int) $request['user_id'];
-		$user    = self::user_data( $user_id );
-		if ( ! $user ) {
-			return self::not_found( __( 'User', 'memberkin' ) );
-		}
-		$user['memberships']   = array_map( static fn( Membership $m ) => $m->jsonSerialize(), memberkin()->get( MembershipRepository::class )->all_for_user( $user_id ) );
-		$subs                  = memberkin()->get( SubscriptionRepository::class )->query(
+		$user_id     = (int) $request['user_id'];
+		$user        = self::user_data( $user_id );
+		$memberships = $user ? memberkin()->get( MembershipRepository::class )->all_for_user( $user_id ) : array();
+		$subs        = $user ? memberkin()->get( SubscriptionRepository::class )->query(
 			array(
 				'user_id'  => $user_id,
 				'per_page' => 100,
 			)
-		);
+		) : array( 'items' => array() );
+		// Only members are exposed here: other site users need the core "list_users" capability (core users endpoint).
+		if ( ! $user || ( ! $memberships && ! $subs['items'] && ! memberkin()->get( OrderRepository::class )->for_user( $user_id, 1 ) && ! current_user_can( 'list_users' ) ) ) {
+			return self::not_found( __( 'Member', 'memberkin' ) );
+		}
+		$user['memberships']   = array_map( static fn( Membership $m ) => $m->jsonSerialize(), $memberships );
 		$user['subscriptions'] = array_map( static fn( $s ) => $s->jsonSerialize(), $subs['items'] );
 		$user['level_ids']     = memberkin()->get( MembershipService::class )->active_level_ids( $user_id );
 		return new \WP_REST_Response( $user );
