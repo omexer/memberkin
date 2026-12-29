@@ -200,4 +200,81 @@ final class ReviewFixesTest extends TestCase {
 		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		$this->assertSame( 200, $this->get( '/access/check', array( 'post_id' => $private ), $admin )->get_status() );
 	}
+
+	public function test_member_endpoint_shows_subscriptions_only_to_order_managers(): void {
+		$viewer = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		get_userdata( $viewer )->add_cap( Capabilities::VIEW_MEMBERS );
+		$member = self::factory()->user->create();
+		memberkin_grant_membership( $member, $this->gold );
+		$data = $this->get( '/members/' . $member, array(), $viewer )->get_data();
+		$this->assertNotEmpty( $data['memberships'] );
+		$this->assertArrayNotHasKey( 'subscriptions', $data, 'billing data needs memberkin_manage_orders' );
+		wp_get_current_user()->add_cap( Capabilities::MANAGE_ORDERS ); // The viewer is the current user here.
+		$this->assertArrayHasKey( 'subscriptions', $this->get( '/members/' . $member, array(), $viewer )->get_data() );
+	}
+
+	public function test_content_access_requires_editing_the_object(): void {
+		$author = self::factory()->user->create( array( 'role' => 'author' ) );
+		get_userdata( $author )->add_cap( Capabilities::MANAGE_RULES );
+		$own    = self::factory()->post->create( array( 'post_author' => $author ) );
+		$others = self::factory()->post->create( array( 'post_author' => self::factory()->user->create( array( 'role' => 'editor' ) ) ) );
+		$term   = self::factory()->category->create();
+		$this->assertSame( 200, $this->get( '/content-access/post/' . $own, array(), $author )->get_status() );
+		$this->assertSame( 403, $this->get( '/content-access/post/' . $others, array(), $author )->get_status() );
+		$this->assertSame( 403, $this->get( '/content-access/term/' . $term, array(), $author )->get_status() );
+		$this->assertSame( 404, $this->get( '/content-access/post/999999', array(), $author )->get_status() );
+		$this->assertSame( 403, $this->get( '/content-access/post/' . $own, array(), self::factory()->user->create( array( 'role' => 'editor' ) ) )->get_status(), 'memberkin_manage_rules is still required' );
+
+		wp_set_current_user( $author );
+		$request = new \WP_REST_Request( 'PUT', '/memberkin/v1/content-access/post/' . $others );
+		$request->set_body_params( array( 'levels' => array( array( 'level_id' => $this->gold ) ) ) );
+		$this->assertSame( 403, rest_get_server()->dispatch( $request )->get_status() );
+		$this->assertSame( array(), memberkin()->get( AccessRepository::class )->levels_for( 'post', $others ) );
+
+		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		if ( is_multisite() ) {
+			grant_super_admin( $admin );
+		}
+		$this->assertSame( 200, $this->get( '/content-access/term/' . $term, array(), $admin )->get_status() );
+	}
+
+	public function test_blocks_escape_shortcode_output(): void {
+		$inject = static fn( $html, $tag ) => 'memberkin_levels' === $tag ? $html . '<script>alert(1)</script><p onclick="x()">ok</p>' : $html;
+		add_filter( 'do_shortcode_tag', $inject, 10, 2 );
+		$html = ( new \Memberkin\Blocks\Blocks() )->render( 'levels', array() );
+		remove_filter( 'do_shortcode_tag', $inject, 10 );
+		$this->assertStringNotContainsString( '<script', $html );
+		$this->assertStringNotContainsString( 'onclick', $html );
+		$this->assertStringContainsString( '<p>ok</p>', $html );
+	}
+
+	public function test_input_drops_invalid_nested_keys(): void {
+		$_POST = array(
+			'billing'           => array(
+				'city'                         => 'Paris',
+				'<img src=x onerror=alert(1)>' => 'bad',
+				'meta'                         => array(
+					'ok_key-1'     => 'yes',
+					'bad key"'     => 'no',
+					7              => 'seven',
+				),
+			),
+			'<b>top</b>'        => 'bad',
+			'flags'             => array( 'a' => '1', 'b c' => '1' ),
+		);
+		$this->assertSame(
+			array(
+				'city' => 'Paris',
+				'meta' => array(
+					'ok_key-1' => 'yes',
+					7          => 'seven',
+				),
+			),
+			Input::post( 'billing' )
+		);
+		$this->assertSame( array( 'a' => true ), Input::post( 'flags', Input::BOOL ) );
+		$all = Input::all_post();
+		$this->assertArrayNotHasKey( '<b>top</b>', $all );
+		$this->assertSame( array( 'ok_key-1' => 'yes', 7 => 'seven' ), $all['billing']['meta'] );
+	}
 }

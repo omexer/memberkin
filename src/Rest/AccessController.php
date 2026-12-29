@@ -16,7 +16,7 @@ use Memberkin\Service\AccessService;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Per-object assignments need memberkin_manage_rules. Access checks need memberkin_view_members,
+ * Per-object assignments need memberkin_manage_rules plus edit_post / edit_term on the object. Access checks need memberkin_view_members,
  * except a logged-in user checking their own access.
  */
 final class AccessController extends RestController {
@@ -32,12 +32,12 @@ final class AccessController extends RestController {
 				array(
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_assignments' ),
-					'permission_callback' => $this->can( Capabilities::MANAGE_RULES ),
+					'permission_callback' => array( $this, 'can_manage_object' ),
 				),
 				array(
 					'methods'             => \WP_REST_Server::EDITABLE,
 					'callback'            => array( $this, 'set_assignments' ),
-					'permission_callback' => $this->can( Capabilities::MANAGE_RULES ),
+					'permission_callback' => array( $this, 'can_manage_object' ),
 					'args'                => array(
 						'levels' => array(
 							'type'     => 'array',
@@ -147,6 +147,25 @@ final class AccessController extends RestController {
 				return $this->assignments( $type, $id );
 			}
 		);
+	}
+
+	/**
+	 * Permission for /content-access/{type}/{id}: memberkin_manage_rules and the right to edit that post or term
+	 * (as the post meta box and term fields require). Unknown objects pass, so the callback returns a 404.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 */
+	public function can_manage_object( \WP_REST_Request $request ): bool|\WP_Error {
+		if ( ! current_user_can( Capabilities::MANAGE_RULES ) ) {
+			return self::denied();
+		}
+		$type = (string) $request['object_type'];
+		$id   = (int) $request['object_id'];
+		if ( ! self::object_exists( $type, $id ) ) {
+			return true;
+		}
+		$allowed = 'post' === $type ? current_user_can( 'edit_post', $id ) : current_user_can( 'edit_term', $id );
+		return $allowed ? true : self::denied();
 	}
 
 	/**

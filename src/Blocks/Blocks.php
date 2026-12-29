@@ -174,10 +174,9 @@ final class Blocks {
 		if ( '' === trim( $html ) ) {
 			return '';
 		}
-		if ( 'members-content' === $name ) {
-			// Arbitrary inner blocks: filter them like the [memberkin_restrict] shortcode does.
-			$html = wp_kses( $html, memberkin_content_allowed_html() );
-		}
+		// Escaped like the plugin's other printed markup. Members Content holds arbitrary inner blocks, so it also
+		// allows embeds and media, as the [memberkin_restrict] shortcode does.
+		$html = wp_kses( $html, 'members-content' === $name ? memberkin_content_allowed_html() : memberkin_allowed_html() );
 		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
 	}
 }
