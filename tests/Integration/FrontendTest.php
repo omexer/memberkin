@@ -251,5 +251,86 @@ final class FrontendTest extends BillingTestCase {
 		$this->assertSame( get_permalink( Settings::get( 'pages', 'account' ) ), $redirect, 'members land on their account page' );
 		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		$this->assertSame( admin_url(), $login->login_redirect( admin_url(), '', get_userdata( $admin ) ) );
+		$this->assertSame( admin_url( 'profile.php' ), $login->login_redirect( admin_url( 'profile.php' ), admin_url( 'profile.php' ), get_userdata( $member ) ) );
+	}
+
+	/**
+	 * Where block_wp_admin() sends the current user from a wp-admin screen (null = allowed).
+	 *
+	 * @param string $screen Value of $pagenow.
+	 */
+	private function admin_redirect( string $screen ): ?string {
+		$before             = $GLOBALS['pagenow'] ?? null;
+		$GLOBALS['pagenow'] = $screen; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restored below.
+		try {
+			( new LoginController() )->block_wp_admin();
+			return null;
+		} catch ( RedirectException $e ) {
+			return $e->getMessage();
+		} finally {
+			$GLOBALS['pagenow'] = $before; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		}
+	}
+
+	public function test_activation_defaults_leave_wp_admin_to_existing_subscribers(): void {
+		$login = new LoginController();
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertNull( $this->admin_redirect( 'index.php' ), 'off by default, even with pages set up' );
+		$this->assertTrue( $login->show_admin_bar( true ) );
+
+		Settings::update( 'pages', array( 'account' => 0 ) );
+		$this->assertSame( admin_url(), $login->login_redirect( admin_url(), '', wp_get_current_user() ), 'no Account page: WordPress decides' );
+	}
+
+	public function test_wp_admin_blocking_is_opt_in_and_needs_an_account_page(): void {
+		$account = (int) Settings::get( 'pages', 'account' );
+		$url     = get_permalink( $account );
+		Settings::update(
+			'accounts',
+			array(
+				'block_wp_admin' => true,
+				'hide_admin_bar' => true,
+			)
+		);
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertSame( $url, $this->admin_redirect( 'index.php' ) );
+		$this->assertNull( $this->admin_redirect( 'profile.php' ), 'the profile page is never blocked' );
+		$this->assertFalse( ( new LoginController() )->show_admin_bar( true ) );
+
+		wp_update_post(
+			array(
+				'ID'          => $account,
+				'post_status' => 'draft',
+			)
+		);
+		$this->assertNull( $this->admin_redirect( 'index.php' ), 'unpublished Account page' );
+		Settings::update( 'pages', array( 'account' => 0 ) );
+		$this->assertNull( $this->admin_redirect( 'index.php' ), 'no Account page' );
+
+		wp_publish_post( $account );
+		Settings::update( 'pages', array( 'account' => $account ) );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertNull( $this->admin_redirect( 'index.php' ), 'editors are not members' );
+	}
+
+	public function test_admin_assets_load_only_where_needed(): void {
+		$plugin = memberkin();
+		$menu   = new \Memberkin\Modules\Foundation\AdminMenu( $plugin, new \Memberkin\Modules\Foundation\SettingsScreen( $plugin ) );
+		$loads  = static function ( string $screen, string $page = '' ) use ( $menu ): bool {
+			wp_dequeue_style( 'memberkin-admin' );
+			wp_dequeue_script( 'memberkin-admin' );
+			$_GET = '' === $page ? array() : array( 'page' => $page );
+			$menu->enqueue( $screen );
+			return wp_style_is( 'memberkin-admin' ) || wp_script_is( 'memberkin-admin' );
+		};
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		foreach ( array( 'index.php', 'profile.php', 'user-edit.php', 'plugins.php' ) as $screen ) {
+			$this->assertFalse( $loads( $screen ), $screen );
+		}
+		$this->assertTrue( $loads( 'post.php' ) );
+		$this->assertTrue( $loads( 'toplevel_page_memberkin-members', 'memberkin-members' ) );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertFalse( $loads( 'post.php' ), 'no access fields for this user' );
+		$loads( 'index.php' );
 	}
 }

@@ -76,7 +76,7 @@ final class Input {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- callers verify the nonce.
 		foreach ( array_keys( $_POST ) as $key ) {
 			$key = (string) $key;
-			if ( in_array( $key, $exclude, true ) || sanitize_text_field( $key ) !== $key ) {
+			if ( in_array( $key, $exclude, true ) || ! self::valid_key( $key ) ) {
 				continue;
 			}
 			$out[ $key ] = self::post( $key, in_array( $key, $passwords, true ) ? self::PASSWORD : self::TEXTAREA );
@@ -85,7 +85,34 @@ final class Input {
 	}
 
 	/**
-	 * Sanitises an already unslashed value by type (arrays are sanitised deeply).
+	 * Whether a request field name (or nested array key) is acceptable: an integer, or letters, digits, "_" and "-".
+	 * Anything else (markup, spaces, quotes, brackets) is not a field name this plugin or an add-on uses.
+	 *
+	 * @param int|string $key Key.
+	 */
+	public static function valid_key( int|string $key ): bool {
+		return is_int( $key ) || ( '' !== $key && strlen( $key ) <= 191 && 1 === preg_match( '/^[A-Za-z0-9_-]+$/', $key ) );
+	}
+
+	/**
+	 * Drops array entries whose keys are not valid field names (see valid_key()), at every depth.
+	 *
+	 * @param array $value Array.
+	 */
+	public static function sanitize_keys( array $value ): array {
+		$out = array();
+		foreach ( $value as $key => $item ) {
+			if ( ! self::valid_key( $key ) || is_object( $item ) ) {
+				continue;
+			}
+			$out[ $key ] = is_array( $item ) ? self::sanitize_keys( $item ) : $item;
+		}
+		return $out;
+	}
+
+	/**
+	 * Sanitises an already unslashed value by type. Arrays are sanitised deeply: values by type, and keys are
+	 * validated (entries with invalid keys are dropped), so nested keys are as safe as values.
 	 *
 	 * @param mixed  $value Value.
 	 * @param string $type  One of the class constants.
@@ -94,11 +121,14 @@ final class Input {
 		if ( is_object( $value ) ) {
 			return null;
 		}
+		if ( is_array( $value ) ) {
+			$value = self::sanitize_keys( $value );
+		}
 		switch ( $type ) {
 			case self::PASSWORD:
 				return is_scalar( $value ) ? (string) $value : '';
 			case self::BOOL:
-				return is_array( $value ) ? array_map( 'rest_sanitize_boolean', $value ) : rest_sanitize_boolean( $value );
+				return map_deep( $value, 'rest_sanitize_boolean' );
 			case self::INT:
 				return map_deep( $value, static fn( $v ) => (int) $v );
 			case self::KEY:

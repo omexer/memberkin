@@ -108,14 +108,23 @@ final class AdminMenu {
 	}
 
 	/**
-	 * Admin CSS/JS on our screens only.
+	 * Admin CSS/JS on our own pages, and on the post and term editors for users who see our access fields there.
 	 *
 	 * @param string $hook_suffix Screen hook.
 	 */
 	public function enqueue( string $hook_suffix ): void {
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! str_starts_with( $page, 'memberkin' ) && ! in_array( $hook_suffix, array( 'index.php', 'post.php', 'post-new.php', 'term.php', 'edit-tags.php', 'user-edit.php', 'profile.php' ), true ) ) {
-			return;
+		if ( ! str_starts_with( $page, 'memberkin' ) ) {
+			/**
+			 * Filters the WordPress core screens that load the plugin's admin CSS and JS. Add a screen only when you
+			 * print plugin markup on it.
+			 *
+			 * @param array<string, string> $screens Screen hook suffix => capability needed to see that markup.
+			 */
+			$screens = (array) apply_filters( 'memberkin_admin_asset_screens', array_fill_keys( array( 'post.php', 'post-new.php', 'term.php', 'edit-tags.php' ), Capabilities::MANAGE_RULES ) );
+			if ( ! isset( $screens[ $hook_suffix ] ) || ! current_user_can( $screens[ $hook_suffix ] ) ) {
+				return;
+			}
 		}
 		wp_enqueue_style( 'memberkin-admin', MEMBERKIN_URL . 'assets/css/admin.css', array(), MEMBERKIN_VERSION );
 		wp_enqueue_script( 'memberkin-admin', MEMBERKIN_URL . 'assets/js/admin.js', array(), MEMBERKIN_VERSION, true );

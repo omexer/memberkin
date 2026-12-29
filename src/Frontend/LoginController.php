@@ -54,6 +54,14 @@ final class LoginController {
 	}
 
 	/**
+	 * Account page URL ('' until a published page is configured).
+	 */
+	private static function account_url(): string {
+		$page_id = (int) Settings::get( 'pages', 'account', 0 );
+		return $page_id && 'publish' === get_post_status( $page_id ) ? memberkin_page_url( 'account' ) : '';
+	}
+
+	/**
 	 * Whether a user is a "member" for redirect purposes (cannot edit content).
 	 *
 	 * @param \WP_User $user User.
@@ -145,8 +153,8 @@ final class LoginController {
 		if ( ! $user instanceof \WP_User || ! self::is_member_only( $user ) ) {
 			return $redirect_to;
 		}
-		if ( '' !== $requested && ! str_contains( $requested, 'wp-admin' ) ) {
-			return $redirect_to; // Honour explicit targets such as the page they came from.
+		if ( '' !== $requested && ( ! str_contains( $requested, 'wp-admin' ) || str_contains( $requested, 'profile.php' ) ) ) {
+			return $redirect_to; // Honour explicit targets such as the page they came from or their profile.
 		}
 		$levels = memberkin()->get( LevelRepository::class );
 		foreach ( memberkin()->get( MembershipService::class )->active_level_ids( $user->ID ) as $level_id ) {
@@ -159,8 +167,8 @@ final class LoginController {
 		if ( '' !== $global ) {
 			return $global;
 		}
-		$account = memberkin_page_url( 'account' );
-		return '' !== $account ? $account : home_url( '/' );
+		$account = self::account_url();
+		return '' !== $account ? $account : $redirect_to; // No Account page yet: leave the WordPress behaviour alone.
 	}
 
 	/**
@@ -176,31 +184,35 @@ final class LoginController {
 	}
 
 	/**
-	 * Hides the admin bar for members.
+	 * Hides the admin bar for members (opt-in).
 	 *
 	 * @param bool $show Show.
 	 */
 	public function show_admin_bar( bool $show ): bool {
-		if ( $show && is_user_logged_in() && Settings::get( 'accounts', 'hide_admin_bar', true ) && self::is_member_only( wp_get_current_user() ) ) {
+		if ( $show && is_user_logged_in() && Settings::get( 'accounts', 'hide_admin_bar', false ) && self::is_member_only( wp_get_current_user() ) ) {
 			return false;
 		}
 		return $show;
 	}
 
 	/**
-	 * Keeps members out of wp-admin (AJAX, admin-post and profile.php for password changes are allowed).
+	 * Keeps members out of wp-admin. Opt-in, and only once there is a published Account page to send them to.
+	 * AJAX, admin-post and their own profile page (password, email, sessions) are always allowed.
 	 */
 	public function block_wp_admin(): void {
-		if ( wp_doing_ajax() || ! is_user_logged_in() || ! Settings::get( 'accounts', 'block_wp_admin', true ) ) {
+		if ( wp_doing_ajax() || ! is_user_logged_in() || ! Settings::get( 'accounts', 'block_wp_admin', false ) ) {
 			return;
 		}
 		global $pagenow;
-		if ( in_array( $pagenow, array( 'admin-post.php', 'admin-ajax.php', 'async-upload.php' ), true ) ) {
+		if ( in_array( $pagenow, array( 'admin-post.php', 'admin-ajax.php', 'async-upload.php', 'profile.php' ), true ) ) {
 			return;
 		}
 		if ( self::is_member_only( wp_get_current_user() ) ) {
-			$account = memberkin_page_url( 'account' );
-			wp_safe_redirect( '' !== $account ? $account : home_url( '/' ) );
+			$account = self::account_url();
+			if ( '' === $account ) {
+				return;
+			}
+			wp_safe_redirect( $account );
 			exit;
 		}
 	}

@@ -50,7 +50,15 @@ final class MembershipsController extends RestController {
 			array(
 				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'get_member' ),
+				// Member profile and memberships; subscriptions are added only for memberkin_manage_orders (see get_member()).
 				'permission_callback' => $this->can( Capabilities::VIEW_MEMBERS ),
+				'args'                => array(
+					'user_id' => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+				),
 			)
 		);
 		register_rest_route(
@@ -244,9 +252,12 @@ final class MembershipsController extends RestController {
 		if ( ! $user || ( ! $memberships && ! $subs['items'] && ! memberkin()->get( OrderRepository::class )->for_user( $user_id, 1 ) && ! current_user_can( 'list_users' ) ) ) {
 			return self::not_found( __( 'Member', 'memberkin' ) );
 		}
-		$user['memberships']   = array_map( static fn( Membership $m ) => $m->jsonSerialize(), $memberships );
-		$user['subscriptions'] = array_map( static fn( $s ) => $s->jsonSerialize(), $subs['items'] );
-		$user['level_ids']     = memberkin()->get( MembershipService::class )->active_level_ids( $user_id );
+		$user['memberships'] = array_map( static fn( Membership $m ) => $m->jsonSerialize(), $memberships );
+		// Billing data (subscriptions) needs the same capability as the /subscriptions endpoints.
+		if ( current_user_can( Capabilities::MANAGE_ORDERS ) ) {
+			$user['subscriptions'] = array_map( static fn( $s ) => $s->jsonSerialize(), $subs['items'] );
+		}
+		$user['level_ids'] = memberkin()->get( MembershipService::class )->active_level_ids( $user_id );
 		return new \WP_REST_Response( $user );
 	}
 

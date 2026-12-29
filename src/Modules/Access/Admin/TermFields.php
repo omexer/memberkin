@@ -91,7 +91,7 @@ final class TermFields {
 		if ( empty( $_POST['memberkin_access_present'] ) || ! isset( $_POST['_memberkin_access_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_memberkin_access_nonce'] ) ), 'memberkin_access_term' ) ) {
 			return;
 		}
-		if ( ! current_user_can( Capabilities::MANAGE_RULES ) ) {
+		if ( ! current_user_can( Capabilities::MANAGE_RULES ) || ! current_user_can( 'edit_term', (int) $term_id ) ) {
 			return;
 		}
 		$ids    = isset( $_POST['memberkin_access_levels'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['memberkin_access_levels'] ) ) : array();

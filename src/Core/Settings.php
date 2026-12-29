@@ -72,8 +72,8 @@ final class Settings {
 				'feed_teaser'           => true,
 			),
 			'accounts' => array(
-				'hide_admin_bar'          => true,
-				'block_wp_admin'          => true,
+				'hide_admin_bar'          => false, // Opt-in: activating the plugin must not change what existing users can reach.
+				'block_wp_admin'          => false,
 				'disable_wp_registration' => false,
 				'login_redirect'          => '',
 				'logout_redirect'         => '',
