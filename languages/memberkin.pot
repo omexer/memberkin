@@ -31,8 +31,8 @@ msgstr ""
 msgid "Deleted user #%d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:75 src/Modules/Memberships/MembershipsModule.php:143 src/Rest/MeController.php:215 src/Rest/MembershipsController.php:270
-#: src/Rest/MembershipsController.php:309 src/Rest/MembershipsController.php:329
+#: src/Blocks/Blocks.php:75 src/Modules/Memberships/MembershipsModule.php:143 src/Rest/MeController.php:215 src/Rest/MembershipsController.php:281
+#: src/Rest/MembershipsController.php:320 src/Rest/MembershipsController.php:340
 msgid "Membership"
 msgstr ""
 
@@ -1686,7 +1686,7 @@ msgstr ""
 msgid "Your payment method could not be updated. Please try again."
 msgstr ""
 
-#: src/Frontend/AccountController.php:92 src/Frontend/LoginController.php:240
+#: src/Frontend/AccountController.php:92 src/Frontend/LoginController.php:252
 msgid "Your session expired. Please try again."
 msgstr ""
 
@@ -1726,11 +1726,11 @@ msgstr ""
 msgid "This email address is already used by another account."
 msgstr ""
 
-#: src/Frontend/AccountController.php:228 src/Frontend/LoginController.php:285 src/Service/Checkout/CheckoutService.php:243
+#: src/Frontend/AccountController.php:228 src/Frontend/LoginController.php:295 src/Service/Checkout/CheckoutService.php:243
 msgid "Your password must be at least 8 characters long."
 msgstr ""
 
-#: src/Frontend/AccountController.php:230 src/Frontend/LoginController.php:285
+#: src/Frontend/AccountController.php:230 src/Frontend/LoginController.php:295
 msgid "The passwords do not match."
 msgstr ""
 
@@ -1805,28 +1805,28 @@ msgid "Includes a credit of %s for the unused part of your current plan."
 msgstr ""
 
 #. translators: 1: site name, 2: username, 3: reset link.
-#: src/Frontend/LoginController.php:114
+#: src/Frontend/LoginController.php:122
 #, php-format
 msgid "Someone requested a password reset for this account on %1$s.\n\nUsername: %2$s\n\nIf this was a mistake, ignore this email and nothing will happen.\n\nTo set a new password, visit:\n%3$s\n"
 msgstr ""
 
-#: src/Frontend/LoginController.php:266
+#: src/Frontend/LoginController.php:278
 msgid "If an account matches, we have sent an email with a link to reset your password."
 msgstr ""
 
-#: src/Frontend/LoginController.php:281
+#: src/Frontend/LoginController.php:291
 msgid "This password reset link is invalid or has expired. Please request a new one."
 msgstr ""
 
-#: src/Frontend/LoginController.php:321
+#: src/Frontend/LoginController.php:331
 msgid "The username or password is incorrect."
 msgstr ""
 
-#: src/Frontend/LoginController.php:327
+#: src/Frontend/LoginController.php:337
 msgid "Too many failed login attempts. Please wait 15 minutes and try again."
 msgstr ""
 
-#: src/Frontend/LoginController.php:333
+#: src/Frontend/LoginController.php:343
 msgid "Your password was changed. You can log in now."
 msgstr ""
 
@@ -2151,7 +2151,7 @@ msgid "Order"
 msgstr ""
 
 #: src/Modules/Billing/Admin/OrdersListTable.php:48 src/Modules/Billing/Admin/OrdersScreen.php:178 src/Modules/Billing/Admin/SubscriptionsListTable.php:49 src/Modules/Billing/Admin/SubscriptionsScreen.php:111
-#: src/Modules/Emails/Admin/EmailsScreen.php:97 src/Modules/Memberships/MembersListTable.php:63 src/Rest/MembershipsController.php:245
+#: src/Modules/Emails/Admin/EmailsScreen.php:97 src/Modules/Memberships/MembersListTable.php:63 src/Rest/MembershipsController.php:253
 msgid "Member"
 msgstr ""
 
@@ -3759,123 +3759,131 @@ msgstr ""
 msgid "Hide the admin bar for members"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:343
+#: src/Modules/Foundation/SettingsFields.php:338
+msgid "Applies to every user who cannot edit content, such as subscribers."
+msgstr ""
+
+#: src/Modules/Foundation/SettingsFields.php:344
 msgid "Keep members out of wp-admin"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:350
+#: src/Modules/Foundation/SettingsFields.php:346
+msgid "Sends every user who cannot edit content, such as subscribers, to the Account page. Has no effect until a published Account page is set on the Pages tab. Their WordPress profile page stays available."
+msgstr ""
+
+#: src/Modules/Foundation/SettingsFields.php:352
 msgid "Disable the default WordPress registration form"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:357
+#: src/Modules/Foundation/SettingsFields.php:359
 msgid "After login, redirect members to"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:359
+#: src/Modules/Foundation/SettingsFields.php:361
 msgid "Empty: the Account page. Levels can override this."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:365
+#: src/Modules/Foundation/SettingsFields.php:367
 msgid "After logout, redirect to"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:372
+#: src/Modules/Foundation/SettingsFields.php:374
 msgid "Members can cancel their subscriptions"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:379
+#: src/Modules/Foundation/SettingsFields.php:381
 msgid "Members can pause their subscriptions"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:381
+#: src/Modules/Foundation/SettingsFields.php:383
 msgid "Only offered when the payment gateway supports pausing."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:387
+#: src/Modules/Foundation/SettingsFields.php:389
 msgid "Maximum pause length (days)"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:398
+#: src/Modules/Foundation/SettingsFields.php:400
 msgid "From name"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:405
+#: src/Modules/Foundation/SettingsFields.php:407
 msgid "From email"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:412
+#: src/Modules/Foundation/SettingsFields.php:414
 msgid "Admin notification recipients"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:414
+#: src/Modules/Foundation/SettingsFields.php:416
 msgid "Comma-separated email addresses."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:420
+#: src/Modules/Foundation/SettingsFields.php:422
 msgid "Store email bodies in the email log"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:427
+#: src/Modules/Foundation/SettingsFields.php:429
 msgid "Keep email log for (days)"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:438
+#: src/Modules/Foundation/SettingsFields.php:440
 msgid "Abuse protection"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:439
+#: src/Modules/Foundation/SettingsFields.php:441
 msgid "Failed logins before a 15-minute lock"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:443
+#: src/Modules/Foundation/SettingsFields.php:445
 msgid "Per username and IP address (an IP is locked after four times as many failures). Applies to all WordPress logins. 0 = off."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:449
+#: src/Modules/Foundation/SettingsFields.php:451
 msgid "Checkout submissions per IP address per hour"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:453
+#: src/Modules/Foundation/SettingsFields.php:455
 msgid "0 = off."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:459
+#: src/Modules/Foundation/SettingsFields.php:461
 msgid "Declined payments per IP address or email per hour"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:463
+#: src/Modules/Foundation/SettingsFields.php:465
 msgid "Further checkouts are refused for the rest of the hour. 0 = off."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:469
+#: src/Modules/Foundation/SettingsFields.php:471
 msgid "Card-testing alarm: declines across the site in 10 minutes"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:473
+#: src/Modules/Foundation/SettingsFields.php:475
 msgid "When reached, sign-ups that create a new account are paused for 30 minutes and admins are emailed. 0 = off."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:480
+#: src/Modules/Foundation/SettingsFields.php:482
 msgid "Debug logging"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:482
+#: src/Modules/Foundation/SettingsFields.php:484
 msgid "Logs gateway requests (secrets and card numbers are redacted)."
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:488
+#: src/Modules/Foundation/SettingsFields.php:490
 msgid "Keep technical logs for (days)"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:497
+#: src/Modules/Foundation/SettingsFields.php:499
 msgid "Keep processed webhook events for (days)"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:506
+#: src/Modules/Foundation/SettingsFields.php:508
 msgid "Delete all data when the plugin is deleted"
 msgstr ""
 
-#: src/Modules/Foundation/SettingsFields.php:508
+#: src/Modules/Foundation/SettingsFields.php:510
 msgid "Removes levels, members, orders, subscriptions, settings and logs permanently."
 msgstr ""
 
@@ -4522,7 +4530,7 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: src/Rest/AccessController.php:116 src/Rest/AccessController.php:130 src/Rest/AccessController.php:180
+#: src/Rest/AccessController.php:116 src/Rest/AccessController.php:130 src/Rest/AccessController.php:199
 msgid "Post"
 msgstr ""
 
@@ -4536,7 +4544,7 @@ msgstr ""
 msgid "Level %d not found."
 msgstr ""
 
-#: src/Rest/AccessController.php:186
+#: src/Rest/AccessController.php:205
 msgid "Pass post_id or uri."
 msgstr ""
 

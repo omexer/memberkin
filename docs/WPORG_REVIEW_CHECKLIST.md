@@ -74,3 +74,22 @@ New `Core\Input`: typed, unslashed and sanitized reads (`text`, `textarea`, `htm
 > - REST: `/members/{id}` only returns members unless the user has `list_users`. `/access/check` no longer reveals private or draft posts.
 > - Action Scheduler updated to 4.2.0.
 > - Plugin Check reports no errors or warnings.
+
+---
+
+## 9. Second review (2026-12): problems on activation
+
+- [x] 🔴 **wp-admin blocked for existing subscribers**: "Keep members out of wp-admin" and "Hide the admin bar for members" are now **off by default**. When blocking is turned on, it does nothing until a published Account page is set, and `profile.php` is never blocked.
+- [x] 🟠 **Login redirect**: without a published Account page (or a configured redirect), members keep the WordPress default instead of being sent to the home page. A requested `profile.php` is honoured.
+- [x] 🟠 **Admin CSS/JS**: no longer loaded on the Dashboard, Profile and Edit User screens. On the post and term editors they load only for users with `memberkin_manage_rules`. Add-ons can add a screen with `memberkin_admin_asset_screens` (Pro does for its dashboard widget).
+- [x] 🟢 Built zip activated on a clean WordPress 7.2 / PHP 8.4 with `WP_DEBUG`: no plugin errors, warnings, notices or unexpected output; tables created; the only external requests are WordPress's own update checks.
+- [x] 🟢 PHP, WordPress and sodium requirements are checked at load, with an admin notice.
+
+### Reply draft
+
+> Thank you for the review. In the updated upload:
+> - Activating the plugin no longer changes access to wp-admin. Keeping members out of wp-admin and hiding the admin bar are now opt-in settings, off by default.
+> - When an administrator turns the wp-admin setting on, it only takes effect once a published Account page is configured, and users can always reach their WordPress profile page.
+> - The login redirect also leaves the WordPress default in place until an Account page or a redirect is configured.
+> - The plugin's admin styles and scripts load only on its own pages, and on the post and term editors for users who manage access rules.
+> - We activated the plugin on a clean WordPress installation with WP_DEBUG enabled: no errors, warnings, notices or unexpected output, all tables are created, and the plugin contacts no external server.
